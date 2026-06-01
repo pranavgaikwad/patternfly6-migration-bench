@@ -1,0 +1,314 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 0.0,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC033-invalidobject-props.tsx\nLine: 2\n\nMigration rule [semver-invalidobject-component-import-deprecated]:\nMIGRATION: <InvalidObject> was removed.\n\nUse <MissingPage> instead.\n\nImport change:\n  Replace: import { InvalidObject } from '@patternfly/react-component-groups';\n  With:    import { MissingPage } from '@patternfly/react-component-groups';\n\nProperty mapping:\n  - InvalidObject.invalidObjectBodyText  →  MissingPage.bodyText (renamed)\n  - InvalidObject.invalidObjectTitleText  →  MissingPage.titleText (renamed)\n  - InvalidObject.ouiaId  →  MissingPage.ouiaId\n  - InvalidObject.toHomePageText  →  MissingPage.toHomePageText\n  - InvalidObject.toHomePageUrl  →  MissingPage.toHomePageUrl\n\nRemove InvalidObject from the import statement.\n\nIncident context:\n  importedName: InvalidObject\n  localName: InvalidObject\n  module: @patternfly/react-component-groups\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { InvalidObject } from \"@patternfly/react-component-groups\";\n    3  \n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC033-invalidobject-props.tsx\n2. Apply ONLY the change described by the migration rule at or near line 2\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+                "type": "text"
+              }
+            ],
+            "created": 1780345383,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nI'll start by reading the file to understand its full contents before making changes.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01WQZyr5rGMkj41Nfw6FWT7B",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC033-invalidobject-props.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345386,
+            "id": "msg_vrtx_01B3w8KWoX82ntEpoNrJB2Ft",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01WQZyr5rGMkj41Nfw6FWT7B",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { InvalidObject } from \"@patternfly/react-component-groups\";\n     3\t\n     4\texport const TC033_InvalidObjectProps: React.FC = () => (\n     5\t  <InvalidObject\n     6\t    invalidObjectTitleText=\"Page not found\"\n     7\t    invalidObjectBodyText=\"The requested page could not be found.\"\n     8\t  />\n     9\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { InvalidObject } from \"@patternfly/react-component-groups\";\n     3\t\n     4\texport const TC033_InvalidObjectProps: React.FC = () => (\n     5\t  <InvalidObject\n     6\t    invalidObjectTitleText=\"Page not found\"\n     7\t    invalidObjectBodyText=\"The requested page could not be found.\"\n     8\t  />\n     9\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345386,
+            "id": "msg_4a3bbbe7-4932-4186-a3fa-c492e61cb48e",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now I can see the full file. Let me reason through the changes:\n\n1. **Import**: Replace `InvalidObject` with `MissingPage` on line 2.\n2. **JSX component**: Replace `<InvalidObject` with `<MissingPage` and `</InvalidObject>` (it's self-closing, so just the opening tag).\n3. **Property renames**:\n   - `invalidObjectTitleText` → `titleText`\n   - `invalidObjectBodyText` → `bodyText`\n\nNo other properties (`ouiaId`, `toHomePageText`, `toHomePageUrl`) are used, so no other changes needed. The component is self-closing so there's no closing tag to worry about.\n\nLet me apply all changes:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01FcscJdjE95azzai98f2N1G",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "import { MissingPage } from \"@patternfly/react-component-groups\";",
+                      "before": "import { InvalidObject } from \"@patternfly/react-component-groups\";",
+                      "path": "/workspace/src/test-cases/TC033-invalidobject-props.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345388,
+            "id": "msg_vrtx_01Wi62LqscNfs64d7bMjg8kz",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01FcscJdjE95azzai98f2N1G",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC033-invalidobject-props.tsx (1 lines -> 1 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345392,
+            "id": "msg_73d9e454-28c9-4b1d-8879-6c7bc27f4fe2",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01TfYqzMKBv4t4WnV66izxAB",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "  <MissingPage\n    titleText=\"Page not found\"\n    bodyText=\"The requested page could not be found.\"\n  />",
+                      "before": "  <InvalidObject\n    invalidObjectTitleText=\"Page not found\"\n    invalidObjectBodyText=\"The requested page could not be found.\"\n  />",
+                      "path": "/workspace/src/test-cases/TC033-invalidobject-props.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345397,
+            "id": "msg_vrtx_014aJcT5NiETLDYf2dzc7zMt",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01TfYqzMKBv4t4WnV66izxAB",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC033-invalidobject-props.tsx (4 lines -> 4 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345397,
+            "id": "msg_364ca881-a854-4648-bf78-381530c1738c",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me verify the final file:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01S6UeTSfMW7qasstUbB8pL7",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC033-invalidobject-props.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345397,
+            "id": "msg_vrtx_01TKNAv3xjagLCczoFRdHbfx",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01S6UeTSfMW7qasstUbB8pL7",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { MissingPage } from \"@patternfly/react-component-groups\";\n     3\t\n     4\texport const TC033_InvalidObjectProps: React.FC = () => (\n     5\t  <MissingPage\n     6\t    titleText=\"Page not found\"\n     7\t    bodyText=\"The requested page could not be found.\"\n     8\t  />\n     9\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { MissingPage } from \"@patternfly/react-component-groups\";\n     3\t\n     4\texport const TC033_InvalidObjectProps: React.FC = () => (\n     5\t  <MissingPage\n     6\t    titleText=\"Page not found\"\n     7\t    bodyText=\"The requested page could not be found.\"\n     8\t  />\n     9\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345398,
+            "id": "msg_a7916657-4a6b-4c27-976e-1897ca812800",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "The file looks correct. All changes applied cleanly.\n\n## Changes Applied\n\n1. **Import**: Replaced `import { InvalidObject }` with `import { MissingPage }` from `@patternfly/react-component-groups` (line 2).\n2. **Component rename**: Replaced `<InvalidObject` with `<MissingPage` (line 5).\n3. **Property renames**:\n   - `invalidObjectTitleText` → `titleText` (line 6)\n   - `invalidObjectBodyText` → `bodyText` (line 7)\n\nNo companion test files were listed, so no additional files needed updating.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345399,
+            "id": "msg_vrtx_01JqRPfsauX4a9UGxnPUJFy3",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 40652,
+          "output_tokens": 794,
+          "status": "completed",
+          "total_tokens": 41446
+        }
+      },
+      "prompt": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC033-invalidobject-props.tsx\nLine: 2\n\nMigration rule [semver-invalidobject-component-import-deprecated]:\nMIGRATION: <InvalidObject> was removed.\n\nUse <MissingPage> instead.\n\nImport change:\n  Replace: import { InvalidObject } from '@patternfly/react-component-groups';\n  With:    import { MissingPage } from '@patternfly/react-component-groups';\n\nProperty mapping:\n  - InvalidObject.invalidObjectBodyText  →  MissingPage.bodyText (renamed)\n  - InvalidObject.invalidObjectTitleText  →  MissingPage.titleText (renamed)\n  - InvalidObject.ouiaId  →  MissingPage.ouiaId\n  - InvalidObject.toHomePageText  →  MissingPage.toHomePageText\n  - InvalidObject.toHomePageUrl  →  MissingPage.toHomePageUrl\n\nRemove InvalidObject from the import statement.\n\nIncident context:\n  importedName: InvalidObject\n  localName: InvalidObject\n  module: @patternfly/react-component-groups\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { InvalidObject } from \"@patternfly/react-component-groups\";\n    3  \n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC033-invalidobject-props.tsx\n2. Apply ONLY the change described by the migration rule at or near line 2\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+      "response": "The file looks correct. All changes applied cleanly.\n\n## Changes Applied\n\n1. **Import**: Replaced `import { InvalidObject }` with `import { MissingPage }` from `@patternfly/react-component-groups` (line 2).\n2. **Component rename**: Replaced `<InvalidObject` with `<MissingPage` (line 5).\n3. **Property renames**:\n   - `invalidObjectTitleText` → `titleText` (line 6)\n   - `invalidObjectBodyText` → `bodyText` (line 7)\n\nNo companion test files were listed, so no additional files needed updating.",
+      "response_length": 498,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 18.584697323,
+  "file": "/workspace/src/test-cases/TC033-invalidobject-props.tsx",
+  "rule_ids": [
+    "semver-invalidobject-component-import-deprecated"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

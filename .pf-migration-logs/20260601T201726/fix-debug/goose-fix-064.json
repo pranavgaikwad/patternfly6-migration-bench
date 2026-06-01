@@ -1,0 +1,192 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 22.65036666,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC077-text-to-content.tsx\n\nApply ALL of the following 5 fixes to this file:\n\n### Fix 1\nLine: 2\nRule [semver-packages-react-core-src-components-text-text-d-ts-textvariants-removed]:\nType-alias 'TextVariants' was removed (type-alias): Exported enum `TextVariants` was removed — migrate to `ContentVariants`.\n  Matching props (use on `ContentVariants` instead): a, blockquote, h1, h2, h3, h4, h5, h6, p, pre, small\n\nFile: packages/react-core/src/components/Text/Text.d.ts\nBefore: enum: TextVariants\n\nIncident context:\n  importedName: TextVariants\n  localName: TextVariants\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\nFrom: TextVariants\nTo: ContentVariants\nReplacement: ContentVariants\nMember mappings:\n  pre -> pre\n  h2 -> h2\n  h4 -> h4\n  small -> small\n  a -> a\n  h3 -> h3\n  p -> p\n  h1 -> h1\n  h5 -> h5\n  h6 -> h6\n  blockquote -> blockquote\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Text, TextContent, TextList, TextListItem, TextVariants } from \"@patternfly/react-core\";\n    3  \n\n```\n\n### Fix 2\nLine: 2\nRule [semver-text-component-import-deprecated]:\nMIGRATION: Replace <Text> with props on <Content>.\n\nProperty mapping:\n  - Text.children  →  Content.children\n  - Text.ouiaSafe  →  Content.ouiaSafe\n  - Text.component  →  Content.component\n  - Text.className  →  Content.className\n  - Text.ouiaId  →  Content.ouiaId\n  - Text.isVisitedLink  →  Content.isVisitedLink\n\nRemove <Text> from JSX and move its props to <Content>.\nAlso remove Text from the import statement.\n\nIncident context:\n  importedName: Text\n  localName: Text\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Text, TextContent, TextList, TextListItem, TextVariants } from \"@patternfly/react-core\";\n    3  \n\n```\n\n### Fix 3\nLine: 2\nRule [semver-textcontent-component-import-deprecated]:\nMIGRATION: Replace <TextContent> with props on <Content>.\n\nProperty mapping:\n  - TextContent.children  →  Content.children\n  - TextContent.className  →  Content.className\n  - TextContent.isVisited  →  Content.isVisitedLink (renamed)\n\nRemove <TextContent> from JSX and move its props to <Content>.\nAlso remove TextContent from the import statement.\n\nIncident context:\n  importedName: TextContent\n  localName: TextContent\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Text, TextContent, TextList, TextListItem, TextVariants } from \"@patternfly/react-core\";\n    3  \n\n```\n\n### Fix 4\nLine: 2\nRule [semver-textlist-component-import-deprecated]:\nMIGRATION: Replace <TextList> with props on <Content>.\n\nProperty mapping:\n  - TextList.children  →  Content.children\n  - TextList.component  →  Content.component\n  - TextList.className  →  Content.className\n  - TextList.isPlain  →  Content.isPlainList (renamed)\n\nRemove <TextList> from JSX and move its props to <Content>.\nAlso remove TextList from the import statement.\n\nIncident context:\n  importedName: TextList\n  localName: TextList\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Text, TextContent, TextList, TextListItem, TextVariants } from \"@patternfly/react-core\";\n    3  \n\n```\n\n### Fix 5\nLine: 2\nRule [semver-textlistitem-component-import-deprecated]:\nMIGRATION: Replace <TextListItem> with props on <Content>.\n\nProperty mapping:\n  - TextListItem.children  →  Content.children\n  - TextListItem.className  →  Content.className\n  - TextListItem.component  →  Content.component\n\nRemove <TextListItem> from JSX and move its props to <Content>.\nAlso remove TextListItem from the import statement.\n\nIncident context:\n  importedName: TextListItem\n  localName: TextListItem\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Text, TextContent, TextList, TextListItem, TextVariants } from \"@patternfly/react-core\";\n    3  \n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC077-text-to-content.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345614,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nLet me start by reading the file to understand its current content.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01JaaMrZpvRZBMyT2dfV6YuK",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC077-text-to-content.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345615,
+            "id": "msg_vrtx_01MbQYorgnBPQR1LqJKvohHo",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01JaaMrZpvRZBMyT2dfV6YuK",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Text, TextContent, TextList, TextListItem, TextVariants } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC077_TextToContent: React.FC = () => (\n     5\t  <TextContent>\n     6\t    <Text component={TextVariants.h1}>Heading</Text>\n     7\t    <Text component={TextVariants.p}>Paragraph text</Text>\n     8\t    <TextList>\n     9\t      <TextListItem>Item 1</TextListItem>\n    10\t      <TextListItem>Item 2</TextListItem>\n    11\t    </TextList>\n    12\t  </TextContent>\n    13\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Text, TextContent, TextList, TextListItem, TextVariants } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC077_TextToContent: React.FC = () => (\n     5\t  <TextContent>\n     6\t    <Text component={TextVariants.h1}>Heading</Text>\n     7\t    <Text component={TextVariants.p}>Paragraph text</Text>\n     8\t    <TextList>\n     9\t      <TextListItem>Item 1</TextListItem>\n    10\t      <TextListItem>Item 2</TextListItem>\n    11\t    </TextList>\n    12\t  </TextContent>\n    13\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345616,
+            "id": "msg_7337e8ce-8d2b-4e1d-81c5-2a47b5db7ab5",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through each fix:\n\n**Fix 1 - TextVariants → ContentVariants:** Replace `TextVariants` with `ContentVariants` in the import and all usages. The member names (h1, p, etc.) remain the same.\n\n**Fix 2 - Text → Content:** Remove `<Text>` component and replace with `<Content>`. The `component` prop maps to `Content.component`, `children` maps to `Content.children`.\n\n**Fix 3 - TextContent → Content:** Replace `<TextContent>` with `<Content>`. The `children` prop maps directly.\n\n**Fix 4 - TextList → Content:** Replace `<TextList>` with `<Content>`. The `component` prop maps to `Content.component`.\n\n**Fix 5 - TextListItem → Content:** Replace `<TextListItem>` with `<Content>`. The `component` prop maps to `Content.component`.\n\nLet me think about the JSX structure:\n\n- `<TextContent>` → `<Content>` (wrapper)\n- `<Text component={TextVariants.h1}>Heading</Text>` → `<Content component={ContentVariants.h1}>Heading</Content>`\n- `<Text component={TextVariants.p}>Paragraph text</Text>` → `<Content component={ContentVariants.p}>Paragraph text</Content>`\n- `<TextList>` → `<Content component=\"ul\">` (TextList defaults to `ul`)\n- `<TextListItem>Item 1</TextListItem>` → `<Content component=\"li\">Item 1</Content>`\n\nWait - let me reconsider. The migration says `<Text>` should have its props moved to `<Content>`. But `<Text>` already renders inside `<TextContent>`. The key insight is:\n\n- `TextContent` was a wrapper that applied text styling — it becomes `Content`\n- `Text` was for individual text elements with a `component` prop — it also becomes `Content`\n- `TextList` becomes `Content` with appropriate component\n- `TextListItem` becomes `Content` with appropriate component\n\nSo all four components become `Content`, and `TextVariants` becomes `ContentVariants`.\n\nThe import changes from:\n```\nimport { Text, TextContent, TextList, TextListItem, TextVariants } from \"@patternfly/react-core\";\n```\nto:\n```\nimport { Content, ContentVariants } from \"@patternfly/react-core\";\n```\n\nNow let me write the migrated file:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_011mELtykys4Z3qDc1czMHAF",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "content": "import React from \"react\";\nimport { Content, ContentVariants } from \"@patternfly/react-core\";\n\nexport const TC077_TextToContent: React.FC = () => (\n  <Content>\n    <Content component={ContentVariants.h1}>Heading</Content>\n    <Content component={ContentVariants.p}>Paragraph text</Content>\n    <Content component=\"ul\">\n      <Content component=\"li\">Item 1</Content>\n      <Content component=\"li\">Item 2</Content>\n    </Content>\n  </Content>\n);\n",
+                      "path": "/workspace/src/test-cases/TC077-text-to-content.tsx"
+                    },
+                    "name": "write"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345617,
+            "id": "msg_vrtx_01Ay5xAx9jCiq8Rr8gMazHx2",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_011mELtykys4Z3qDc1czMHAF",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Wrote /workspace/src/test-cases/TC077-text-to-content.tsx (13 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345627,
+            "id": "msg_5fed6ffc-ee5d-4d5e-b65a-43adc65346bd",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "## Changes Applied\n\n| Fix | Rule | Change Made |\n|-----|------|-------------|\n| **Fix 1** | `semver-packages-react-core-src-components-text-text-d-ts-textvariants-removed` | Renamed `TextVariants` → `ContentVariants` in import and all JSX usages. Member names (`h1`, `p`) remain unchanged. |\n| **Fix 2** | `semver-text-component-import-deprecated` | Replaced `<Text>` → `<Content>` in JSX (2 occurrences). Removed `Text` from import. Props (`component`, `children`) carried over to `Content`. |\n| **Fix 3** | `semver-textcontent-component-import-deprecated` | Replaced `<TextContent>` → `<Content>` as the outer wrapper. Removed `TextContent` from import. `children` prop carried over. |\n| **Fix 4** | `semver-textlist-component-import-deprecated` | Replaced `<TextList>` → `<Content component=\"ul\">` (TextList defaults to `ul`). Removed `TextList` from import. |\n| **Fix 5** | `semver-textlistitem-component-import-deprecated` | Replaced `<TextListItem>` → `<Content component=\"li\">` (2 occurrences, TextListItem defaults to `li`). Removed `TextListItem` from import. |\n\nAll 5 fixes applied. The import was consolidated from `{ Text, TextContent, TextList, TextListItem, TextVariants }` down to `{ Content, ContentVariants }`.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345629,
+            "id": "msg_vrtx_01HSd7gqjbw64peQaJLZkqSU",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 27486,
+          "output_tokens": 1282,
+          "status": "completed",
+          "total_tokens": 28768
+        }
+      },
+      "prompt": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC077-text-to-content.tsx\n\nApply ALL of the following 5 fixes to this file:\n\n### Fix 1\nLine: 2\nRule [semver-packages-react-core-src-components-text-text-d-ts-textvariants-removed]:\nType-alias 'TextVariants' was removed (type-alias): Exported enum `TextVariants` was removed — migrate to `ContentVariants`.\n  Matching props (use on `ContentVariants` instead): a, blockquote, h1, h2, h3, h4, h5, h6, p, pre, small\n\nFile: packages/react-core/src/components/Text/Text.d.ts\nBefore: enum: TextVariants\n\nIncident context:\n  importedName: TextVariants\n  localName: TextVariants\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\nFrom: TextVariants\nTo: ContentVariants\nReplacement: ContentVariants\nMember mappings:\n  pre -> pre\n  h2 -> h2\n  h4 -> h4\n  small -> small\n  a -> a\n  h3 -> h3\n  p -> p\n  h1 -> h1\n  h5 -> h5\n  h6 -> h6\n  blockquote -> blockquote\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Text, TextContent, TextList, TextListItem, TextVariants } from \"@patternfly/react-core\";\n    3  \n\n```\n\n### Fix 2\nLine: 2\nRule [semver-text-component-import-deprecated]:\nMIGRATION: Replace <Text> with props on <Content>.\n\nProperty mapping:\n  - Text.children  →  Content.children\n  - Text.ouiaSafe  →  Content.ouiaSafe\n  - Text.component  →  Content.component\n  - Text.className  →  Content.className\n  - Text.ouiaId  →  Content.ouiaId\n  - Text.isVisitedLink  →  Content.isVisitedLink\n\nRemove <Text> from JSX and move its props to <Content>.\nAlso remove Text from the import statement.\n\nIncident context:\n  importedName: Text\n  localName: Text\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Text, TextContent, TextList, TextListItem, TextVariants } from \"@patternfly/react-core\";\n    3  \n\n```\n\n### Fix 3\nLine: 2\nRule [semver-textcontent-component-import-deprecated]:\nMIGRATION: Replace <TextContent> with props on <Content>.\n\nProperty mapping:\n  - TextContent.children  →  Content.children\n  - TextContent.className  →  Content.className\n  - TextContent.isVisited  →  Content.isVisitedLink (renamed)\n\nRemove <TextContent> from JSX and move its props to <Content>.\nAlso remove TextContent from the import statement.\n\nIncident context:\n  importedName: TextContent\n  localName: TextContent\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Text, TextContent, TextList, TextListItem, TextVariants } from \"@patternfly/react-core\";\n    3  \n\n```\n\n### Fix 4\nLine: 2\nRule [semver-textlist-component-import-deprecated]:\nMIGRATION: Replace <TextList> with props on <Content>.\n\nProperty mapping:\n  - TextList.children  →  Content.children\n  - TextList.component  →  Content.component\n  - TextList.className  →  Content.className\n  - TextList.isPlain  →  Content.isPlainList (renamed)\n\nRemove <TextList> from JSX and move its props to <Content>.\nAlso remove TextList from the import statement.\n\nIncident context:\n  importedName: TextList\n  localName: TextList\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Text, TextContent, TextList, TextListItem, TextVariants } from \"@patternfly/react-core\";\n    3  \n\n```\n\n### Fix 5\nLine: 2\nRule [semver-textlistitem-component-import-deprecated]:\nMIGRATION: Replace <TextListItem> with props on <Content>.\n\nProperty mapping:\n  - TextListItem.children  →  Content.children\n  - TextListItem.className  →  Content.className\n  - TextListItem.component  →  Content.component\n\nRemove <TextListItem> from JSX and move its props to <Content>.\nAlso remove TextListItem from the import statement.\n\nIncident context:\n  importedName: TextListItem\n  localName: TextListItem\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Text, TextContent, TextList, TextListItem, TextVariants } from \"@patternfly/react-core\";\n    3  \n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC077-text-to-content.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+      "response": "## Changes Applied\n\n| Fix | Rule | Change Made |\n|-----|------|-------------|\n| **Fix 1** | `semver-packages-react-core-src-components-text-text-d-ts-textvariants-removed` | Renamed `TextVariants` → `ContentVariants` in import and all JSX usages. Member names (`h1`, `p`) remain unchanged. |\n| **Fix 2** | `semver-text-component-import-deprecated` | Replaced `<Text>` → `<Content>` in JSX (2 occurrences). Removed `Text` from import. Props (`component`, `children`) carried over to `Content`. |\n| **Fix 3** | `semver-textcontent-component-import-deprecated` | Replaced `<TextContent>` → `<Content>` as the outer wrapper. Removed `TextContent` from import. `children` prop carried over. |\n| **Fix 4** | `semver-textlist-component-import-deprecated` | Replaced `<TextList>` → `<Content component=\"ul\">` (TextList defaults to `ul`). Removed `TextList` from import. |\n| **Fix 5** | `semver-textlistitem-component-import-deprecated` | Replaced `<TextListItem>` → `<Content component=\"li\">` (2 occurrences, TextListItem defaults to `li`). Removed `TextListItem` from import. |\n\nAll 5 fixes applied. The import was consolidated from `{ Text, TextContent, TextList, TextListItem, TextVariants }` down to `{ Content, ContentVariants }`.",
+      "response_length": 1237,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 22.650486786,
+  "file": "/workspace/src/test-cases/TC077-text-to-content.tsx",
+  "rule_ids": [
+    "semver-packages-react-core-src-components-text-text-d-ts-textvariants-removed",
+    "semver-text-component-import-deprecated",
+    "semver-textcontent-component-import-deprecated",
+    "semver-textlist-component-import-deprecated",
+    "semver-textlistitem-component-import-deprecated"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

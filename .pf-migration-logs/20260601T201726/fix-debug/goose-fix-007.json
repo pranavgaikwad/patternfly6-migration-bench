@@ -1,0 +1,256 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 16.572026411,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC007-button-icon-to-prop.tsx\n\nApply ALL of the following 2 fixes to this file:\n\n### Fix 1\nLines: 7, 8\nRule [semver-packages-react-core-src-components-button-button-buttonprops-d-ts-button-variant-type-changed]:\nProperty 'Button.variant' had its type changed (property): Return type of `variant` changed from `'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'` to `'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'`\n\nFile: packages/react-core/src/components/Button/Button.ButtonProps.d.ts\nBefore: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'\nAfter: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  propName: variant\n  propValue: plain\n\nFix strategy:\nStrategy: PropTypeChange\nComponent: Button\nProp: variant\nFrom: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'\nTo: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'\n\nThis rule affects multiple locations in the file. Apply ALL steps together as one logical change.\n\nCode contexts:\n```\n  (line 7):\n    6    <div>\n    7      <Button variant=\"plain\"><TimesIcon /></Button>\n    8      <Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>\n\n  (line 8):\n    7      <Button variant=\"plain\"><TimesIcon /></Button>\n    8      <Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>\n    9    </div>\n\n```\n\n### Fix 2\nLines: 7, 8\nRule [sd-icon-children-to-prop-button]:\nIn PatternFly v6, icon content in <Button> must be passed to the `icon` prop instead of as children.\n\nIf <Button> contains only an icon element (from @patternfly/react-icons), move it to the `icon` prop and make the element self-closing:\n  Before: <Button variant=\"plain\"><TimesIcon /></Button>\n  After:  <Button variant=\"plain\" icon={<TimesIcon />} />\n\nIf <Button> contains an icon AND text, move just the icon:\n  Before: <Button><PlusCircleIcon /> Add item</Button>\n  After:  <Button icon={<PlusCircleIcon />}>Add item</Button>\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  parentName: div\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Button\nProp: icon\n\nThis rule affects multiple locations in the file. Apply ALL steps together as one logical change.\n\nCode contexts:\n```\n  (line 7):\n    6    <div>\n    7      <Button variant=\"plain\"><TimesIcon /></Button>\n    8      <Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>\n\n  (line 8):\n    7      <Button variant=\"plain\"><TimesIcon /></Button>\n    8      <Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>\n    9    </div>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC007-button-icon-to-prop.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345222,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nLet me start by reading the file to understand its current state.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01T4PthPNqH8STGxPq7LkBmi",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC007-button-icon-to-prop.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345223,
+            "id": "msg_vrtx_01BSpYbVK45cMXeZvcNTknED",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01T4PthPNqH8STGxPq7LkBmi",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Button } from \"@patternfly/react-core\";\n     3\timport { TimesIcon, PlusCircleIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC007_ButtonIconToProp: React.FC = () => (\n     6\t  <div>\n     7\t    <Button variant=\"plain\"><TimesIcon /></Button>\n     8\t    <Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>\n     9\t  </div>\n    10\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Button } from \"@patternfly/react-core\";\n     3\timport { TimesIcon, PlusCircleIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC007_ButtonIconToProp: React.FC = () => (\n     6\t  <div>\n     7\t    <Button variant=\"plain\"><TimesIcon /></Button>\n     8\t    <Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>\n     9\t  </div>\n    10\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345224,
+            "id": "msg_b1087b20-9734-40d7-be6c-a56de55b2a77",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through each fix:\n\n**Fix 1 (PropTypeChange for `variant`):** The type of `Button.variant` changed to add `'stateful'` as an option. The existing values used in the file are `\"plain\"` (line 7) and `\"primary\"` (line 8) — both are still valid in the new type. This fix is informational and requires **no code changes**.\n\n**Fix 2 (Icon children to prop):**\n- **Line 7:** `<Button variant=\"plain\"><TimesIcon /></Button>` — Button contains ONLY an icon. Move it to the `icon` prop and make self-closing:\n  → `<Button variant=\"plain\" icon={<TimesIcon />} />`\n- **Line 8:** `<Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>` — Button contains an icon AND text. Move just the icon:\n  → `<Button variant=\"primary\" icon={<PlusCircleIcon />}>Add item</Button>`\n\nLet me apply these changes:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_011SuB5LCQ8jgmNQA13TVrHm",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "    <Button variant=\"plain\" icon={<TimesIcon />} />\n    <Button variant=\"primary\" icon={<PlusCircleIcon />}>Add item</Button>",
+                      "before": "    <Button variant=\"plain\"><TimesIcon /></Button>\n    <Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>",
+                      "path": "/workspace/src/test-cases/TC007-button-icon-to-prop.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345225,
+            "id": "msg_vrtx_01E3483ajNSAVqqFv7UEhExy",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_011SuB5LCQ8jgmNQA13TVrHm",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC007-button-icon-to-prop.tsx (2 lines -> 2 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345231,
+            "id": "msg_4267f8d7-5c60-4830-9d58-eefae1b6e7f4",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me verify the final result:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01QksGgivkAyeczJCFbNcDfJ",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC007-button-icon-to-prop.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345232,
+            "id": "msg_vrtx_01Fu9LKufQWXMvM1uJAeJphB",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01QksGgivkAyeczJCFbNcDfJ",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Button } from \"@patternfly/react-core\";\n     3\timport { TimesIcon, PlusCircleIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC007_ButtonIconToProp: React.FC = () => (\n     6\t  <div>\n     7\t    <Button variant=\"plain\" icon={<TimesIcon />} />\n     8\t    <Button variant=\"primary\" icon={<PlusCircleIcon />}>Add item</Button>\n     9\t  </div>\n    10\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Button } from \"@patternfly/react-core\";\n     3\timport { TimesIcon, PlusCircleIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC007_ButtonIconToProp: React.FC = () => (\n     6\t  <div>\n     7\t    <Button variant=\"plain\" icon={<TimesIcon />} />\n     8\t    <Button variant=\"primary\" icon={<PlusCircleIcon />}>Add item</Button>\n     9\t  </div>\n    10\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345233,
+            "id": "msg_a162fb28-9c8c-462f-b852-38cd0374c97b",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "The file looks correct. All imports are still used (`TimesIcon` and `PlusCircleIcon` are referenced in the `icon` props), and the structure is clean.\n\n## Changes Applied\n\n1. **Fix 1 — `Button.variant` type changed** (PropTypeChange): **No code change needed.** The values used (`\"plain\"` and `\"primary\"`) are both valid in the new type union which added `'stateful'` as an option. No existing usage is affected.\n\n2. **Fix 2 — Icon children to `icon` prop** (LlmAssisted): **Applied.**\n   - **Line 7:** `<Button variant=\"plain\"><TimesIcon /></Button>` → `<Button variant=\"plain\" icon={<TimesIcon />} />` (icon-only button made self-closing with icon moved to prop)\n   - **Line 8:** `<Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>` → `<Button variant=\"primary\" icon={<PlusCircleIcon />}>Add item</Button>` (icon moved to prop, text remains as children)",
+                "type": "text"
+              }
+            ],
+            "created": 1780345233,
+            "id": "msg_vrtx_019WudgDr17Wy82AgpqUDqdV",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 35272,
+          "output_tokens": 844,
+          "status": "completed",
+          "total_tokens": 36116
+        }
+      },
+      "prompt": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC007-button-icon-to-prop.tsx\n\nApply ALL of the following 2 fixes to this file:\n\n### Fix 1\nLines: 7, 8\nRule [semver-packages-react-core-src-components-button-button-buttonprops-d-ts-button-variant-type-changed]:\nProperty 'Button.variant' had its type changed (property): Return type of `variant` changed from `'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'` to `'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'`\n\nFile: packages/react-core/src/components/Button/Button.ButtonProps.d.ts\nBefore: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'\nAfter: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  propName: variant\n  propValue: plain\n\nFix strategy:\nStrategy: PropTypeChange\nComponent: Button\nProp: variant\nFrom: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'\nTo: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'\n\nThis rule affects multiple locations in the file. Apply ALL steps together as one logical change.\n\nCode contexts:\n```\n  (line 7):\n    6    <div>\n    7      <Button variant=\"plain\"><TimesIcon /></Button>\n    8      <Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>\n\n  (line 8):\n    7      <Button variant=\"plain\"><TimesIcon /></Button>\n    8      <Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>\n    9    </div>\n\n```\n\n### Fix 2\nLines: 7, 8\nRule [sd-icon-children-to-prop-button]:\nIn PatternFly v6, icon content in <Button> must be passed to the `icon` prop instead of as children.\n\nIf <Button> contains only an icon element (from @patternfly/react-icons), move it to the `icon` prop and make the element self-closing:\n  Before: <Button variant=\"plain\"><TimesIcon /></Button>\n  After:  <Button variant=\"plain\" icon={<TimesIcon />} />\n\nIf <Button> contains an icon AND text, move just the icon:\n  Before: <Button><PlusCircleIcon /> Add item</Button>\n  After:  <Button icon={<PlusCircleIcon />}>Add item</Button>\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  parentName: div\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Button\nProp: icon\n\nThis rule affects multiple locations in the file. Apply ALL steps together as one logical change.\n\nCode contexts:\n```\n  (line 7):\n    6    <div>\n    7      <Button variant=\"plain\"><TimesIcon /></Button>\n    8      <Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>\n\n  (line 8):\n    7      <Button variant=\"plain\"><TimesIcon /></Button>\n    8      <Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>\n    9    </div>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC007-button-icon-to-prop.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+      "response": "The file looks correct. All imports are still used (`TimesIcon` and `PlusCircleIcon` are referenced in the `icon` props), and the structure is clean.\n\n## Changes Applied\n\n1. **Fix 1 — `Button.variant` type changed** (PropTypeChange): **No code change needed.** The values used (`\"plain\"` and `\"primary\"`) are both valid in the new type union which added `'stateful'` as an option. No existing usage is affected.\n\n2. **Fix 2 — Icon children to `icon` prop** (LlmAssisted): **Applied.**\n   - **Line 7:** `<Button variant=\"plain\"><TimesIcon /></Button>` → `<Button variant=\"plain\" icon={<TimesIcon />} />` (icon-only button made self-closing with icon moved to prop)\n   - **Line 8:** `<Button variant=\"primary\"><PlusCircleIcon /> Add item</Button>` → `<Button variant=\"primary\" icon={<PlusCircleIcon />}>Add item</Button>` (icon moved to prop, text remains as children)",
+      "response_length": 874,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 16.572253912,
+  "file": "/workspace/src/test-cases/TC007-button-icon-to-prop.tsx",
+  "rule_ids": [
+    "semver-packages-react-core-src-components-button-button-buttonprops-d-ts-button-variant-type-changed",
+    "sd-icon-children-to-prop-button"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

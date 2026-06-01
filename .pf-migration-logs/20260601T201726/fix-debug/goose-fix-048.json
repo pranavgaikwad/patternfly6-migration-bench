@@ -1,0 +1,380 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 0.0,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC054-notauthorized-props.tsx\nLine: 2\n\nMigration rule [semver-notauthorized-component-import-deprecated]:\nMIGRATION: Replace <NotAuthorized> with props on <UnauthorizedAccess>.\n\nProperty mapping:\n  - NotAuthorized.className  →  UnauthorizedAccess.className\n  - NotAuthorized.prevPageButtonText  →  UnauthorizedAccess.prevPageButtonText\n  - NotAuthorized.showReturnButton  →  UnauthorizedAccess.showReturnButton\n  - NotAuthorized.primaryAction  →  UnauthorizedAccess.primaryAction\n  - NotAuthorized.ouiaId  →  UnauthorizedAccess.ouiaId\n  - NotAuthorized.serviceName  →  UnauthorizedAccess.serviceName\n  - NotAuthorized.icon  →  UnauthorizedAccess.icon\n  - NotAuthorized.secondaryActions  →  UnauthorizedAccess.secondaryActions\n  - NotAuthorized.toLandingPageUrl  →  UnauthorizedAccess.toLandingPageUrl\n  - NotAuthorized.toLandingPageText  →  UnauthorizedAccess.toLandingPageText\n  - NotAuthorized.title  →  UnauthorizedAccess.titleText (renamed)\n  - NotAuthorized.description  →  UnauthorizedAccess.bodyText (renamed)\n\nRemove <NotAuthorized> from JSX and move its props to <UnauthorizedAccess>.\nAlso remove NotAuthorized from the import statement.\n\nIncident context:\n  importedName: NotAuthorized\n  localName: NotAuthorized\n  module: @patternfly/react-component-groups\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { NotAuthorized } from \"@patternfly/react-component-groups\";\n    3  \n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC054-notauthorized-props.tsx\n2. Apply ONLY the change described by the migration rule at or near line 2\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+                "type": "text"
+              }
+            ],
+            "created": 1780345505,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nLet me start by reading the file to understand its full contents.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_011U9SgidfDWVfWpDFdziJpx",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC054-notauthorized-props.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345507,
+            "id": "msg_vrtx_01Tt5SYdDKPeYgFt9ttBgyRQ",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_011U9SgidfDWVfWpDFdziJpx",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { NotAuthorized } from \"@patternfly/react-component-groups\";\n     3\t\n     4\texport const TC054_NotAuthorizedProps: React.FC = () => (\n     5\t  <NotAuthorized\n     6\t    title=\"Access denied\"\n     7\t    description=\"You do not have permission to view this page.\"\n     8\t  />\n     9\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { NotAuthorized } from \"@patternfly/react-component-groups\";\n     3\t\n     4\texport const TC054_NotAuthorizedProps: React.FC = () => (\n     5\t  <NotAuthorized\n     6\t    title=\"Access denied\"\n     7\t    description=\"You do not have permission to view this page.\"\n     8\t  />\n     9\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345508,
+            "id": "msg_75b16697-6594-4a32-b514-fd84a2597225",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through the fix:\n\n1. **Import change**: Replace `NotAuthorized` with `UnauthorizedAccess` in the import from `@patternfly/react-component-groups`.\n2. **JSX change**: Replace `<NotAuthorized` with `<UnauthorizedAccess` and the closing `/>`.\n3. **Prop renames**: \n   - `title` → `titleText`\n   - `description` → `bodyText`\n4. All other props would map 1:1, but only `title` and `description` are used here, and both are renamed.\n\nLet me apply the changes:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01NiMvQjbDrnMwbjPUujVoBY",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "import { UnauthorizedAccess } from \"@patternfly/react-component-groups\";",
+                      "before": "import { NotAuthorized } from \"@patternfly/react-component-groups\";",
+                      "path": "/workspace/src/test-cases/TC054-notauthorized-props.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345509,
+            "id": "msg_vrtx_0182y77PjqyosqQh2dg8PHqy",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01NiMvQjbDrnMwbjPUujVoBY",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC054-notauthorized-props.tsx (1 lines -> 1 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345513,
+            "id": "msg_f1fe6fa7-78df-40cf-8a7d-e8710d8d98cf",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_014iFzd9gEB7X2yvrBmTh5st",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "  <UnauthorizedAccess\n    titleText=\"Access denied\"\n    bodyText=\"You do not have permission to view this page.\"\n  />",
+                      "before": "  <NotAuthorized\n    title=\"Access denied\"\n    description=\"You do not have permission to view this page.\"\n  />",
+                      "path": "/workspace/src/test-cases/TC054-notauthorized-props.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345515,
+            "id": "msg_vrtx_01AyFk7uncHK2BVAbkXiyVLc",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_014iFzd9gEB7X2yvrBmTh5st",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC054-notauthorized-props.tsx (4 lines -> 4 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345515,
+            "id": "msg_547e4bb9-f1e5-4b86-ba71-f4426afe433c",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me verify the final file:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01L8wdT9ZHC1dPjAZYJEc1HM",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC054-notauthorized-props.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345516,
+            "id": "msg_vrtx_013pqFd8RQkt1SwsnTSugMrk",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01L8wdT9ZHC1dPjAZYJEc1HM",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { UnauthorizedAccess } from \"@patternfly/react-component-groups\";\n     3\t\n     4\texport const TC054_NotAuthorizedProps: React.FC = () => (\n     5\t  <UnauthorizedAccess\n     6\t    titleText=\"Access denied\"\n     7\t    bodyText=\"You do not have permission to view this page.\"\n     8\t  />\n     9\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { UnauthorizedAccess } from \"@patternfly/react-component-groups\";\n     3\t\n     4\texport const TC054_NotAuthorizedProps: React.FC = () => (\n     5\t  <UnauthorizedAccess\n     6\t    titleText=\"Access denied\"\n     7\t    bodyText=\"You do not have permission to view this page.\"\n     8\t  />\n     9\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345517,
+            "id": "msg_df93da5c-cda8-4d72-b804-5c610904f6a0",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "The file looks correct. Let me also check for any companion test files:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_017ocqKEMWFeonTpmZC3zjZm",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "find /workspace/src/test-cases -name \"*TC054*\" -o -name \"*notauthorized-props*\" 2>/dev/null"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345518,
+            "id": "msg_vrtx_01WgeaAbv5rngnS3TKmPC9Kr",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_017ocqKEMWFeonTpmZC3zjZm",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "/workspace/src/test-cases/TC054-notauthorized-props.tsx",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "/workspace/src/test-cases/TC054-notauthorized-props.tsx"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345519,
+            "id": "msg_d372fed0-7121-4bca-afb8-9df1e71627c6",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "I've reached the maximum number of actions I can do without user input. Would you like me to continue?",
+                "type": "text"
+              }
+            ],
+            "created": 1780345519,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 41318,
+          "output_tokens": 717,
+          "status": "completed",
+          "total_tokens": 42035
+        }
+      },
+      "prompt": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC054-notauthorized-props.tsx\nLine: 2\n\nMigration rule [semver-notauthorized-component-import-deprecated]:\nMIGRATION: Replace <NotAuthorized> with props on <UnauthorizedAccess>.\n\nProperty mapping:\n  - NotAuthorized.className  →  UnauthorizedAccess.className\n  - NotAuthorized.prevPageButtonText  →  UnauthorizedAccess.prevPageButtonText\n  - NotAuthorized.showReturnButton  →  UnauthorizedAccess.showReturnButton\n  - NotAuthorized.primaryAction  →  UnauthorizedAccess.primaryAction\n  - NotAuthorized.ouiaId  →  UnauthorizedAccess.ouiaId\n  - NotAuthorized.serviceName  →  UnauthorizedAccess.serviceName\n  - NotAuthorized.icon  →  UnauthorizedAccess.icon\n  - NotAuthorized.secondaryActions  →  UnauthorizedAccess.secondaryActions\n  - NotAuthorized.toLandingPageUrl  →  UnauthorizedAccess.toLandingPageUrl\n  - NotAuthorized.toLandingPageText  →  UnauthorizedAccess.toLandingPageText\n  - NotAuthorized.title  →  UnauthorizedAccess.titleText (renamed)\n  - NotAuthorized.description  →  UnauthorizedAccess.bodyText (renamed)\n\nRemove <NotAuthorized> from JSX and move its props to <UnauthorizedAccess>.\nAlso remove NotAuthorized from the import statement.\n\nIncident context:\n  importedName: NotAuthorized\n  localName: NotAuthorized\n  module: @patternfly/react-component-groups\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { NotAuthorized } from \"@patternfly/react-component-groups\";\n    3  \n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC054-notauthorized-props.tsx\n2. Apply ONLY the change described by the migration rule at or near line 2\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+      "response": "I've reached the maximum number of actions I can do without user input. Would you like me to continue?",
+      "response_length": 102,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 14.068584257,
+  "file": "/workspace/src/test-cases/TC054-notauthorized-props.tsx",
+  "rule_ids": [
+    "semver-notauthorized-component-import-deprecated"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

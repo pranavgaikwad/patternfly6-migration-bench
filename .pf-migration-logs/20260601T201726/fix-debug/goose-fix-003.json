@@ -1,0 +1,321 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 0.0,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC003-accordion-toggle-isExpanded.tsx\nLine: 9\n\nMigration rule [family:Accordion]:\n## Accordion Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Accordion asDefinitionList={...} displaySize={...} headingLevel={...} isBordered={...} togglePosition={...}>\n    <AccordionItem isExpanded={...}>\n      <AccordionContent component={...} contentBodyProps={...} id={...} isCustomContent={...} isFixed={...} />\n      <AccordionToggle component={...} id={...} />\n    </AccordionItem>\n    <AccordionContent component={...} contentBodyProps={...} id={...} isCustomContent={...} isFixed={...} />\n    <AccordionToggle component={...} id={...} />\n  </Accordion>\n```\n\nProps that stay on <Accordion>: asDefinitionList, displaySize, headingLevel, isBordered, togglePosition\n\nAdd imports: AccordionItem from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 9: [sd-prop-moved-accordion-isexpanded-from-toggle-to-item]\n    componentName: AccordionToggle\n    module: @patternfly/react-core\n    propName: isExpanded\n    propValue: expanded\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: AccordionToggle\n      Prop: isExpanded\n      From: isExpanded\n      Replacement: AccordionItem\n\nCode contexts:\n  (line 9):\n    8        <AccordionItem>\n    9          <AccordionToggle onClick={() => setExpanded(!expanded)} isExpanded={expanded} id=\"tc003-toggle\">\n   10            Toggle\n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC003-accordion-toggle-isExpanded.tsx\n2. Apply ONLY the change described by the migration rule at or near line 9\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+                "type": "text"
+              }
+            ],
+            "created": 1780345198,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nLet me start by reading the file to understand its current state.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01TLRv21k2zN2BkwSd8haqts",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC003-accordion-toggle-isExpanded.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345199,
+            "id": "msg_vrtx_018dsx8yNxpiV8QoKtSuAefo",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01TLRv21k2zN2BkwSd8haqts",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Accordion, AccordionContent, AccordionItem, AccordionToggle } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC003_AccordionToggleIsExpanded: React.FC = () => {\n     5\t  const [expanded, setExpanded] = React.useState(true);\n     6\t  return (\n     7\t    <Accordion>\n     8\t      <AccordionItem>\n     9\t        <AccordionToggle onClick={() => setExpanded(!expanded)} id=\"tc003-toggle\">\n    10\t          Toggle\n    11\t        </AccordionToggle>\n    12\t        <AccordionContent>Content</AccordionContent>\n    13\t      </AccordionItem>\n    14\t    </Accordion>\n    15\t  );\n    16\t};",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Accordion, AccordionContent, AccordionItem, AccordionToggle } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC003_AccordionToggleIsExpanded: React.FC = () => {\n     5\t  const [expanded, setExpanded] = React.useState(true);\n     6\t  return (\n     7\t    <Accordion>\n     8\t      <AccordionItem>\n     9\t        <AccordionToggle onClick={() => setExpanded(!expanded)} id=\"tc003-toggle\">\n    10\t          Toggle\n    11\t        </AccordionToggle>\n    12\t        <AccordionContent>Content</AccordionContent>\n    13\t      </AccordionItem>\n    14\t    </Accordion>\n    15\t  );\n    16\t};"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345200,
+            "id": "msg_919c076e-c61c-4f02-b256-7cb02e532b73",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me reason through this:\n\n**Migration rule:** The `isExpanded` prop needs to move from `<AccordionToggle>` to `<AccordionItem>`.\n\n**Current state of the file:** Looking at line 9, the `isExpanded={expanded}` prop is already **removed** from `<AccordionToggle>`. However, looking at line 8, `<AccordionItem>` does **not** have `isExpanded={expanded}` on it yet.\n\nSo the migration is only half-applied. The `isExpanded` was removed from `AccordionToggle` but not added to `AccordionItem`. I need to add `isExpanded={expanded}` to `<AccordionItem>`.\n\nLet me also check: the `expanded` state variable is still used in the `onClick` handler on line 9, so it's not dead code.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01RkwGc1iigaraeHnUqr41My",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "      <AccordionItem isExpanded={expanded}>",
+                      "before": "      <AccordionItem>",
+                      "path": "/workspace/src/test-cases/TC003-accordion-toggle-isExpanded.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345201,
+            "id": "msg_vrtx_01Phc4ih78c1d7fAT1YNDELB",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01RkwGc1iigaraeHnUqr41My",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC003-accordion-toggle-isExpanded.tsx (1 lines -> 1 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345206,
+            "id": "msg_86b480ef-86bd-42a6-aff3-a09cfcb0cab0",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me verify the final file:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_015daPxoYvir7sQAcPEMd2J8",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC003-accordion-toggle-isExpanded.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345208,
+            "id": "msg_vrtx_01YDsva9bJmUq4apfSgtjmnC",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_015daPxoYvir7sQAcPEMd2J8",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Accordion, AccordionContent, AccordionItem, AccordionToggle } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC003_AccordionToggleIsExpanded: React.FC = () => {\n     5\t  const [expanded, setExpanded] = React.useState(true);\n     6\t  return (\n     7\t    <Accordion>\n     8\t      <AccordionItem isExpanded={expanded}>\n     9\t        <AccordionToggle onClick={() => setExpanded(!expanded)} id=\"tc003-toggle\">\n    10\t          Toggle\n    11\t        </AccordionToggle>\n    12\t        <AccordionContent>Content</AccordionContent>\n    13\t      </AccordionItem>\n    14\t    </Accordion>\n    15\t  );\n    16\t};",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Accordion, AccordionContent, AccordionItem, AccordionToggle } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC003_AccordionToggleIsExpanded: React.FC = () => {\n     5\t  const [expanded, setExpanded] = React.useState(true);\n     6\t  return (\n     7\t    <Accordion>\n     8\t      <AccordionItem isExpanded={expanded}>\n     9\t        <AccordionToggle onClick={() => setExpanded(!expanded)} id=\"tc003-toggle\">\n    10\t          Toggle\n    11\t        </AccordionToggle>\n    12\t        <AccordionContent>Content</AccordionContent>\n    13\t      </AccordionItem>\n    14\t    </Accordion>\n    15\t  );\n    16\t};"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345209,
+            "id": "msg_cda2bb03-fd87-45dc-80e3-c65e8afd6281",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "The file looks correct. Let me verify there are no companion test files:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01SAaLKZxBUfXSLnv5jq7myo",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "find /workspace/src/test-cases -name \"TC003*\" -type f 2>/dev/null"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345210,
+            "id": "msg_vrtx_01LNrxzg8SD856RNMULh9DYq",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01SAaLKZxBUfXSLnv5jq7myo",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "/workspace/src/test-cases/TC003-accordion-toggle-isExpanded.tsx",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "/workspace/src/test-cases/TC003-accordion-toggle-isExpanded.tsx"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345211,
+            "id": "msg_bcd78062-83d8-49c8-993a-e25d79d89d4a",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "No companion test files found. The migration is complete.\n\n## Changes Applied\n\n1. **Added `isExpanded={expanded}` to `<AccordionItem>`** (line 8): The migration rule specifies that the `isExpanded` prop must move from `<AccordionToggle>` to `<AccordionItem>`. The prop had already been removed from `<AccordionToggle>` but was not yet added to `<AccordionItem>`. Added it to complete the migration.\n\nNo other changes were needed:\n- The `AccordionItem` import was already present.\n- The `expanded` state variable and `setExpanded` in `onClick` remain in use and are not dead code.\n- No test files required updates.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345213,
+            "id": "msg_vrtx_01XkNLLezRNPTnCMd9dq5BET",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 41941,
+          "output_tokens": 758,
+          "status": "completed",
+          "total_tokens": 42699
+        }
+      },
+      "prompt": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC003-accordion-toggle-isExpanded.tsx\nLine: 9\n\nMigration rule [family:Accordion]:\n## Accordion Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Accordion asDefinitionList={...} displaySize={...} headingLevel={...} isBordered={...} togglePosition={...}>\n    <AccordionItem isExpanded={...}>\n      <AccordionContent component={...} contentBodyProps={...} id={...} isCustomContent={...} isFixed={...} />\n      <AccordionToggle component={...} id={...} />\n    </AccordionItem>\n    <AccordionContent component={...} contentBodyProps={...} id={...} isCustomContent={...} isFixed={...} />\n    <AccordionToggle component={...} id={...} />\n  </Accordion>\n```\n\nProps that stay on <Accordion>: asDefinitionList, displaySize, headingLevel, isBordered, togglePosition\n\nAdd imports: AccordionItem from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 9: [sd-prop-moved-accordion-isexpanded-from-toggle-to-item]\n    componentName: AccordionToggle\n    module: @patternfly/react-core\n    propName: isExpanded\n    propValue: expanded\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: AccordionToggle\n      Prop: isExpanded\n      From: isExpanded\n      Replacement: AccordionItem\n\nCode contexts:\n  (line 9):\n    8        <AccordionItem>\n    9          <AccordionToggle onClick={() => setExpanded(!expanded)} isExpanded={expanded} id=\"tc003-toggle\">\n   10            Toggle\n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC003-accordion-toggle-isExpanded.tsx\n2. Apply ONLY the change described by the migration rule at or near line 9\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+      "response": "No companion test files found. The migration is complete.\n\n## Changes Applied\n\n1. **Added `isExpanded={expanded}` to `<AccordionItem>`** (line 8): The migration rule specifies that the `isExpanded` prop must move from `<AccordionToggle>` to `<AccordionItem>`. The prop had already been removed from `<AccordionToggle>` but was not yet added to `<AccordionItem>`. Added it to complete the migration.\n\nNo other changes were needed:\n- The `AccordionItem` import was already present.\n- The `expanded` state variable and `setExpanded` in `onClick` remain in use and are not dead code.\n- No test files required updates.",
+      "response_length": 613,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 22.655891673,
+  "file": "/workspace/src/test-cases/TC003-accordion-toggle-isExpanded.tsx",
+  "rule_ids": [
+    "family:Accordion"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

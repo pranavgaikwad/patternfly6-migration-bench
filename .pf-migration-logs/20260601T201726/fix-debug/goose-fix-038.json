@@ -1,0 +1,257 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 33.167939919,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC044-masthead-structure.tsx\n\nApply ALL of the following 4 fixes to this file:\n\n### Fix 1\nLine: 8\nRule [semver-packages-react-core-src-components-button-button-buttonprops-d-ts-button-variant-type-changed]:\nProperty 'Button.variant' had its type changed (property): Return type of `variant` changed from `'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'` to `'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'`\n\nFile: packages/react-core/src/components/Button/Button.ButtonProps.d.ts\nBefore: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'\nAfter: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  propName: variant\n  propValue: plain\n\nFix strategy:\nStrategy: PropTypeChange\nComponent: Button\nProp: variant\nFrom: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'\nTo: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'\n\nCode context:\n```\n    7      <MastheadToggle>\n    8        <Button variant=\"plain\" aria-label=\"Toggle\"><BarsIcon /></Button>\n    9      </MastheadToggle>\n\n```\n\n### Fix 2\nLine: 2\nRule [family:Masthead]:\n## Masthead Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Masthead display={...} inset={...}>\n    <MastheadContent />\n    <MastheadMain>\n      <MastheadBrand>\n        <MastheadLogo component={...} />\n      </MastheadBrand>\n      <MastheadToggle />\n    </MastheadMain>\n  </Masthead>\n```\n\nProps that stay on <Masthead>: display, inset\n\nRemoved props (move to child component as children or remove):\n  backgroundColor -> map to appropriate child component ('dark' | 'light' | 'light200')\n\nAdd imports: MastheadBrand, MastheadContent, MastheadLogo, MastheadMain, MastheadToggle from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 2: [semver-packages-react-core-src-components-masthead-mastheadbrand-d-ts-mastheadbrandprops-signature-changed]\n    importedName: MastheadBrand\n    localName: MastheadBrand\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: React.DetailedHTMLProps<React.HTMLProps<HTMLAnchorElement>, HTMLAnchorElement>\n      To: React.DetailedHTMLProps<React.HTMLProps<HTMLDivElement>, HTMLDivElement>\n\nCode contexts:\n  (line 2):\n    1  import React from \"react\";\n    2  import { Brand, Button, Masthead, MastheadBrand, MastheadContent, MastheadMain, MastheadToggle } from \"@patternfly/react-core\";\n    3  import { BarsIcon } from \"@patternfly/react-icons\";\n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 3\nLine: 8\nRule [sd-icon-children-to-prop-button]:\nIn PatternFly v6, icon content in <Button> must be passed to the `icon` prop instead of as children.\n\nIf <Button> contains only an icon element (from @patternfly/react-icons), move it to the `icon` prop and make the element self-closing:\n  Before: <Button variant=\"plain\"><TimesIcon /></Button>\n  After:  <Button variant=\"plain\" icon={<TimesIcon />} />\n\nIf <Button> contains an icon AND text, move just the icon:\n  Before: <Button><PlusCircleIcon /> Add item</Button>\n  After:  <Button icon={<PlusCircleIcon />}>Add item</Button>\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  parentFrom: @patternfly/react-core\n  parentName: MastheadToggle\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Button\nProp: icon\n\nCode context:\n```\n    7      <MastheadToggle>\n    8        <Button variant=\"plain\" aria-label=\"Toggle\"><BarsIcon /></Button>\n    9      </MastheadToggle>\n\n```\n\n### Fix 4\nLine: 11\nRule [semver-new-sibling-mastheadlogo-in-mastheadbrand]:\nMIGRATION: Use <MastheadLogo> inside <MastheadBrand>.\n\nThese props were removed from <MastheadBrand> and moved to <MastheadLogo>:\n  - component → <MastheadLogo component={...}>\n\nAdd MastheadLogo to your import statement from the same package.\n\nIncident context:\n  componentName: MastheadBrand\n  module: @patternfly/react-core\n  parentFrom: @patternfly/react-core\n  parentName: MastheadMain\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n   10      <MastheadMain>\n   11        <MastheadBrand>\n   12          <Brand src=\"/logo.svg\" alt=\"Logo\" />\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC044-masthead-structure.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345433,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nI'll start by reading the file to understand its current state.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_0146mDhmFdypcYyBu1GuGf5j",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC044-masthead-structure.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345435,
+            "id": "msg_vrtx_01NcDtBdZUrTYJBAcWRUC6QU",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_0146mDhmFdypcYyBu1GuGf5j",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Brand, Button, Masthead, MastheadBrand, MastheadContent, MastheadMain, MastheadToggle } from \"@patternfly/react-core\";\n     3\timport { BarsIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC044_MastheadStructure: React.FC = () => (\n     6\t  <Masthead>\n     7\t    <MastheadToggle>\n     8\t      <Button variant=\"plain\" aria-label=\"Toggle\"><BarsIcon /></Button>\n     9\t    </MastheadToggle>\n    10\t    <MastheadMain>\n    11\t      <MastheadBrand>\n    12\t        <Brand src=\"/logo.svg\" alt=\"Logo\" />\n    13\t      </MastheadBrand>\n    14\t    </MastheadMain>\n    15\t    <MastheadContent>Content</MastheadContent>\n    16\t  </Masthead>\n    17\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Brand, Button, Masthead, MastheadBrand, MastheadContent, MastheadMain, MastheadToggle } from \"@patternfly/react-core\";\n     3\timport { BarsIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC044_MastheadStructure: React.FC = () => (\n     6\t  <Masthead>\n     7\t    <MastheadToggle>\n     8\t      <Button variant=\"plain\" aria-label=\"Toggle\"><BarsIcon /></Button>\n     9\t    </MastheadToggle>\n    10\t    <MastheadMain>\n    11\t      <MastheadBrand>\n    12\t        <Brand src=\"/logo.svg\" alt=\"Logo\" />\n    13\t      </MastheadBrand>\n    14\t    </MastheadMain>\n    15\t    <MastheadContent>Content</MastheadContent>\n    16\t  </Masthead>\n    17\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345436,
+            "id": "msg_c924015c-eb99-4fb8-9132-e632a98a39ab",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through each fix:\n\n**Fix 1** (Line 8 - Button variant type changed): The Button uses `variant=\"plain\"` which is still valid in the new type union. The type just added `'stateful'` as an option. No code change needed — `\"plain\"` is still valid.\n\n**Fix 2** (Line 2 - MastheadBrand signature changed): MastheadBrand changed from anchor-based to div-based props. The current code uses `<MastheadBrand>` as a wrapper around `<Brand>` with no anchor-specific props, so the usage is compatible. The import also mentions `MastheadLogo` should be added — but Fix 4 will handle that. The import already has `MastheadBrand`. No change needed for this fix itself, but we need to add `MastheadLogo` to the import (handled in Fix 4).\n\n**Fix 3** (Line 8 - Icon children to prop): The `<Button>` has `<BarsIcon />` as children and is icon-only. We need to move it to the `icon` prop:\n- Before: `<Button variant=\"plain\" aria-label=\"Toggle\"><BarsIcon /></Button>`\n- After: `<Button variant=\"plain\" aria-label=\"Toggle\" icon={<BarsIcon />} />`\n\n**Fix 4** (Line 11 - MastheadLogo inside MastheadBrand): We need to wrap the content inside `<MastheadBrand>` with `<MastheadLogo>`. We also need to add `MastheadLogo` to the import.\n- Before: `<MastheadBrand><Brand src=\"/logo.svg\" alt=\"Logo\" /></MastheadBrand>`\n- After: `<MastheadBrand><MastheadLogo><Brand src=\"/logo.svg\" alt=\"Logo\" /></MastheadLogo></MastheadBrand>`\n\nNow let me apply all changes:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01CSgEumLtVb1esbQfpMQrUv",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "content": "import React from \"react\";\nimport { Brand, Button, Masthead, MastheadBrand, MastheadContent, MastheadLogo, MastheadMain, MastheadToggle } from \"@patternfly/react-core\";\nimport { BarsIcon } from \"@patternfly/react-icons\";\n\nexport const TC044_MastheadStructure: React.FC = () => (\n  <Masthead>\n    <MastheadToggle>\n      <Button variant=\"plain\" aria-label=\"Toggle\" icon={<BarsIcon />} />\n    </MastheadToggle>\n    <MastheadMain>\n      <MastheadBrand>\n        <MastheadLogo>\n          <Brand src=\"/logo.svg\" alt=\"Logo\" />\n        </MastheadLogo>\n      </MastheadBrand>\n    </MastheadMain>\n    <MastheadContent>Content</MastheadContent>\n  </Masthead>\n);\n",
+                      "path": "/workspace/src/test-cases/TC044-masthead-structure.tsx"
+                    },
+                    "name": "write"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345436,
+            "id": "msg_vrtx_01CNjrpgTLThaymCRK7UTHQ4",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01CSgEumLtVb1esbQfpMQrUv",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Wrote /workspace/src/test-cases/TC044-masthead-structure.tsx (19 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345448,
+            "id": "msg_377c62eb-54ed-48f1-82a8-a7346713b177",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me verify the result:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01NC3r2TgbiMEXSa7A62hBVW",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC044-masthead-structure.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345450,
+            "id": "msg_vrtx_01SLDc5xsusmgSR6TopbAJtA",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01NC3r2TgbiMEXSa7A62hBVW",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Brand, Button, Masthead, MastheadBrand, MastheadContent, MastheadLogo, MastheadMain, MastheadToggle } from \"@patternfly/react-core\";\n     3\timport { BarsIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC044_MastheadStructure: React.FC = () => (\n     6\t  <Masthead>\n     7\t    <MastheadToggle>\n     8\t      <Button variant=\"plain\" aria-label=\"Toggle\" icon={<BarsIcon />} />\n     9\t    </MastheadToggle>\n    10\t    <MastheadMain>\n    11\t      <MastheadBrand>\n    12\t        <MastheadLogo>\n    13\t          <Brand src=\"/logo.svg\" alt=\"Logo\" />\n    14\t        </MastheadLogo>\n    15\t      </MastheadBrand>\n    16\t    </MastheadMain>\n    17\t    <MastheadContent>Content</MastheadContent>\n    18\t  </Masthead>\n    19\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Brand, Button, Masthead, MastheadBrand, MastheadContent, MastheadLogo, MastheadMain, MastheadToggle } from \"@patternfly/react-core\";\n     3\timport { BarsIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC044_MastheadStructure: React.FC = () => (\n     6\t  <Masthead>\n     7\t    <MastheadToggle>\n     8\t      <Button variant=\"plain\" aria-label=\"Toggle\" icon={<BarsIcon />} />\n     9\t    </MastheadToggle>\n    10\t    <MastheadMain>\n    11\t      <MastheadBrand>\n    12\t        <MastheadLogo>\n    13\t          <Brand src=\"/logo.svg\" alt=\"Logo\" />\n    14\t        </MastheadLogo>\n    15\t      </MastheadBrand>\n    16\t    </MastheadMain>\n    17\t    <MastheadContent>Content</MastheadContent>\n    18\t  </Masthead>\n    19\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345457,
+            "id": "msg_3bbb945c-f83d-449d-9b33-04510430d027",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "The file looks correct with all changes applied.\n\n## Changes Applied\n\n| Fix | Rule | Change Made |\n|-----|------|-------------|\n| **Fix 1** | `Button.variant` type changed | **No code change needed** — `variant=\"plain\"` is still valid in the new type union (which only added `'stateful'` as a new option). |\n| **Fix 2** | `MastheadBrand` signature changed (anchor → div) | **No code change needed** — the existing `<MastheadBrand>` usage has no anchor-specific props, so it's already compatible with the div-based signature. `MastheadLogo` import was added as part of Fix 4. |\n| **Fix 3** | Icon children → `icon` prop on `<Button>` | **Applied** — Line 8: Moved `<BarsIcon />` from children to `icon={<BarsIcon />}` prop and made the `<Button>` self-closing. |\n| **Fix 4** | `MastheadLogo` inside `MastheadBrand` | **Applied** — Line 2: Added `MastheadLogo` to the import from `@patternfly/react-core`. Lines 11-15: Wrapped `<Brand>` inside `<MastheadBrand>` with a new `<MastheadLogo>` component. |",
+                "type": "text"
+              }
+            ],
+            "created": 1780345458,
+            "id": "msg_vrtx_016MSQBFCkms249a96pryqUo",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 38862,
+          "output_tokens": 1299,
+          "status": "completed",
+          "total_tokens": 40161
+        }
+      },
+      "prompt": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC044-masthead-structure.tsx\n\nApply ALL of the following 4 fixes to this file:\n\n### Fix 1\nLine: 8\nRule [semver-packages-react-core-src-components-button-button-buttonprops-d-ts-button-variant-type-changed]:\nProperty 'Button.variant' had its type changed (property): Return type of `variant` changed from `'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'` to `'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'`\n\nFile: packages/react-core/src/components/Button/Button.ButtonProps.d.ts\nBefore: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'\nAfter: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  propName: variant\n  propValue: plain\n\nFix strategy:\nStrategy: PropTypeChange\nComponent: Button\nProp: variant\nFrom: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'\nTo: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'\n\nCode context:\n```\n    7      <MastheadToggle>\n    8        <Button variant=\"plain\" aria-label=\"Toggle\"><BarsIcon /></Button>\n    9      </MastheadToggle>\n\n```\n\n### Fix 2\nLine: 2\nRule [family:Masthead]:\n## Masthead Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Masthead display={...} inset={...}>\n    <MastheadContent />\n    <MastheadMain>\n      <MastheadBrand>\n        <MastheadLogo component={...} />\n      </MastheadBrand>\n      <MastheadToggle />\n    </MastheadMain>\n  </Masthead>\n```\n\nProps that stay on <Masthead>: display, inset\n\nRemoved props (move to child component as children or remove):\n  backgroundColor -> map to appropriate child component ('dark' | 'light' | 'light200')\n\nAdd imports: MastheadBrand, MastheadContent, MastheadLogo, MastheadMain, MastheadToggle from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 2: [semver-packages-react-core-src-components-masthead-mastheadbrand-d-ts-mastheadbrandprops-signature-changed]\n    importedName: MastheadBrand\n    localName: MastheadBrand\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: React.DetailedHTMLProps<React.HTMLProps<HTMLAnchorElement>, HTMLAnchorElement>\n      To: React.DetailedHTMLProps<React.HTMLProps<HTMLDivElement>, HTMLDivElement>\n\nCode contexts:\n  (line 2):\n    1  import React from \"react\";\n    2  import { Brand, Button, Masthead, MastheadBrand, MastheadContent, MastheadMain, MastheadToggle } from \"@patternfly/react-core\";\n    3  import { BarsIcon } from \"@patternfly/react-icons\";\n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 3\nLine: 8\nRule [sd-icon-children-to-prop-button]:\nIn PatternFly v6, icon content in <Button> must be passed to the `icon` prop instead of as children.\n\nIf <Button> contains only an icon element (from @patternfly/react-icons), move it to the `icon` prop and make the element self-closing:\n  Before: <Button variant=\"plain\"><TimesIcon /></Button>\n  After:  <Button variant=\"plain\" icon={<TimesIcon />} />\n\nIf <Button> contains an icon AND text, move just the icon:\n  Before: <Button><PlusCircleIcon /> Add item</Button>\n  After:  <Button icon={<PlusCircleIcon />}>Add item</Button>\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  parentFrom: @patternfly/react-core\n  parentName: MastheadToggle\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Button\nProp: icon\n\nCode context:\n```\n    7      <MastheadToggle>\n    8        <Button variant=\"plain\" aria-label=\"Toggle\"><BarsIcon /></Button>\n    9      </MastheadToggle>\n\n```\n\n### Fix 4\nLine: 11\nRule [semver-new-sibling-mastheadlogo-in-mastheadbrand]:\nMIGRATION: Use <MastheadLogo> inside <MastheadBrand>.\n\nThese props were removed from <MastheadBrand> and moved to <MastheadLogo>:\n  - component → <MastheadLogo component={...}>\n\nAdd MastheadLogo to your import statement from the same package.\n\nIncident context:\n  componentName: MastheadBrand\n  module: @patternfly/react-core\n  parentFrom: @patternfly/react-core\n  parentName: MastheadMain\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n   10      <MastheadMain>\n   11        <MastheadBrand>\n   12          <Brand src=\"/logo.svg\" alt=\"Logo\" />\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC044-masthead-structure.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+      "response": "The file looks correct with all changes applied.\n\n## Changes Applied\n\n| Fix | Rule | Change Made |\n|-----|------|-------------|\n| **Fix 1** | `Button.variant` type changed | **No code change needed** — `variant=\"plain\"` is still valid in the new type union (which only added `'stateful'` as a new option). |\n| **Fix 2** | `MastheadBrand` signature changed (anchor → div) | **No code change needed** — the existing `<MastheadBrand>` usage has no anchor-specific props, so it's already compatible with the div-based signature. `MastheadLogo` import was added as part of Fix 4. |\n| **Fix 3** | Icon children → `icon` prop on `<Button>` | **Applied** — Line 8: Moved `<BarsIcon />` from children to `icon={<BarsIcon />}` prop and made the `<Button>` self-closing. |\n| **Fix 4** | `MastheadLogo` inside `MastheadBrand` | **Applied** — Line 2: Added `MastheadLogo` to the import from `@patternfly/react-core`. Lines 11-15: Wrapped `<Brand>` inside `<MastheadBrand>` with a new `<MastheadLogo>` component. |",
+      "response_length": 1012,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 33.168142961,
+  "file": "/workspace/src/test-cases/TC044-masthead-structure.tsx",
+  "rule_ids": [
+    "semver-packages-react-core-src-components-button-button-buttonprops-d-ts-button-variant-type-changed",
+    "family:Masthead",
+    "sd-icon-children-to-prop-button",
+    "semver-new-sibling-mastheadlogo-in-mastheadbrand"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

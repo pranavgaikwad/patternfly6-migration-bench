@@ -1,0 +1,191 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 21.629546211,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC066-pagesection-variant.tsx\n\nApply ALL of the following 4 fixes to this file:\n\n### Fix 1\nLine: 6\nRule [family:Page]:\n## Page Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Page additionalGroupedContent={...} banner={...} breadcrumb={...} breadcrumbProps={...} defaultManagedSidebarIsOpen={...} drawerDefaultSize={...} drawerMaxSize={...} drawerMinSize={...}>\n    <PageBreadcrumb hasBodyWrapper={...} hasOverflowScroll={...} hasShadowBottom={...} hasShadowTop={...} isWidthLimited={...} stickyOnBreakpoint={...}>\n      <PageSidebarBody isContextSelector={...} isFilled={...} usePageInsets={...} />\n      <PageSection component={...} hasBodyWrapper={...} hasOverflowScroll={...} hasShadowBottom={...} hasShadowTop={...} isCenterAligned={...} isFilled={...} isWidthLimited={...} />\n      <PageToggleButton component={...} countOptions={...} hamburgerVariant={...} hasNoPadding={...} icon={...} iconPosition={...} id={...} innerRef={...} />\n      <PageContext getBreakpoint={...} getVerticalBreakpoint={...} height={...} isManagedSidebar={...} isSidebarOpen={...} onSidebarToggle={...} width={...} />\n    </PageBreadcrumb>\n    <PageSection component={...} hasBodyWrapper={...} hasOverflowScroll={...} hasShadowBottom={...} hasShadowTop={...} isCenterAligned={...} isFilled={...} isWidthLimited={...} />\n    <PageSidebar id={...} isManagedSidebar={...} isSidebarOpen={...} />\n  </Page>\n```\n\nProps that stay on <Page>: additionalGroupedContent, banner, breadcrumb, breadcrumbProps, defaultManagedSidebarIsOpen, drawerDefaultSize, drawerMaxSize, drawerMinSize, getBreakpoint, getVerticalBreakpoint, groupProps, horizontalSubnav, isBreadcrumbGrouped, isBreadcrumbWidthLimited, isContentFilled, isHorizontalSubnavGrouped, isHorizontalSubnavWidthLimited, isManagedSidebar, isNotificationDrawerExpanded, mainAriaLabel, mainComponent, mainContainerId, mainTabIndex, masthead, notificationDrawer, onNotificationDrawerExpand, onPageResize, role, sidebar, skipToContent\n\nAdd imports: PageToggleButton from '@patternfly/react-core'\n\nProp type changes:\n  PageSection.component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n  PageSection.type: 'default' | 'nav' | 'subnav' | 'breadcrumb' | 'tabs' | 'wizard' -> 'default' | 'subnav' | 'breadcrumb' | 'tabs' | 'wizard'\n  PageSection.variant: 'default' | 'light' | 'dark' | 'darker' -> 'default' | 'secondary'\n  skipToContent: React.ReactElement -> React.ReactElement<any>\n  skipToContent: React.ReactElement -> React.ReactElement<any>\n\nIncidents found in this file:\n  Line 6: [sd-cf-page-section-in-page-or-breadcrumb-or-group]\n    componentName: PageSection\n    module: @patternfly/react-core\n    parentName: div\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: PageSection\n      Replacement: Page\n  Line 7: (same rule sd-cf-page-section-in-page-or-breadcrumb-or-group)\n    componentName: PageSection\n    module: @patternfly/react-core\n    parentName: div\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: PageSection\n      Replacement: Page\n  Line 8: (same rule sd-cf-page-section-in-page-or-breadcrumb-or-group)\n    componentName: PageSection\n    module: @patternfly/react-core\n    parentName: div\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: PageSection\n      Replacement: Page\n\nCode contexts:\n  (line 6):\n    5    <div>\n    6      <PageSection variant=\"light\">Light section</PageSection>\n    7      <PageSection variant=\"dark\">Dark section</PageSection>\n\n  (line 7):\n    6      <PageSection variant=\"light\">Light section</PageSection>\n    7      <PageSection variant=\"dark\">Dark section</PageSection>\n    8      <PageSection variant=\"darker\">Darker section</PageSection>\n\n  (line 8):\n    7      <PageSection variant=\"dark\">Dark section</PageSection>\n    8      <PageSection variant=\"darker\">Darker section</PageSection>\n    9    </div>\n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 2\nLine: 7\nRule [sd-prop-value-pagesection-variant-dark]:\nThe value \"dark\" is no longer valid for the `variant` prop on <PageSection>.\nUse \"secondary\" instead.\n\nOld: <PageSection variant=\"dark\" />\nNew: <PageSection variant=\"secondary\" />\n\nIncident context:\n  componentName: PageSection\n  module: @patternfly/react-core\n  propName: variant\n  propValue: dark\n\nFix strategy:\nStrategy: PropValueChange\nComponent: PageSection\nProp: variant\nFrom: dark\nReplacement: secondary\n\nCode context:\n```\n    6      <PageSection variant=\"light\">Light section</PageSection>\n    7      <PageSection variant=\"dark\">Dark section</PageSection>\n    8      <PageSection variant=\"darker\">Darker section</PageSection>\n\n```\n\n### Fix 3\nLine: 8\nRule [sd-prop-value-pagesection-variant-darker]:\nThe value \"darker\" is no longer valid for the `variant` prop on <PageSection>.\nUse \"secondary\" instead.\n\nOld: <PageSection variant=\"darker\" />\nNew: <PageSection variant=\"secondary\" />\n\nIncident context:\n  componentName: PageSection\n  module: @patternfly/react-core\n  propName: variant\n  propValue: darker\n\nFix strategy:\nStrategy: PropValueChange\nComponent: PageSection\nProp: variant\nFrom: darker\nReplacement: secondary\n\nCode context:\n```\n    7      <PageSection variant=\"dark\">Dark section</PageSection>\n    8      <PageSection variant=\"darker\">Darker section</PageSection>\n    9    </div>\n\n```\n\n### Fix 4\nLine: 6\nRule [sd-prop-value-pagesection-variant-light]:\nThe value \"light\" is no longer valid for the `variant` prop on <PageSection>.\nChoose the appropriate replacement from the valid values: \"default\", \"secondary\"\n\nReview the component documentation to determine which value best matches the behavior of \"light\".\n\nIncident context:\n  componentName: PageSection\n  module: @patternfly/react-core\n  propName: variant\n  propValue: light\n\nFix strategy:\nStrategy: PropValueChange\nComponent: PageSection\nProp: variant\nFrom: light\n\nCode context:\n```\n    5    <div>\n    6      <PageSection variant=\"light\">Light section</PageSection>\n    7      <PageSection variant=\"dark\">Dark section</PageSection>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC066-pagesection-variant.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345572,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nI'll start by reading the file to understand its current state.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_0192HB4mRxgHTExPawxiVPQF",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC066-pagesection-variant.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345574,
+            "id": "msg_vrtx_0127CmgpZZ8Wt9yqkpV12A1j",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_0192HB4mRxgHTExPawxiVPQF",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { PageSection } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC066_PageSectionVariant: React.FC = () => (\n     5\t  <div>\n     6\t    <PageSection variant=\"light\">Light section</PageSection>\n     7\t    <PageSection variant=\"dark\">Dark section</PageSection>\n     8\t    <PageSection variant=\"darker\">Darker section</PageSection>\n     9\t  </div>\n    10\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { PageSection } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC066_PageSectionVariant: React.FC = () => (\n     5\t  <div>\n     6\t    <PageSection variant=\"light\">Light section</PageSection>\n     7\t    <PageSection variant=\"dark\">Dark section</PageSection>\n     8\t    <PageSection variant=\"darker\">Darker section</PageSection>\n     9\t  </div>\n    10\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345575,
+            "id": "msg_8b2b1484-052e-420a-8133-e228532c9bb9",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through each fix:\n\n**Fix 1 (Line 6) - PageSection in div parent:** The rule says PageSection should be inside `<Page>`, not `<div>`. However, the fix strategy is `LlmAssisted` suggesting wrapping in `<Page>`. But looking more carefully at the incidents, all three PageSection components are inside a `<div>` instead of `<Page>`. The fix strategy says Component: PageSection, Replacement: Page — meaning the parent `<div>` should become `<Page>`. However, this is a test case file and the `<div>` wrapper is the component's return. Wrapping in `<Page>` would change behavior significantly. Let me re-read the fix...\n\nActually, the rule is about `PageSection` needing to be inside `Page` (or `PageBreadcrumb` or a group). The fix strategy says to replace the parent wrapper `div` with `Page`. This makes sense for migration — `PageSection` should be a child of `Page`.\n\n**Fix 2 (Line 7):** Change `variant=\"dark\"` → `variant=\"secondary\"` on PageSection.\n\n**Fix 3 (Line 8):** Change `variant=\"darker\"` → `variant=\"secondary\"` on PageSection.\n\n**Fix 4 (Line 6):** Change `variant=\"light\"` → `variant=\"default\"` on PageSection. The \"light\" variant maps to \"default\" (the standard/light appearance).\n\nNow, for Fix 1, wrapping in `<Page>` means:\n- Change `<div>` to `<Page>` and `</div>` to `</Page>`\n- Add `Page` to the import from `@patternfly/react-core`\n\nLet me apply all changes:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_016ie5AArrPvirkCgAF3HwG8",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "content": "import React from \"react\";\nimport { Page, PageSection } from \"@patternfly/react-core\";\n\nexport const TC066_PageSectionVariant: React.FC = () => (\n  <Page>\n    <PageSection variant=\"default\">Light section</PageSection>\n    <PageSection variant=\"secondary\">Dark section</PageSection>\n    <PageSection variant=\"secondary\">Darker section</PageSection>\n  </Page>\n);\n",
+                      "path": "/workspace/src/test-cases/TC066-pagesection-variant.tsx"
+                    },
+                    "name": "write"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345577,
+            "id": "msg_vrtx_01Q6tHfB54f561o3empJbkjb",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_016ie5AArrPvirkCgAF3HwG8",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Wrote /workspace/src/test-cases/TC066-pagesection-variant.tsx (10 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345587,
+            "id": "msg_211a0c03-4be4-4140-992b-a335aeb3055b",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "## Changes Applied\n\n| Fix | Line | Rule | Change Made |\n|-----|------|------|-------------|\n| Fix 1 | 6-8 | `sd-cf-page-section-in-page-or-breadcrumb-or-group` | Changed parent `<div>` wrapper to `<Page>` so that `PageSection` components are properly nested inside a `Page` component. Added `Page` to the import from `@patternfly/react-core`. |\n| Fix 2 | 7 | `sd-prop-value-pagesection-variant-dark` | Changed `variant=\"dark\"` → `variant=\"secondary\"` on `PageSection`. |\n| Fix 3 | 8 | `sd-prop-value-pagesection-variant-darker` | Changed `variant=\"darker\"` → `variant=\"secondary\"` on `PageSection`. |\n| Fix 4 | 6 | `sd-prop-value-pagesection-variant-light` | Changed `variant=\"light\"` → `variant=\"default\"` on `PageSection`. The \"light\" variant maps to \"default\" as the standard/light appearance. |",
+                "type": "text"
+              }
+            ],
+            "created": 1780345589,
+            "id": "msg_vrtx_01XSa3KBngKzWcVgmQb8CLXG",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 28897,
+          "output_tokens": 958,
+          "status": "completed",
+          "total_tokens": 29855
+        }
+      },
+      "prompt": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC066-pagesection-variant.tsx\n\nApply ALL of the following 4 fixes to this file:\n\n### Fix 1\nLine: 6\nRule [family:Page]:\n## Page Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Page additionalGroupedContent={...} banner={...} breadcrumb={...} breadcrumbProps={...} defaultManagedSidebarIsOpen={...} drawerDefaultSize={...} drawerMaxSize={...} drawerMinSize={...}>\n    <PageBreadcrumb hasBodyWrapper={...} hasOverflowScroll={...} hasShadowBottom={...} hasShadowTop={...} isWidthLimited={...} stickyOnBreakpoint={...}>\n      <PageSidebarBody isContextSelector={...} isFilled={...} usePageInsets={...} />\n      <PageSection component={...} hasBodyWrapper={...} hasOverflowScroll={...} hasShadowBottom={...} hasShadowTop={...} isCenterAligned={...} isFilled={...} isWidthLimited={...} />\n      <PageToggleButton component={...} countOptions={...} hamburgerVariant={...} hasNoPadding={...} icon={...} iconPosition={...} id={...} innerRef={...} />\n      <PageContext getBreakpoint={...} getVerticalBreakpoint={...} height={...} isManagedSidebar={...} isSidebarOpen={...} onSidebarToggle={...} width={...} />\n    </PageBreadcrumb>\n    <PageSection component={...} hasBodyWrapper={...} hasOverflowScroll={...} hasShadowBottom={...} hasShadowTop={...} isCenterAligned={...} isFilled={...} isWidthLimited={...} />\n    <PageSidebar id={...} isManagedSidebar={...} isSidebarOpen={...} />\n  </Page>\n```\n\nProps that stay on <Page>: additionalGroupedContent, banner, breadcrumb, breadcrumbProps, defaultManagedSidebarIsOpen, drawerDefaultSize, drawerMaxSize, drawerMinSize, getBreakpoint, getVerticalBreakpoint, groupProps, horizontalSubnav, isBreadcrumbGrouped, isBreadcrumbWidthLimited, isContentFilled, isHorizontalSubnavGrouped, isHorizontalSubnavWidthLimited, isManagedSidebar, isNotificationDrawerExpanded, mainAriaLabel, mainComponent, mainContainerId, mainTabIndex, masthead, notificationDrawer, onNotificationDrawerExpand, onPageResize, role, sidebar, skipToContent\n\nAdd imports: PageToggleButton from '@patternfly/react-core'\n\nProp type changes:\n  PageSection.component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n  PageSection.type: 'default' | 'nav' | 'subnav' | 'breadcrumb' | 'tabs' | 'wizard' -> 'default' | 'subnav' | 'breadcrumb' | 'tabs' | 'wizard'\n  PageSection.variant: 'default' | 'light' | 'dark' | 'darker' -> 'default' | 'secondary'\n  skipToContent: React.ReactElement -> React.ReactElement<any>\n  skipToContent: React.ReactElement -> React.ReactElement<any>\n\nIncidents found in this file:\n  Line 6: [sd-cf-page-section-in-page-or-breadcrumb-or-group]\n    componentName: PageSection\n    module: @patternfly/react-core\n    parentName: div\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: PageSection\n      Replacement: Page\n  Line 7: (same rule sd-cf-page-section-in-page-or-breadcrumb-or-group)\n    componentName: PageSection\n    module: @patternfly/react-core\n    parentName: div\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: PageSection\n      Replacement: Page\n  Line 8: (same rule sd-cf-page-section-in-page-or-breadcrumb-or-group)\n    componentName: PageSection\n    module: @patternfly/react-core\n    parentName: div\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: PageSection\n      Replacement: Page\n\nCode contexts:\n  (line 6):\n    5    <div>\n    6      <PageSection variant=\"light\">Light section</PageSection>\n    7      <PageSection variant=\"dark\">Dark section</PageSection>\n\n  (line 7):\n    6      <PageSection variant=\"light\">Light section</PageSection>\n    7      <PageSection variant=\"dark\">Dark section</PageSection>\n    8      <PageSection variant=\"darker\">Darker section</PageSection>\n\n  (line 8):\n    7      <PageSection variant=\"dark\">Dark section</PageSection>\n    8      <PageSection variant=\"darker\">Darker section</PageSection>\n    9    </div>\n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 2\nLine: 7\nRule [sd-prop-value-pagesection-variant-dark]:\nThe value \"dark\" is no longer valid for the `variant` prop on <PageSection>.\nUse \"secondary\" instead.\n\nOld: <PageSection variant=\"dark\" />\nNew: <PageSection variant=\"secondary\" />\n\nIncident context:\n  componentName: PageSection\n  module: @patternfly/react-core\n  propName: variant\n  propValue: dark\n\nFix strategy:\nStrategy: PropValueChange\nComponent: PageSection\nProp: variant\nFrom: dark\nReplacement: secondary\n\nCode context:\n```\n    6      <PageSection variant=\"light\">Light section</PageSection>\n    7      <PageSection variant=\"dark\">Dark section</PageSection>\n    8      <PageSection variant=\"darker\">Darker section</PageSection>\n\n```\n\n### Fix 3\nLine: 8\nRule [sd-prop-value-pagesection-variant-darker]:\nThe value \"darker\" is no longer valid for the `variant` prop on <PageSection>.\nUse \"secondary\" instead.\n\nOld: <PageSection variant=\"darker\" />\nNew: <PageSection variant=\"secondary\" />\n\nIncident context:\n  componentName: PageSection\n  module: @patternfly/react-core\n  propName: variant\n  propValue: darker\n\nFix strategy:\nStrategy: PropValueChange\nComponent: PageSection\nProp: variant\nFrom: darker\nReplacement: secondary\n\nCode context:\n```\n    7      <PageSection variant=\"dark\">Dark section</PageSection>\n    8      <PageSection variant=\"darker\">Darker section</PageSection>\n    9    </div>\n\n```\n\n### Fix 4\nLine: 6\nRule [sd-prop-value-pagesection-variant-light]:\nThe value \"light\" is no longer valid for the `variant` prop on <PageSection>.\nChoose the appropriate replacement from the valid values: \"default\", \"secondary\"\n\nReview the component documentation to determine which value best matches the behavior of \"light\".\n\nIncident context:\n  componentName: PageSection\n  module: @patternfly/react-core\n  propName: variant\n  propValue: light\n\nFix strategy:\nStrategy: PropValueChange\nComponent: PageSection\nProp: variant\nFrom: light\n\nCode context:\n```\n    5    <div>\n    6      <PageSection variant=\"light\">Light section</PageSection>\n    7      <PageSection variant=\"dark\">Dark section</PageSection>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC066-pagesection-variant.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+      "response": "## Changes Applied\n\n| Fix | Line | Rule | Change Made |\n|-----|------|------|-------------|\n| Fix 1 | 6-8 | `sd-cf-page-section-in-page-or-breadcrumb-or-group` | Changed parent `<div>` wrapper to `<Page>` so that `PageSection` components are properly nested inside a `Page` component. Added `Page` to the import from `@patternfly/react-core`. |\n| Fix 2 | 7 | `sd-prop-value-pagesection-variant-dark` | Changed `variant=\"dark\"` → `variant=\"secondary\"` on `PageSection`. |\n| Fix 3 | 8 | `sd-prop-value-pagesection-variant-darker` | Changed `variant=\"darker\"` → `variant=\"secondary\"` on `PageSection`. |\n| Fix 4 | 6 | `sd-prop-value-pagesection-variant-light` | Changed `variant=\"light\"` → `variant=\"default\"` on `PageSection`. The \"light\" variant maps to \"default\" as the standard/light appearance. |",
+      "response_length": 804,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 21.629680003,
+  "file": "/workspace/src/test-cases/TC066-pagesection-variant.tsx",
+  "rule_ids": [
+    "family:Page",
+    "sd-prop-value-pagesection-variant-dark",
+    "sd-prop-value-pagesection-variant-darker",
+    "sd-prop-value-pagesection-variant-light"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

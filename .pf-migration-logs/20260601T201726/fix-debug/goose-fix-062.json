@@ -1,0 +1,256 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 20.117511688,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC075-tabs-light300.tsx\n\nApply ALL of the following 2 fixes to this file:\n\n### Fix 1\nLine: 2\nRule [family:Tabs]:\n## Tabs Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Tabs activeKey={...} addButtonAriaLabel={...} backScrollAriaLabel={...} component={...} defaultActiveKey={...} defaultIsExpanded={...} expandable={...} forwardScrollAriaLabel={...}>\n    <Tab actions={...} closeButtonAriaLabel={...} eventKey={...} href={...} innerRef={...} inoperableEvents={...} isAriaDisabled={...} isCloseDisabled={...}>\n      <TabAction innerRef={...} isDisabled={...} onClick={...} ouiaId={...} ouiaSafe={...} />\n    </Tab>\n    <TabTitleText />\n    <TabTitleIcon />\n  </Tabs>\n```\n\nProps that stay on <Tabs>: activeKey, addButtonAriaLabel, backScrollAriaLabel, component, defaultActiveKey, defaultIsExpanded, expandable, forwardScrollAriaLabel, hasNoBorderBottom, id, inset, isAddButtonDisabled, isBox, isExpanded, isFilled, isOverflowHorizontal, isSubtab, isVertical, leftScrollAriaLabel, mountOnEnter, onAdd, onClose, onSelect, onToggle, ouiaId, ouiaSafe, rightScrollAriaLabel, toggleAriaLabel, toggleText, unmountOnExit, usePageInsets, variant\n\nAdd imports: TabContentBody from '@patternfly/react-core'\n\nProp type changes:\n  onClose: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  onClose: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  onSelect: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  onSelect: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  variant: 'default' | 'light300' -> 'default' | 'secondary'\n  variant: 'default' | 'light300' -> 'default' | 'secondary'\n\nIncidents found in this file:\n  Line 2: [semver-packages-react-core-src-components-tabs-tabs-d-ts-tabsprops-signature-changed]\n    importedName: Tabs\n    localName: Tabs\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: Omit<React.HTMLProps<HTMLElement | HTMLDivElement>, 'onSelect'>\n      To: Omit<React.HTMLProps<HTMLElement | HTMLDivElement>, 'onSelect' | 'onToggle'>\n\nCode contexts:\n  (line 2):\n    1  import React from \"react\";\n    2  import { Tab, TabTitleText, Tabs } from \"@patternfly/react-core\";\n    3  \n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 2\nLine: 5\nRule [sd-prop-value-tabs-variant-light300]:\nThe value \"light300\" is no longer valid for the `variant` prop on <Tabs>.\nUse \"secondary\" instead.\n\nOld: <Tabs variant=\"light300\" />\nNew: <Tabs variant=\"secondary\" />\n\nIncident context:\n  componentName: Tabs\n  module: @patternfly/react-core\n  propName: variant\n  propValue: light300\n\nFix strategy:\nStrategy: PropValueChange\nComponent: Tabs\nProp: variant\nFrom: light300\nReplacement: secondary\n\nCode context:\n```\n    4  export const TC075_TabsLight300: React.FC = () => (\n    5    <Tabs variant=\"light300\" activeKey={0}>\n    6      <Tab eventKey={0} title={<TabTitleText>Tab 1</TabTitleText>}>Content 1</Tab>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC075-tabs-light300.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345613,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nLet me read the file first.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01JLi1N82QDtGuFkeBPHcdVP",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC075-tabs-light300.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345617,
+            "id": "msg_vrtx_01E5GyRUjouTKCC75wK8a9GJ",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01JLi1N82QDtGuFkeBPHcdVP",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Tab, TabTitleText, Tabs } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC075_TabsLight300: React.FC = () => (\n     5\t  <Tabs variant=\"light300\" activeKey={0}>\n     6\t    <Tab eventKey={0} title={<TabTitleText>Tab 1</TabTitleText>}>Content 1</Tab>\n     7\t  </Tabs>\n     8\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Tab, TabTitleText, Tabs } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC075_TabsLight300: React.FC = () => (\n     5\t  <Tabs variant=\"light300\" activeKey={0}>\n     6\t    <Tab eventKey={0} title={<TabTitleText>Tab 1</TabTitleText>}>Content 1</Tab>\n     7\t  </Tabs>\n     8\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345617,
+            "id": "msg_1a6721b1-a2ed-4f98-be86-580f286add04",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through each fix:\n\n**Fix 1 (Line 2):** This is about the `TabsProps` signature change — specifically the type going from `Omit<..., 'onSelect'>` to `Omit<..., 'onSelect' | 'onToggle'>`. It also mentions adding `TabContentBody` import. However, looking at the actual code, there's no usage of `onToggle` or `TabContentBody` in this file. The import change for `TabContentBody` is listed as something to add, but since it's not used in the code, adding an unused import would be wrong. The prop type changes for `onClose`, `onSelect`, and `variant` are type-level changes that don't require code modifications in a `.tsx` file (they're TypeScript definition changes). This fix doesn't require any actual code change for this simple file.\n\n**Fix 2 (Line 5):** Replace `variant=\"light300\"` with `variant=\"secondary\"` on the `<Tabs>` component. This is a straightforward prop value change.\n\nLet me apply the changes:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01MVWMHG6GpPHk6wu8wTTggp",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "variant=\"secondary\"",
+                      "before": "variant=\"light300\"",
+                      "path": "/workspace/src/test-cases/TC075-tabs-light300.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345619,
+            "id": "msg_vrtx_01L44RYjmxBtGKXyZ48LZhJJ",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01MVWMHG6GpPHk6wu8wTTggp",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC075-tabs-light300.tsx (1 lines -> 1 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345626,
+            "id": "msg_9db0d4fd-9bce-41a7-99e7-72e9ca6418fc",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me verify the final result:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_012wSVz869nke6nPsjp7Sxb1",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC075-tabs-light300.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345627,
+            "id": "msg_vrtx_01X5Q8Gdb5jCVLLABufEp6GD",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_012wSVz869nke6nPsjp7Sxb1",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Tab, TabTitleText, Tabs } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC075_TabsLight300: React.FC = () => (\n     5\t  <Tabs variant=\"secondary\" activeKey={0}>\n     6\t    <Tab eventKey={0} title={<TabTitleText>Tab 1</TabTitleText>}>Content 1</Tab>\n     7\t  </Tabs>\n     8\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Tab, TabTitleText, Tabs } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC075_TabsLight300: React.FC = () => (\n     5\t  <Tabs variant=\"secondary\" activeKey={0}>\n     6\t    <Tab eventKey={0} title={<TabTitleText>Tab 1</TabTitleText>}>Content 1</Tab>\n     7\t  </Tabs>\n     8\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345627,
+            "id": "msg_4d36cb8e-ac70-4af1-bae1-c98989ac9933",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "The file looks correct.\n\n## Changes Applied\n\n| Fix | Description | Status |\n|-----|-------------|--------|\n| **Fix 1** (Line 2) | `TabsProps` signature change (`Omit<..., 'onSelect'>` → `Omit<..., 'onSelect' \\| 'onToggle'>`). This is a TypeScript type-level change in the library's `.d.ts` file — no code change needed in this consumer file. The suggested `TabContentBody` import is not used in this file, so it was not added. | Already compatible (no change needed) |\n| **Fix 2** (Line 5) | Changed `variant=\"light300\"` → `variant=\"secondary\"` on `<Tabs>` | ✅ Applied |",
+                "type": "text"
+              }
+            ],
+            "created": 1780345630,
+            "id": "msg_vrtx_01ETU1AWsAGURx62Jzm3CvRn",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 35708,
+          "output_tokens": 707,
+          "status": "completed",
+          "total_tokens": 36415
+        }
+      },
+      "prompt": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC075-tabs-light300.tsx\n\nApply ALL of the following 2 fixes to this file:\n\n### Fix 1\nLine: 2\nRule [family:Tabs]:\n## Tabs Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Tabs activeKey={...} addButtonAriaLabel={...} backScrollAriaLabel={...} component={...} defaultActiveKey={...} defaultIsExpanded={...} expandable={...} forwardScrollAriaLabel={...}>\n    <Tab actions={...} closeButtonAriaLabel={...} eventKey={...} href={...} innerRef={...} inoperableEvents={...} isAriaDisabled={...} isCloseDisabled={...}>\n      <TabAction innerRef={...} isDisabled={...} onClick={...} ouiaId={...} ouiaSafe={...} />\n    </Tab>\n    <TabTitleText />\n    <TabTitleIcon />\n  </Tabs>\n```\n\nProps that stay on <Tabs>: activeKey, addButtonAriaLabel, backScrollAriaLabel, component, defaultActiveKey, defaultIsExpanded, expandable, forwardScrollAriaLabel, hasNoBorderBottom, id, inset, isAddButtonDisabled, isBox, isExpanded, isFilled, isOverflowHorizontal, isSubtab, isVertical, leftScrollAriaLabel, mountOnEnter, onAdd, onClose, onSelect, onToggle, ouiaId, ouiaSafe, rightScrollAriaLabel, toggleAriaLabel, toggleText, unmountOnExit, usePageInsets, variant\n\nAdd imports: TabContentBody from '@patternfly/react-core'\n\nProp type changes:\n  onClose: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  onClose: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  onSelect: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  onSelect: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  variant: 'default' | 'light300' -> 'default' | 'secondary'\n  variant: 'default' | 'light300' -> 'default' | 'secondary'\n\nIncidents found in this file:\n  Line 2: [semver-packages-react-core-src-components-tabs-tabs-d-ts-tabsprops-signature-changed]\n    importedName: Tabs\n    localName: Tabs\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: Omit<React.HTMLProps<HTMLElement | HTMLDivElement>, 'onSelect'>\n      To: Omit<React.HTMLProps<HTMLElement | HTMLDivElement>, 'onSelect' | 'onToggle'>\n\nCode contexts:\n  (line 2):\n    1  import React from \"react\";\n    2  import { Tab, TabTitleText, Tabs } from \"@patternfly/react-core\";\n    3  \n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 2\nLine: 5\nRule [sd-prop-value-tabs-variant-light300]:\nThe value \"light300\" is no longer valid for the `variant` prop on <Tabs>.\nUse \"secondary\" instead.\n\nOld: <Tabs variant=\"light300\" />\nNew: <Tabs variant=\"secondary\" />\n\nIncident context:\n  componentName: Tabs\n  module: @patternfly/react-core\n  propName: variant\n  propValue: light300\n\nFix strategy:\nStrategy: PropValueChange\nComponent: Tabs\nProp: variant\nFrom: light300\nReplacement: secondary\n\nCode context:\n```\n    4  export const TC075_TabsLight300: React.FC = () => (\n    5    <Tabs variant=\"light300\" activeKey={0}>\n    6      <Tab eventKey={0} title={<TabTitleText>Tab 1</TabTitleText>}>Content 1</Tab>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC075-tabs-light300.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+      "response": "The file looks correct.\n\n## Changes Applied\n\n| Fix | Description | Status |\n|-----|-------------|--------|\n| **Fix 1** (Line 2) | `TabsProps` signature change (`Omit<..., 'onSelect'>` → `Omit<..., 'onSelect' \\| 'onToggle'>`). This is a TypeScript type-level change in the library's `.d.ts` file — no code change needed in this consumer file. The suggested `TabContentBody` import is not used in this file, so it was not added. | Already compatible (no change needed) |\n| **Fix 2** (Line 5) | Changed `variant=\"light300\"` → `variant=\"secondary\"` on `<Tabs>` | ✅ Applied |",
+      "response_length": 578,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 20.117830646,
+  "file": "/workspace/src/test-cases/TC075-tabs-light300.tsx",
+  "rule_ids": [
+    "family:Tabs",
+    "sd-prop-value-tabs-variant-light300"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

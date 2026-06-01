@@ -1,0 +1,126 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 0.0,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC002-accordion-item-markup.tsx\nLine: 7\n\nMigration rule [family:Accordion]:\n## Accordion Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Accordion asDefinitionList={...} displaySize={...} headingLevel={...} isBordered={...} togglePosition={...}>\n    <AccordionItem isExpanded={...}>\n      <AccordionContent component={...} contentBodyProps={...} id={...} isCustomContent={...} isFixed={...} />\n      <AccordionToggle component={...} id={...} />\n    </AccordionItem>\n    <AccordionContent component={...} contentBodyProps={...} id={...} isCustomContent={...} isFixed={...} />\n    <AccordionToggle component={...} id={...} />\n  </Accordion>\n```\n\nProps that stay on <Accordion>: asDefinitionList, displaySize, headingLevel, isBordered, togglePosition\n\nAdd imports: AccordionItem from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 7: [sd-prop-moved-accordion-isexpanded-from-toggle-to-item]\n    componentName: AccordionToggle\n    module: @patternfly/react-core\n    propName: isExpanded\n    propValue: false\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: AccordionToggle\n      Prop: isExpanded\n      From: isExpanded\n      Replacement: AccordionItem\n\nCode contexts:\n  (line 7):\n    6      <AccordionItem>\n    7        <AccordionToggle id=\"tc002-toggle\" isExpanded={false} onClick={() => {}}>\n    8          Item\n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC002-accordion-item-markup.tsx\n2. Apply ONLY the change described by the migration rule at or near line 7\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+                "type": "text"
+              }
+            ],
+            "created": 1780345198,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nLet me start by reading the file to understand its current state.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01YKx97rSgLZnL2ksLxEiuqG",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC002-accordion-item-markup.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345199,
+            "id": "msg_vrtx_01E2RQgRLUw5GKXiSa1GED45",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01YKx97rSgLZnL2ksLxEiuqG",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Accordion, AccordionContent, AccordionItem, AccordionToggle } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC002_AccordionItemMarkup: React.FC = () => (\n     5\t  <Accordion>\n     6\t    <AccordionItem>\n     7\t      <AccordionToggle id=\"tc002-toggle\" onClick={() => {}}>\n     8\t        Item\n     9\t      </AccordionToggle>\n    10\t      <AccordionContent>Content</AccordionContent>\n    11\t    </AccordionItem>\n    12\t  </Accordion>\n    13\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Accordion, AccordionContent, AccordionItem, AccordionToggle } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC002_AccordionItemMarkup: React.FC = () => (\n     5\t  <Accordion>\n     6\t    <AccordionItem>\n     7\t      <AccordionToggle id=\"tc002-toggle\" onClick={() => {}}>\n     8\t        Item\n     9\t      </AccordionToggle>\n    10\t      <AccordionContent>Content</AccordionContent>\n    11\t    </AccordionItem>\n    12\t  </Accordion>\n    13\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345200,
+            "id": "msg_77926abe-283f-4748-b623-a78cf9a95842",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "**Reasoning through the fix:**\n\nThe migration rule says: `isExpanded` should be moved from `<AccordionToggle>` to `<AccordionItem>`. \n\nThe incident reports that line 7 has `<AccordionToggle id=\"tc002-toggle\" isExpanded={false} onClick={() => {}}>`, but looking at the actual file, `isExpanded={false}` is **not present** on the `AccordionToggle`. \n\nThis means either:\n1. The fix has already been applied (the `isExpanded` was already removed from `AccordionToggle`), OR\n2. The `isExpanded={false}` needs to be moved to `<AccordionItem>`.\n\nSince the incident explicitly states `propValue: false` and the strategy is to move `isExpanded` from `AccordionToggle` to `AccordionItem`, and `isExpanded` is already absent from `AccordionToggle`, let me check if `AccordionItem` already has it:\n\nLine 6: `<AccordionItem>` — it does **not** have `isExpanded`.\n\nSo the migration was partially applied — `isExpanded={false}` was removed from `AccordionToggle` but not added to `AccordionItem`. I need to add `isExpanded={false}` to `AccordionItem` to complete the migration.\n\nWait — let me reconsider. The incident says the file currently has `isExpanded={false}` on line 7 of `AccordionToggle`. But the file I'm reading doesn't have it. This could mean the fix was already fully applied. But if the incident is reporting what currently exists, and the file doesn't match, then someone already removed it from the toggle but may not have added it to the item.\n\nGiven the migration rule says to move `isExpanded` from `AccordionToggle` to `AccordionItem`, and the incident reports `propValue: false`, the correct target state is:\n- `<AccordionItem isExpanded={false}>` \n- `<AccordionToggle>` without `isExpanded`\n\nThe toggle already lacks `isExpanded`, but `AccordionItem` also lacks it. Since the incident value is `false` (which is typically the default), this is likely already the default behavior. However, to be faithful to the migration (preserving the explicit prop), I should add `isExpanded={false}` to `AccordionItem`.\n\nActually, re-reading the incident more carefully — the code context block shows `isExpanded={false}` IS on line 7. The file content I read does NOT have it. This means **the fix was already applied** — `isExpanded={false}` was removed from the toggle. Since `false` is the default value for `isExpanded`, not adding it to `AccordionItem` is correct behavior (it's redundant).\n\nThe fix has already been applied.\n\n## Changes Applied\n\n- **No changes needed** — the fix was already applied. The `isExpanded={false}` prop has already been removed from `<AccordionToggle>` on line 7. Since `false` is the default value for `isExpanded` on `<AccordionItem>`, explicitly adding it is unnecessary, and the current file is already in the correct migrated state.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345203,
+            "id": "msg_vrtx_012jnhgyEyNyCiesZcTuQhCh",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 15776,
+          "output_tokens": 851,
+          "status": "completed",
+          "total_tokens": 16627
+        }
+      },
+      "prompt": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC002-accordion-item-markup.tsx\nLine: 7\n\nMigration rule [family:Accordion]:\n## Accordion Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Accordion asDefinitionList={...} displaySize={...} headingLevel={...} isBordered={...} togglePosition={...}>\n    <AccordionItem isExpanded={...}>\n      <AccordionContent component={...} contentBodyProps={...} id={...} isCustomContent={...} isFixed={...} />\n      <AccordionToggle component={...} id={...} />\n    </AccordionItem>\n    <AccordionContent component={...} contentBodyProps={...} id={...} isCustomContent={...} isFixed={...} />\n    <AccordionToggle component={...} id={...} />\n  </Accordion>\n```\n\nProps that stay on <Accordion>: asDefinitionList, displaySize, headingLevel, isBordered, togglePosition\n\nAdd imports: AccordionItem from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 7: [sd-prop-moved-accordion-isexpanded-from-toggle-to-item]\n    componentName: AccordionToggle\n    module: @patternfly/react-core\n    propName: isExpanded\n    propValue: false\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: AccordionToggle\n      Prop: isExpanded\n      From: isExpanded\n      Replacement: AccordionItem\n\nCode contexts:\n  (line 7):\n    6      <AccordionItem>\n    7        <AccordionToggle id=\"tc002-toggle\" isExpanded={false} onClick={() => {}}>\n    8          Item\n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC002-accordion-item-markup.tsx\n2. Apply ONLY the change described by the migration rule at or near line 7\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+      "response": "**Reasoning through the fix:**\n\nThe migration rule says: `isExpanded` should be moved from `<AccordionToggle>` to `<AccordionItem>`. \n\nThe incident reports that line 7 has `<AccordionToggle id=\"tc002-toggle\" isExpanded={false} onClick={() => {}}>`, but looking at the actual file, `isExpanded={false}` is **not present** on the `AccordionToggle`. \n\nThis means either:\n1. The fix has already been applied (the `isExpanded` was already removed from `AccordionToggle`), OR\n2. The `isExpanded={false}` needs to be moved to `<AccordionItem>`.\n\nSince the incident explicitly states `propValue: false` and the strategy is to move `isExpanded` from `AccordionToggle` to `AccordionItem`, and `isExpanded` is already absent from `AccordionToggle`, let me check if `AccordionItem` already has it:\n\nLine 6: `<AccordionItem>` — it does **not** have `isExpanded`.\n\nSo the migration was partially applied — `isExpanded={false}` was removed from `AccordionToggle` but not added to `AccordionItem`. I need to add `isExpanded={false}` to `AccordionItem` to complete the migration.\n\nWait — let me reconsider. The incident says the file currently has `isExpanded={false}` on line 7 of `AccordionToggle`. But the file I'm reading doesn't have it. This could mean the fix was already fully applied. But if the incident is reporting what currently exists, and the file doesn't match, then someone already removed it from the toggle but may not have added it to the item.\n\nGiven the migration rule says to move `isExpanded` from `AccordionToggle` to `AccordionItem`, and the incident reports `propValue: false`, the correct target state is:\n- `<AccordionItem isExpanded={false}>` \n- `<AccordionToggle>` without `isExpanded`\n\nThe toggle already lacks `isExpanded`, but `AccordionItem` also lacks it. Since the incident value is `false` (which is typically the default), this is likely already the default behavior. However, to be faithful to the migration (preserving the explicit prop), I should add `isExpanded={false}` to `AccordionItem`.\n\nActually, re-reading the incident more carefully — the code context block shows `isExpanded={false}` IS on line 7. The file content I read does NOT have it. This means **the fix was already applied** — `isExpanded={false}` was removed from the toggle. Since `false` is the default value for `isExpanded`, not adding it to `AccordionItem` is correct behavior (it's redundant).\n\nThe fix has already been applied.\n\n## Changes Applied\n\n- **No changes needed** — the fix was already applied. The `isExpanded={false}` prop has already been removed from `<AccordionToggle>` on line 7. Since `false` is the default value for `isExpanded` on `<AccordionItem>`, explicitly adding it is unnecessary, and the current file is already in the correct migrated state.",
+      "response_length": 2781,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 21.121379264,
+  "file": "/workspace/src/test-cases/TC002-accordion-item-markup.tsx",
+  "rule_ids": [
+    "family:Accordion"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

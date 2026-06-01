@@ -1,0 +1,324 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 25.636857703,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC051-nav-tertiary.tsx\n\nApply ALL of the following 4 fixes to this file:\n\n### Fix 1\nLine: 2\nRule [family:Nav]:\n## Nav Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Nav onSelect={...} onToggle={...} ouiaId={...} ouiaSafe={...} variant={...}>\n    <NavGroup id={...} title={...}>\n      <NavItem component={...} flyout={...} groupId={...} icon={...} isActive={...} itemId={...} onClick={...} onShowFlyout={...}>\n        <NavExpandable buttonProps={...} groupId={...} id={...} isActive={...} isExpanded={...} onExpand={...} ouiaId={...} ouiaSafe={...}>\n          <NavItem />\n          <NavItemSeparator />\n        </NavExpandable>\n      </NavItem>\n      <NavItemSeparator />\n      <NavExpandable buttonProps={...} groupId={...} id={...} isActive={...} isExpanded={...} onExpand={...} ouiaId={...} ouiaSafe={...}>\n        <NavItem component={...} flyout={...} groupId={...} icon={...} isActive={...} itemId={...} onClick={...} onShowFlyout={...}>\n          <NavExpandable />\n        </NavItem>\n        <NavItemSeparator />\n      </NavExpandable>\n    </NavGroup>\n    <NavList backScrollAriaLabel={...} forwardScrollAriaLabel={...}>\n      <NavItem component={...} flyout={...} groupId={...} icon={...} isActive={...} itemId={...} onClick={...} onShowFlyout={...}>\n        <NavExpandable buttonProps={...} groupId={...} id={...} isActive={...} isExpanded={...} onExpand={...} ouiaId={...} ouiaSafe={...}>\n          <NavItem />\n          <NavItemSeparator />\n        </NavExpandable>\n      </NavItem>\n      <NavItemSeparator />\n      <NavExpandable buttonProps={...} groupId={...} id={...} isActive={...} isExpanded={...} onExpand={...} ouiaId={...} ouiaSafe={...}>\n        <NavItem component={...} flyout={...} groupId={...} icon={...} isActive={...} itemId={...} onClick={...} onShowFlyout={...}>\n          <NavExpandable />\n        </NavItem>\n        <NavItemSeparator />\n      </NavExpandable>\n    </NavList>\n  </Nav>\n```\n\nProps that stay on <Nav>: onSelect, onToggle, ouiaId, ouiaSafe, variant\n\nRemoved props (move to child component as children or remove):\n  theme -> map to appropriate child component ('dark' | 'light')\n\nProp type changes:\n  NavItem.flyout: React.ReactElement -> React.ReactElement<any>\n  variant: 'default' | 'horizontal' | 'tertiary' | 'horizontal-subnav' -> 'default' | 'horizontal' | 'horizontal-subnav'\n  variant: 'default' | 'horizontal' | 'tertiary' | 'horizontal-subnav' -> 'default' | 'horizontal' | 'horizontal-subnav'\n\nIncidents found in this file:\n  Line 2: [semver-packages-react-core-src-components-nav-nav-d-ts-navprops-signature-changed]\n    importedName: Nav\n    localName: Nav\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>, 'onSelect'>\n      To: Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>, 'onSelect' | 'onToggle'>\n\nCode contexts:\n  (line 2):\n    1  import React from \"react\";\n    2  import { Nav, NavItem, NavList } from \"@patternfly/react-core\";\n    3  \n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 2\nLines: 7, 8\nRule [sd-new-absorbing-prop-navitem-icon]:\nComponent <NavItem> has a new prop `icon` (type: `React.ReactNode`) added in v6 that accepts JSX content.\n\nThis prop may be intended to receive content that was previously passed as children. Review the JSX children of <NavItem> and determine if any should be moved to the `icon` prop.\n\nExample migration:\n  Before: <NavItem>{content} other children</NavItem>\n  After:  <NavItem icon=>other children</NavItem>\n\nIncident context:\n  componentName: NavItem\n  module: @patternfly/react-core\n  parentFrom: @patternfly/react-core\n  parentName: NavList\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: NavItem\nProp: icon\nTo: React.ReactNode\n\nThis rule affects multiple locations in the file. Apply ALL steps together as one logical change.\n\nCode contexts:\n```\n  (line 7):\n    6      <NavList>\n    7        <NavItem to=\"#\">Tab 1</NavItem>\n    8        <NavItem to=\"#\">Tab 2</NavItem>\n\n  (line 8):\n    7        <NavItem to=\"#\">Tab 1</NavItem>\n    8        <NavItem to=\"#\">Tab 2</NavItem>\n    9      </NavList>\n\n```\n\n### Fix 3\nLine: 5\nRule [sd-prop-value-nav-variant-tertiary]:\nThe value \"tertiary\" is no longer valid for the `variant` prop on <Nav>.\nUse \"horizontal-subnav\" instead.\n\nOld: <Nav variant=\"tertiary\" />\nNew: <Nav variant=\"horizontal-subnav\" />\n\nIncident context:\n  componentName: Nav\n  module: @patternfly/react-core\n  propName: variant\n  propValue: tertiary\n\nFix strategy:\nStrategy: PropValueChange\nComponent: Nav\nProp: variant\nFrom: tertiary\nReplacement: horizontal-subnav\n\nCode context:\n```\n    4  export const TC051_NavTertiary: React.FC = () => (\n    5    <Nav variant=\"tertiary\">\n    6      <NavList>\n\n```\n\n### Fix 4\nLine: 2\nRule [sd-test-navitem-transitive-behavioral-changes]:\nNavItem is affected by behavioral changes in rendered sub-components:\n- NavItem renders Popper which has a behavioral change: Default value for 'appendTo' prop on Popper changed from 'inline' to () => document.body\n\nTests for NavItem may need updating. Fix options depend on the specific change:\n- For portal changes: use waitFor(), popperProps=, or within(document.body)\n- For role/DOM changes: update getByRole() queries to match new roles\n- For attribute changes: update querySelector/getAttribute calls\n\nIncident context:\n  importedName: NavItem\n  localName: NavItem\n  module: @patternfly/react-core\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Nav, NavItem, NavList } from \"@patternfly/react-core\";\n    3  \n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC051-nav-tertiary.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345480,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nI'll start by reading the file to understand its current state.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01PrHBWbURfgQ96PUeik66zG",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC051-nav-tertiary.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345481,
+            "id": "msg_vrtx_01V4wAMq2aLXxTwSW6p53qAR",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01PrHBWbURfgQ96PUeik66zG",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Nav, NavItem, NavList } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC051_NavTertiary: React.FC = () => (\n     5\t  <Nav variant=\"tertiary\">\n     6\t    <NavList>\n     7\t      <NavItem to=\"#\">Tab 1</NavItem>\n     8\t      <NavItem to=\"#\">Tab 2</NavItem>\n     9\t    </NavList>\n    10\t  </Nav>\n    11\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Nav, NavItem, NavList } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC051_NavTertiary: React.FC = () => (\n     5\t  <Nav variant=\"tertiary\">\n     6\t    <NavList>\n     7\t      <NavItem to=\"#\">Tab 1</NavItem>\n     8\t      <NavItem to=\"#\">Tab 2</NavItem>\n     9\t    </NavList>\n    10\t  </Nav>\n    11\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345482,
+            "id": "msg_713d3bda-7707-4ee4-b5d8-2e3519416ede",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through each fix:\n\n**Fix 1** (Line 2): `NavProps` signature changed — `onToggle` is now also omitted from the HTML props. This is a type-level change. The import statement itself doesn't need modification, and the component usage here doesn't use `onToggle`. No code change needed for this fix — it's informational about the type change.\n\n**Fix 2** (Lines 7, 8): `NavItem` has a new `icon` prop. The instruction says to review children and determine if any should move to `icon`. The children here are just text labels (\"Tab 1\", \"Tab 2\") — these are not icons. No change needed for `icon` prop — the text children should remain as children.\n\n**Fix 3** (Line 5): `variant=\"tertiary\"` → `variant=\"horizontal-subnav\"`. This is a concrete change needed.\n\n**Fix 4** (Line 2): NavItem behavioral change related to Popper's `appendTo` default. This is about test files needing updates. This file itself is a component, not a test. The instruction says to check for companion test files — none are listed. No code change needed.\n\nLet me check for companion test files:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01QuDc7DQsqSLSSTKcH6Gcp1",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "find /workspace -name \"*TC051*\" -o -name \"*nav-tertiary*\" 2>/dev/null"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345483,
+            "id": "msg_vrtx_016rwpARCXx9WEAKtNotGwos",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01QuDc7DQsqSLSSTKcH6Gcp1",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "/workspace/src/test-cases/TC051-nav-tertiary.tsx",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "/workspace/src/test-cases/TC051-nav-tertiary.tsx"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345491,
+            "id": "msg_46679eb4-bca5-4e98-a46b-ba7e567366ed",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "No companion test files found. Now let me apply the single concrete change needed:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01MXpYazJZCUBqyarB6MPXHL",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "  <Nav variant=\"horizontal-subnav\">",
+                      "before": "  <Nav variant=\"tertiary\">",
+                      "path": "/workspace/src/test-cases/TC051-nav-tertiary.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345493,
+            "id": "msg_vrtx_019UukGd4H9km9c8DerWCa7f",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01MXpYazJZCUBqyarB6MPXHL",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC051-nav-tertiary.tsx (1 lines -> 1 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345494,
+            "id": "msg_310f1cd5-f6f6-4b1e-b62c-4740f2d20eaf",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me verify the final file:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01A2UQXMsaZnVZBP7xidCqa8",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC051-nav-tertiary.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345495,
+            "id": "msg_vrtx_01M2UoieHiXZBtgQiRHgAmfx",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01A2UQXMsaZnVZBP7xidCqa8",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Nav, NavItem, NavList } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC051_NavTertiary: React.FC = () => (\n     5\t  <Nav variant=\"horizontal-subnav\">\n     6\t    <NavList>\n     7\t      <NavItem to=\"#\">Tab 1</NavItem>\n     8\t      <NavItem to=\"#\">Tab 2</NavItem>\n     9\t    </NavList>\n    10\t  </Nav>\n    11\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Nav, NavItem, NavList } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC051_NavTertiary: React.FC = () => (\n     5\t  <Nav variant=\"horizontal-subnav\">\n     6\t    <NavList>\n     7\t      <NavItem to=\"#\">Tab 1</NavItem>\n     8\t      <NavItem to=\"#\">Tab 2</NavItem>\n     9\t    </NavList>\n    10\t  </Nav>\n    11\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345496,
+            "id": "msg_afd6ae7f-5bf5-4f3c-9ddd-e088b60f9a24",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "The file looks correct. Let me provide the summary.\n\n## Changes Applied\n\n| Fix | Rule | Status | Details |\n|-----|------|--------|---------|\n| Fix 1 | `semver-packages-react-core-src-components-nav-nav-d-ts-navprops-signature-changed` | No change needed | Type-level change — `onToggle` added to the `Omit` union in `NavProps`. This file doesn't use `onToggle`, so no code change is required. The import remains valid. |\n| Fix 2 | `sd-new-absorbing-prop-navitem-icon` | No change needed | The children of `<NavItem>` are plain text labels (\"Tab 1\", \"Tab 2\"), not icon content. These should remain as children, not be moved to the `icon` prop. |\n| Fix 3 | `sd-prop-value-nav-variant-tertiary` | **Applied** | Changed `variant=\"tertiary\"` → `variant=\"horizontal-subnav\"` on line 5. |\n| Fix 4 | `sd-test-navitem-transitive-behavioral-changes` | No change needed | This is a test-related advisory about Popper's `appendTo` default change. This file is a component (not a test), and no companion test files exist. |",
+                "type": "text"
+              }
+            ],
+            "created": 1780345498,
+            "id": "msg_vrtx_01PsmvQDYNgaZk5WD7EFuf4a",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 48728,
+          "output_tokens": 971,
+          "status": "completed",
+          "total_tokens": 49699
+        }
+      },
+      "prompt": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC051-nav-tertiary.tsx\n\nApply ALL of the following 4 fixes to this file:\n\n### Fix 1\nLine: 2\nRule [family:Nav]:\n## Nav Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Nav onSelect={...} onToggle={...} ouiaId={...} ouiaSafe={...} variant={...}>\n    <NavGroup id={...} title={...}>\n      <NavItem component={...} flyout={...} groupId={...} icon={...} isActive={...} itemId={...} onClick={...} onShowFlyout={...}>\n        <NavExpandable buttonProps={...} groupId={...} id={...} isActive={...} isExpanded={...} onExpand={...} ouiaId={...} ouiaSafe={...}>\n          <NavItem />\n          <NavItemSeparator />\n        </NavExpandable>\n      </NavItem>\n      <NavItemSeparator />\n      <NavExpandable buttonProps={...} groupId={...} id={...} isActive={...} isExpanded={...} onExpand={...} ouiaId={...} ouiaSafe={...}>\n        <NavItem component={...} flyout={...} groupId={...} icon={...} isActive={...} itemId={...} onClick={...} onShowFlyout={...}>\n          <NavExpandable />\n        </NavItem>\n        <NavItemSeparator />\n      </NavExpandable>\n    </NavGroup>\n    <NavList backScrollAriaLabel={...} forwardScrollAriaLabel={...}>\n      <NavItem component={...} flyout={...} groupId={...} icon={...} isActive={...} itemId={...} onClick={...} onShowFlyout={...}>\n        <NavExpandable buttonProps={...} groupId={...} id={...} isActive={...} isExpanded={...} onExpand={...} ouiaId={...} ouiaSafe={...}>\n          <NavItem />\n          <NavItemSeparator />\n        </NavExpandable>\n      </NavItem>\n      <NavItemSeparator />\n      <NavExpandable buttonProps={...} groupId={...} id={...} isActive={...} isExpanded={...} onExpand={...} ouiaId={...} ouiaSafe={...}>\n        <NavItem component={...} flyout={...} groupId={...} icon={...} isActive={...} itemId={...} onClick={...} onShowFlyout={...}>\n          <NavExpandable />\n        </NavItem>\n        <NavItemSeparator />\n      </NavExpandable>\n    </NavList>\n  </Nav>\n```\n\nProps that stay on <Nav>: onSelect, onToggle, ouiaId, ouiaSafe, variant\n\nRemoved props (move to child component as children or remove):\n  theme -> map to appropriate child component ('dark' | 'light')\n\nProp type changes:\n  NavItem.flyout: React.ReactElement -> React.ReactElement<any>\n  variant: 'default' | 'horizontal' | 'tertiary' | 'horizontal-subnav' -> 'default' | 'horizontal' | 'horizontal-subnav'\n  variant: 'default' | 'horizontal' | 'tertiary' | 'horizontal-subnav' -> 'default' | 'horizontal' | 'horizontal-subnav'\n\nIncidents found in this file:\n  Line 2: [semver-packages-react-core-src-components-nav-nav-d-ts-navprops-signature-changed]\n    importedName: Nav\n    localName: Nav\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>, 'onSelect'>\n      To: Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>, 'onSelect' | 'onToggle'>\n\nCode contexts:\n  (line 2):\n    1  import React from \"react\";\n    2  import { Nav, NavItem, NavList } from \"@patternfly/react-core\";\n    3  \n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 2\nLines: 7, 8\nRule [sd-new-absorbing-prop-navitem-icon]:\nComponent <NavItem> has a new prop `icon` (type: `React.ReactNode`) added in v6 that accepts JSX content.\n\nThis prop may be intended to receive content that was previously passed as children. Review the JSX children of <NavItem> and determine if any should be moved to the `icon` prop.\n\nExample migration:\n  Before: <NavItem>{content} other children</NavItem>\n  After:  <NavItem icon=>other children</NavItem>\n\nIncident context:\n  componentName: NavItem\n  module: @patternfly/react-core\n  parentFrom: @patternfly/react-core\n  parentName: NavList\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: NavItem\nProp: icon\nTo: React.ReactNode\n\nThis rule affects multiple locations in the file. Apply ALL steps together as one logical change.\n\nCode contexts:\n```\n  (line 7):\n    6      <NavList>\n    7        <NavItem to=\"#\">Tab 1</NavItem>\n    8        <NavItem to=\"#\">Tab 2</NavItem>\n\n  (line 8):\n    7        <NavItem to=\"#\">Tab 1</NavItem>\n    8        <NavItem to=\"#\">Tab 2</NavItem>\n    9      </NavList>\n\n```\n\n### Fix 3\nLine: 5\nRule [sd-prop-value-nav-variant-tertiary]:\nThe value \"tertiary\" is no longer valid for the `variant` prop on <Nav>.\nUse \"horizontal-subnav\" instead.\n\nOld: <Nav variant=\"tertiary\" />\nNew: <Nav variant=\"horizontal-subnav\" />\n\nIncident context:\n  componentName: Nav\n  module: @patternfly/react-core\n  propName: variant\n  propValue: tertiary\n\nFix strategy:\nStrategy: PropValueChange\nComponent: Nav\nProp: variant\nFrom: tertiary\nReplacement: horizontal-subnav\n\nCode context:\n```\n    4  export const TC051_NavTertiary: React.FC = () => (\n    5    <Nav variant=\"tertiary\">\n    6      <NavList>\n\n```\n\n### Fix 4\nLine: 2\nRule [sd-test-navitem-transitive-behavioral-changes]:\nNavItem is affected by behavioral changes in rendered sub-components:\n- NavItem renders Popper which has a behavioral change: Default value for 'appendTo' prop on Popper changed from 'inline' to () => document.body\n\nTests for NavItem may need updating. Fix options depend on the specific change:\n- For portal changes: use waitFor(), popperProps=, or within(document.body)\n- For role/DOM changes: update getByRole() queries to match new roles\n- For attribute changes: update querySelector/getAttribute calls\n\nIncident context:\n  importedName: NavItem\n  localName: NavItem\n  module: @patternfly/react-core\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Nav, NavItem, NavList } from \"@patternfly/react-core\";\n    3  \n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC051-nav-tertiary.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+      "response": "The file looks correct. Let me provide the summary.\n\n## Changes Applied\n\n| Fix | Rule | Status | Details |\n|-----|------|--------|---------|\n| Fix 1 | `semver-packages-react-core-src-components-nav-nav-d-ts-navprops-signature-changed` | No change needed | Type-level change — `onToggle` added to the `Omit` union in `NavProps`. This file doesn't use `onToggle`, so no code change is required. The import remains valid. |\n| Fix 2 | `sd-new-absorbing-prop-navitem-icon` | No change needed | The children of `<NavItem>` are plain text labels (\"Tab 1\", \"Tab 2\"), not icon content. These should remain as children, not be moved to the `icon` prop. |\n| Fix 3 | `sd-prop-value-nav-variant-tertiary` | **Applied** | Changed `variant=\"tertiary\"` → `variant=\"horizontal-subnav\"` on line 5. |\n| Fix 4 | `sd-test-navitem-transitive-behavioral-changes` | No change needed | This is a test-related advisory about Popper's `appendTo` default change. This file is a component (not a test), and no companion test files exist. |",
+      "response_length": 1014,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 25.636969286,
+  "file": "/workspace/src/test-cases/TC051-nav-tertiary.tsx",
+  "rule_ids": [
+    "family:Nav",
+    "sd-new-absorbing-prop-navitem-icon",
+    "sd-prop-value-nav-variant-tertiary",
+    "sd-test-navitem-transitive-behavioral-changes"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

@@ -1,0 +1,260 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 20.100769773,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC020-drawer-colorVariant.tsx\n\nApply ALL of the following 6 fixes to this file:\n\n### Fix 1\nLine: 7\nRule [sd-prop-value-drawercontent-colorvariant-light-200]:\nThe value \"light-200\" is no longer valid for the `colorVariant` prop on <DrawerContent>.\nUse \"secondary\" instead.\n\nOld: <DrawerContent colorVariant=\"light-200\" />\nNew: <DrawerContent colorVariant=\"secondary\" />\n\nIncident context:\n  componentName: DrawerContent\n  module: @patternfly/react-core\n  propName: colorVariant\n  propValue: light-200\n\nFix strategy:\nStrategy: PropValueChange\nComponent: DrawerContent\nProp: colorVariant\nFrom: light-200\nReplacement: secondary\n\nCode context:\n```\n    6      <DrawerContent\n    7        colorVariant=\"light-200\"\n    8        panelContent={\n\n```\n\n### Fix 2\nLine: 9\nRule [sd-prop-value-drawerpanelcontent-colorvariant-light-200]:\nThe value \"light-200\" is no longer valid for the `colorVariant` prop on <DrawerPanelContent>.\nUse \"secondary\" instead.\n\nOld: <DrawerPanelContent colorVariant=\"light-200\" />\nNew: <DrawerPanelContent colorVariant=\"secondary\" />\n\nIncident context:\n  componentName: DrawerPanelContent\n  module: @patternfly/react-core\n  propName: colorVariant\n  propValue: light-200\n\nFix strategy:\nStrategy: PropValueChange\nComponent: DrawerPanelContent\nProp: colorVariant\nFrom: light-200\nReplacement: secondary\n\nCode context:\n```\n    8        panelContent={\n    9          <DrawerPanelContent colorVariant=\"light-200\">\n   10            <DrawerSection colorVariant=\"light-200\">Panel content</DrawerSection>\n\n```\n\n### Fix 3\nLine: 10\nRule [sd-prop-value-drawersection-colorvariant-light-200]:\nThe value \"light-200\" is no longer valid for the `colorVariant` prop on <DrawerSection>.\nUse \"secondary\" instead.\n\nOld: <DrawerSection colorVariant=\"light-200\" />\nNew: <DrawerSection colorVariant=\"secondary\" />\n\nIncident context:\n  componentName: DrawerSection\n  module: @patternfly/react-core\n  propName: colorVariant\n  propValue: light-200\n\nFix strategy:\nStrategy: PropValueChange\nComponent: DrawerSection\nProp: colorVariant\nFrom: light-200\nReplacement: secondary\n\nCode context:\n```\n    9          <DrawerPanelContent colorVariant=\"light-200\">\n   10            <DrawerSection colorVariant=\"light-200\">Panel content</DrawerSection>\n   11          </DrawerPanelContent>\n\n```\n\n### Fix 4\nLine: 7\nRule [semver-packages-react-core-src-components-drawer-drawercontent-drawercontentprops-d-ts-drawercontent-colorvariant-type-changed-val-light-200-group-2]:\nThis rule contains 2 migration steps. Apply each one independently:\n\nStep 1 of 2:\nThe value 'light-200' is no longer accepted for 'DrawerContent.colorVariant'. Replace with one of the new values: 'primary', 'secondary'.\n\nFile: packages/react-core/src/components/Drawer/DrawerContent.DrawerContentProps.d.ts\n\nStep 2 of 2:\nThe value 'no-background' is no longer accepted for 'DrawerContent.colorVariant'. Replace with one of the new values: 'primary', 'secondary'.\n\nFile: packages/react-core/src/components/Drawer/DrawerContent.DrawerContentProps.d.ts\n\n\nIncident context:\n  componentName: DrawerContent\n  module: @patternfly/react-core\n  propName: colorVariant\n  propValue: light-200\n\nFix strategy:\nStrategy: PropValueChange\n\nCode context:\n```\n    6      <DrawerContent\n    7        colorVariant=\"light-200\"\n    8        panelContent={\n\n```\n\n### Fix 5\nLine: 9\nRule [semver-packages-react-core-src-components-drawer-drawerpanelcontent-drawerpanelcontentprops-d-ts-drawerpanelcontent-colorvariant-type-changed-val-light-200]:\nThe value 'light-200' is no longer accepted for 'DrawerPanelContent.colorVariant'. Replace with 'secondary'.\n\nFile: packages/react-core/src/components/Drawer/DrawerPanelContent.DrawerPanelContentProps.d.ts\n\nIncident context:\n  componentName: DrawerPanelContent\n  module: @patternfly/react-core\n  propName: colorVariant\n  propValue: light-200\n\nFix strategy:\nStrategy: PropValueChange\nMappings:\n  light-200 -> secondary\n\nCode context:\n```\n    8        panelContent={\n    9          <DrawerPanelContent colorVariant=\"light-200\">\n   10            <DrawerSection colorVariant=\"light-200\">Panel content</DrawerSection>\n\n```\n\n### Fix 6\nLine: 10\nRule [semver-packages-react-core-src-components-drawer-drawersection-drawersectionprops-d-ts-drawersection-colorvariant-type-changed-val-light-200]:\nThe value 'light-200' is no longer accepted for 'DrawerSection.colorVariant'. Replace with 'secondary'.\n\nFile: packages/react-core/src/components/Drawer/DrawerSection.DrawerSectionProps.d.ts\n\nIncident context:\n  componentName: DrawerSection\n  module: @patternfly/react-core\n  propName: colorVariant\n  propValue: light-200\n\nFix strategy:\nStrategy: PropValueChange\nMappings:\n  light-200 -> secondary\n\nCode context:\n```\n    9          <DrawerPanelContent colorVariant=\"light-200\">\n   10            <DrawerSection colorVariant=\"light-200\">Panel content</DrawerSection>\n   11          </DrawerPanelContent>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC020-drawer-colorVariant.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345291,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nI'll start by reading the file to understand its current content.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_011fTojycA8WdCNrZA72HtVz",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC020-drawer-colorVariant.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345292,
+            "id": "msg_vrtx_01MQnqFwxrWjVUqc4fVMERCK",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_011fTojycA8WdCNrZA72HtVz",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Drawer, DrawerContent, DrawerContentBody, DrawerPanelContent, DrawerSection } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC020_DrawerColorVariant: React.FC = () => (\n     5\t  <Drawer isExpanded>\n     6\t    <DrawerContent\n     7\t      colorVariant=\"light-200\"\n     8\t      panelContent={\n     9\t        <DrawerPanelContent colorVariant=\"light-200\">\n    10\t          <DrawerSection colorVariant=\"light-200\">Panel content</DrawerSection>\n    11\t        </DrawerPanelContent>\n    12\t      }\n    13\t    >\n    14\t      <DrawerContentBody>Main content</DrawerContentBody>\n    15\t    </DrawerContent>\n    16\t  </Drawer>\n    17\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Drawer, DrawerContent, DrawerContentBody, DrawerPanelContent, DrawerSection } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC020_DrawerColorVariant: React.FC = () => (\n     5\t  <Drawer isExpanded>\n     6\t    <DrawerContent\n     7\t      colorVariant=\"light-200\"\n     8\t      panelContent={\n     9\t        <DrawerPanelContent colorVariant=\"light-200\">\n    10\t          <DrawerSection colorVariant=\"light-200\">Panel content</DrawerSection>\n    11\t        </DrawerPanelContent>\n    12\t      }\n    13\t    >\n    14\t      <DrawerContentBody>Main content</DrawerContentBody>\n    15\t    </DrawerContent>\n    16\t  </Drawer>\n    17\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345293,
+            "id": "msg_a8905f65-1f98-4b41-a4ae-971a55207383",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "The file has three occurrences of `colorVariant=\"light-200\"` on lines 7, 9, and 10. All six fixes target these same three lines (fixes 1-3 are the specific component rules, fixes 4-6 are the semver rules — they all require the same change: `\"light-200\"` → `\"secondary\"`).\n\nLet me apply all changes:\n\n- **Line 7**: `DrawerContent colorVariant=\"light-200\"` → `colorVariant=\"secondary\"` (Fixes 1 & 4)\n- **Line 9**: `DrawerPanelContent colorVariant=\"light-200\"` → `colorVariant=\"secondary\"` (Fixes 2 & 5)\n- **Line 10**: `DrawerSection colorVariant=\"light-200\"` → `colorVariant=\"secondary\"` (Fixes 3 & 6)",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01W89aCGvUEcCTzWP3ReNU7G",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "      colorVariant=\"secondary\"\n      panelContent={\n        <DrawerPanelContent colorVariant=\"secondary\">\n          <DrawerSection colorVariant=\"secondary\">Panel content</DrawerSection>",
+                      "before": "      colorVariant=\"light-200\"\n      panelContent={\n        <DrawerPanelContent colorVariant=\"light-200\">\n          <DrawerSection colorVariant=\"light-200\">Panel content</DrawerSection>",
+                      "path": "/workspace/src/test-cases/TC020-drawer-colorVariant.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345294,
+            "id": "msg_vrtx_01D2ZqazMHNYTUUUniGGgfog",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01W89aCGvUEcCTzWP3ReNU7G",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC020-drawer-colorVariant.tsx (4 lines -> 4 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345301,
+            "id": "msg_45722eca-585a-4b84-85a4-6de0271cee99",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me verify the final result:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01CpGH8kjCfAJHA2bZArcJ7d",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC020-drawer-colorVariant.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345303,
+            "id": "msg_vrtx_01WiMErVEs68PPTwLrp4VWc6",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01CpGH8kjCfAJHA2bZArcJ7d",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Drawer, DrawerContent, DrawerContentBody, DrawerPanelContent, DrawerSection } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC020_DrawerColorVariant: React.FC = () => (\n     5\t  <Drawer isExpanded>\n     6\t    <DrawerContent\n     7\t      colorVariant=\"secondary\"\n     8\t      panelContent={\n     9\t        <DrawerPanelContent colorVariant=\"secondary\">\n    10\t          <DrawerSection colorVariant=\"secondary\">Panel content</DrawerSection>\n    11\t        </DrawerPanelContent>\n    12\t      }\n    13\t    >\n    14\t      <DrawerContentBody>Main content</DrawerContentBody>\n    15\t    </DrawerContent>\n    16\t  </Drawer>\n    17\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Drawer, DrawerContent, DrawerContentBody, DrawerPanelContent, DrawerSection } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC020_DrawerColorVariant: React.FC = () => (\n     5\t  <Drawer isExpanded>\n     6\t    <DrawerContent\n     7\t      colorVariant=\"secondary\"\n     8\t      panelContent={\n     9\t        <DrawerPanelContent colorVariant=\"secondary\">\n    10\t          <DrawerSection colorVariant=\"secondary\">Panel content</DrawerSection>\n    11\t        </DrawerPanelContent>\n    12\t      }\n    13\t    >\n    14\t      <DrawerContentBody>Main content</DrawerContentBody>\n    15\t    </DrawerContent>\n    16\t  </Drawer>\n    17\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345303,
+            "id": "msg_eedd9337-9d73-4d56-9145-8b42a8583e31",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "All changes are applied correctly. The file looks clean — no dead imports or unused declarations to clean up.\n\n## Changes Applied\n\n| Fix | Status | Description |\n|-----|--------|-------------|\n| **Fix 1** | ✅ Applied | `DrawerContent colorVariant=\"light-200\"` → `colorVariant=\"secondary\"` (line 7) |\n| **Fix 2** | ✅ Applied | `DrawerPanelContent colorVariant=\"light-200\"` → `colorVariant=\"secondary\"` (line 9) |\n| **Fix 3** | ✅ Applied | `DrawerSection colorVariant=\"light-200\"` → `colorVariant=\"secondary\"` (line 10) |\n| **Fix 4** | ✅ Applied | Same location as Fix 1 — `DrawerContent colorVariant=\"light-200\"` → `\"secondary\"` (line 7). Step 2 (re: `no-background`) not applicable as that value doesn't appear in this file. |\n| **Fix 5** | ✅ Applied | Same location as Fix 2 — `DrawerPanelContent colorVariant=\"light-200\"` → `\"secondary\"` (line 9) |\n| **Fix 6** | ✅ Applied | Same location as Fix 3 — `DrawerSection colorVariant=\"light-200\"` → `\"secondary\"` (line 10) |\n\nAll 6 fixes resolved with 3 edits (fixes 1&4, 2&5, 3&6 targeted the same lines respectively). No companion test files to update. No imports or declarations became unused.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345304,
+            "id": "msg_vrtx_01U2fWFshdaveZdnvT2JmanQ",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 37949,
+          "output_tokens": 968,
+          "status": "completed",
+          "total_tokens": 38917
+        }
+      },
+      "prompt": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC020-drawer-colorVariant.tsx\n\nApply ALL of the following 6 fixes to this file:\n\n### Fix 1\nLine: 7\nRule [sd-prop-value-drawercontent-colorvariant-light-200]:\nThe value \"light-200\" is no longer valid for the `colorVariant` prop on <DrawerContent>.\nUse \"secondary\" instead.\n\nOld: <DrawerContent colorVariant=\"light-200\" />\nNew: <DrawerContent colorVariant=\"secondary\" />\n\nIncident context:\n  componentName: DrawerContent\n  module: @patternfly/react-core\n  propName: colorVariant\n  propValue: light-200\n\nFix strategy:\nStrategy: PropValueChange\nComponent: DrawerContent\nProp: colorVariant\nFrom: light-200\nReplacement: secondary\n\nCode context:\n```\n    6      <DrawerContent\n    7        colorVariant=\"light-200\"\n    8        panelContent={\n\n```\n\n### Fix 2\nLine: 9\nRule [sd-prop-value-drawerpanelcontent-colorvariant-light-200]:\nThe value \"light-200\" is no longer valid for the `colorVariant` prop on <DrawerPanelContent>.\nUse \"secondary\" instead.\n\nOld: <DrawerPanelContent colorVariant=\"light-200\" />\nNew: <DrawerPanelContent colorVariant=\"secondary\" />\n\nIncident context:\n  componentName: DrawerPanelContent\n  module: @patternfly/react-core\n  propName: colorVariant\n  propValue: light-200\n\nFix strategy:\nStrategy: PropValueChange\nComponent: DrawerPanelContent\nProp: colorVariant\nFrom: light-200\nReplacement: secondary\n\nCode context:\n```\n    8        panelContent={\n    9          <DrawerPanelContent colorVariant=\"light-200\">\n   10            <DrawerSection colorVariant=\"light-200\">Panel content</DrawerSection>\n\n```\n\n### Fix 3\nLine: 10\nRule [sd-prop-value-drawersection-colorvariant-light-200]:\nThe value \"light-200\" is no longer valid for the `colorVariant` prop on <DrawerSection>.\nUse \"secondary\" instead.\n\nOld: <DrawerSection colorVariant=\"light-200\" />\nNew: <DrawerSection colorVariant=\"secondary\" />\n\nIncident context:\n  componentName: DrawerSection\n  module: @patternfly/react-core\n  propName: colorVariant\n  propValue: light-200\n\nFix strategy:\nStrategy: PropValueChange\nComponent: DrawerSection\nProp: colorVariant\nFrom: light-200\nReplacement: secondary\n\nCode context:\n```\n    9          <DrawerPanelContent colorVariant=\"light-200\">\n   10            <DrawerSection colorVariant=\"light-200\">Panel content</DrawerSection>\n   11          </DrawerPanelContent>\n\n```\n\n### Fix 4\nLine: 7\nRule [semver-packages-react-core-src-components-drawer-drawercontent-drawercontentprops-d-ts-drawercontent-colorvariant-type-changed-val-light-200-group-2]:\nThis rule contains 2 migration steps. Apply each one independently:\n\nStep 1 of 2:\nThe value 'light-200' is no longer accepted for 'DrawerContent.colorVariant'. Replace with one of the new values: 'primary', 'secondary'.\n\nFile: packages/react-core/src/components/Drawer/DrawerContent.DrawerContentProps.d.ts\n\nStep 2 of 2:\nThe value 'no-background' is no longer accepted for 'DrawerContent.colorVariant'. Replace with one of the new values: 'primary', 'secondary'.\n\nFile: packages/react-core/src/components/Drawer/DrawerContent.DrawerContentProps.d.ts\n\n\nIncident context:\n  componentName: DrawerContent\n  module: @patternfly/react-core\n  propName: colorVariant\n  propValue: light-200\n\nFix strategy:\nStrategy: PropValueChange\n\nCode context:\n```\n    6      <DrawerContent\n    7        colorVariant=\"light-200\"\n    8        panelContent={\n\n```\n\n### Fix 5\nLine: 9\nRule [semver-packages-react-core-src-components-drawer-drawerpanelcontent-drawerpanelcontentprops-d-ts-drawerpanelcontent-colorvariant-type-changed-val-light-200]:\nThe value 'light-200' is no longer accepted for 'DrawerPanelContent.colorVariant'. Replace with 'secondary'.\n\nFile: packages/react-core/src/components/Drawer/DrawerPanelContent.DrawerPanelContentProps.d.ts\n\nIncident context:\n  componentName: DrawerPanelContent\n  module: @patternfly/react-core\n  propName: colorVariant\n  propValue: light-200\n\nFix strategy:\nStrategy: PropValueChange\nMappings:\n  light-200 -> secondary\n\nCode context:\n```\n    8        panelContent={\n    9          <DrawerPanelContent colorVariant=\"light-200\">\n   10            <DrawerSection colorVariant=\"light-200\">Panel content</DrawerSection>\n\n```\n\n### Fix 6\nLine: 10\nRule [semver-packages-react-core-src-components-drawer-drawersection-drawersectionprops-d-ts-drawersection-colorvariant-type-changed-val-light-200]:\nThe value 'light-200' is no longer accepted for 'DrawerSection.colorVariant'. Replace with 'secondary'.\n\nFile: packages/react-core/src/components/Drawer/DrawerSection.DrawerSectionProps.d.ts\n\nIncident context:\n  componentName: DrawerSection\n  module: @patternfly/react-core\n  propName: colorVariant\n  propValue: light-200\n\nFix strategy:\nStrategy: PropValueChange\nMappings:\n  light-200 -> secondary\n\nCode context:\n```\n    9          <DrawerPanelContent colorVariant=\"light-200\">\n   10            <DrawerSection colorVariant=\"light-200\">Panel content</DrawerSection>\n   11          </DrawerPanelContent>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC020-drawer-colorVariant.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+      "response": "All changes are applied correctly. The file looks clean — no dead imports or unused declarations to clean up.\n\n## Changes Applied\n\n| Fix | Status | Description |\n|-----|--------|-------------|\n| **Fix 1** | ✅ Applied | `DrawerContent colorVariant=\"light-200\"` → `colorVariant=\"secondary\"` (line 7) |\n| **Fix 2** | ✅ Applied | `DrawerPanelContent colorVariant=\"light-200\"` → `colorVariant=\"secondary\"` (line 9) |\n| **Fix 3** | ✅ Applied | `DrawerSection colorVariant=\"light-200\"` → `colorVariant=\"secondary\"` (line 10) |\n| **Fix 4** | ✅ Applied | Same location as Fix 1 — `DrawerContent colorVariant=\"light-200\"` → `\"secondary\"` (line 7). Step 2 (re: `no-background`) not applicable as that value doesn't appear in this file. |\n| **Fix 5** | ✅ Applied | Same location as Fix 2 — `DrawerPanelContent colorVariant=\"light-200\"` → `\"secondary\"` (line 9) |\n| **Fix 6** | ✅ Applied | Same location as Fix 3 — `DrawerSection colorVariant=\"light-200\"` → `\"secondary\"` (line 10) |\n\nAll 6 fixes resolved with 3 edits (fixes 1&4, 2&5, 3&6 targeted the same lines respectively). No companion test files to update. No imports or declarations became unused.",
+      "response_length": 1174,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 20.101048482,
+  "file": "/workspace/src/test-cases/TC020-drawer-colorVariant.tsx",
+  "rule_ids": [
+    "sd-prop-value-drawercontent-colorvariant-light-200",
+    "sd-prop-value-drawerpanelcontent-colorvariant-light-200",
+    "sd-prop-value-drawersection-colorvariant-light-200",
+    "semver-packages-react-core-src-components-drawer-drawercontent-drawercontentprops-d-ts-drawercontent-colorvariant-type-changed-val-light-200-group-2",
+    "semver-packages-react-core-src-components-drawer-drawerpanelcontent-drawerpanelcontentprops-d-ts-drawerpanelcontent-colorvariant-type-changed-val-light-200",
+    "semver-packages-react-core-src-components-drawer-drawersection-drawersectionprops-d-ts-drawersection-colorvariant-type-changed-val-light-200"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

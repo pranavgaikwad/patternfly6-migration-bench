@@ -1,0 +1,126 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 0.0,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC025-duplicate-imports.tsx\nLine: 9\n\nMigration rule [sd-icon-children-to-prop-button]:\nIn PatternFly v6, icon content in <Button> must be passed to the `icon` prop instead of as children.\n\nIf <Button> contains only an icon element (from @patternfly/react-icons), move it to the `icon` prop and make the element self-closing:\n  Before: <Button variant=\"plain\"><TimesIcon /></Button>\n  After:  <Button variant=\"plain\" icon={<TimesIcon />} />\n\nIf <Button> contains an icon AND text, move just the icon:\n  Before: <Button><PlusCircleIcon /> Add item</Button>\n  After:  <Button icon={<PlusCircleIcon />}>Add item</Button>\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  parentName: div\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Button\nProp: icon\n\nCode context:\n```\n    8      <Alert variant=\"info\" title=\"Info\">Alert content</Alert>\n    9      <Button>Click</Button>\n   10    </div>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC025-duplicate-imports.tsx\n2. Apply ONLY the change described by the migration rule at or near line 9\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+                "type": "text"
+              }
+            ],
+            "created": 1780345336,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nI'll start by reading the file to understand the current code and determine what change needs to be made.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_013g3oWXyP4tPpgw5oTeAsHy",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC025-duplicate-imports.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345337,
+            "id": "msg_vrtx_01X7wgx1UHLfJ6qnNQ2qPhUA",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_013g3oWXyP4tPpgw5oTeAsHy",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\t// Note: Duplicate Button import intentionally removed to allow compilation\n     3\t// The test case is about detecting and removing duplicate imports\n     4\timport { Button, Alert } from \"@patternfly/react-core\";\n     5\t\n     6\texport const TC025_DuplicateImports: React.FC = () => (\n     7\t  <div>\n     8\t    <Alert variant=\"info\" title=\"Info\">Alert content</Alert>\n     9\t    <Button>Click</Button>\n    10\t  </div>\n    11\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\t// Note: Duplicate Button import intentionally removed to allow compilation\n     3\t// The test case is about detecting and removing duplicate imports\n     4\timport { Button, Alert } from \"@patternfly/react-core\";\n     5\t\n     6\texport const TC025_DuplicateImports: React.FC = () => (\n     7\t  <div>\n     8\t    <Alert variant=\"info\" title=\"Info\">Alert content</Alert>\n     9\t    <Button>Click</Button>\n    10\t  </div>\n    11\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345338,
+            "id": "msg_a879109c-e35e-432c-ae96-1fafe23aa7bc",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me analyze what needs to be done:\n\n**Migration rule analysis:** The rule says to move icon children of `<Button>` to the `icon` prop. However, looking at line 9:\n\n```tsx\n<Button>Click</Button>\n```\n\nThis `<Button>` contains only text (\"Click\") — there is **no icon element** as a child. The migration rule `sd-icon-children-to-prop-button` specifically applies when a `<Button>` contains an icon element from `@patternfly/react-icons`. Since there's no icon here, the rule does not apply to this code.\n\n## Changes Applied\n\n**No change applied.** The migration rule `sd-icon-children-to-prop-button` requires that `<Button>` contains an icon element (from `@patternfly/react-icons`) as a child. The `<Button>` at line 9 contains only the text \"Click\" — there is no icon to move to the `icon` prop. The fix does not apply to this code.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345339,
+            "id": "msg_vrtx_0112uprT7sj2DoiPwDFX5vMG",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 15426,
+          "output_tokens": 329,
+          "status": "completed",
+          "total_tokens": 15755
+        }
+      },
+      "prompt": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC025-duplicate-imports.tsx\nLine: 9\n\nMigration rule [sd-icon-children-to-prop-button]:\nIn PatternFly v6, icon content in <Button> must be passed to the `icon` prop instead of as children.\n\nIf <Button> contains only an icon element (from @patternfly/react-icons), move it to the `icon` prop and make the element self-closing:\n  Before: <Button variant=\"plain\"><TimesIcon /></Button>\n  After:  <Button variant=\"plain\" icon={<TimesIcon />} />\n\nIf <Button> contains an icon AND text, move just the icon:\n  Before: <Button><PlusCircleIcon /> Add item</Button>\n  After:  <Button icon={<PlusCircleIcon />}>Add item</Button>\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  parentName: div\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Button\nProp: icon\n\nCode context:\n```\n    8      <Alert variant=\"info\" title=\"Info\">Alert content</Alert>\n    9      <Button>Click</Button>\n   10    </div>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC025-duplicate-imports.tsx\n2. Apply ONLY the change described by the migration rule at or near line 9\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+      "response": "Now let me analyze what needs to be done:\n\n**Migration rule analysis:** The rule says to move icon children of `<Button>` to the `icon` prop. However, looking at line 9:\n\n```tsx\n<Button>Click</Button>\n```\n\nThis `<Button>` contains only text (\"Click\") — there is **no icon element** as a child. The migration rule `sd-icon-children-to-prop-button` specifically applies when a `<Button>` contains an icon element from `@patternfly/react-icons`. Since there's no icon here, the rule does not apply to this code.\n\n## Changes Applied\n\n**No change applied.** The migration rule `sd-icon-children-to-prop-button` requires that `<Button>` contains an icon element (from `@patternfly/react-icons`) as a child. The `<Button>` at line 9 contains only the text \"Click\" — there is no icon to move to the `icon` prop. The fix does not apply to this code.",
+      "response_length": 844,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 9.55163894,
+  "file": "/workspace/src/test-cases/TC025-duplicate-imports.tsx",
+  "rule_ids": [
+    "sd-icon-children-to-prop-button"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

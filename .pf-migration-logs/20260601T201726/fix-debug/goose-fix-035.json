@@ -1,0 +1,321 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 0.0,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC040-login-footer-links.tsx\nLine: 6\n\nMigration rule [family:LoginPage]:\n## LoginPage Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <LoginPage backgroundImgSrc={...} brandImgAlt={...} brandImgSrc={...} footerListItems={...} footerListVariants={...} forgotCredentials={...} headerUtilities={...} loginSubtitle={...}>\n    <LoginMainFooterBandItem />\n    <LoginMainFooterLinksItem />\n  </LoginPage>\n```\n\nProps that stay on <LoginPage>: backgroundImgSrc, brandImgAlt, brandImgSrc, footerListItems, footerListVariants, forgotCredentials, headerUtilities, loginSubtitle, loginTitle, signUpForAccountMessage, socialMediaLoginAriaLabel, socialMediaLoginContent, textContent\n\nAdd imports: LoginMainFooterBandItem, LoginMainFooterLinksItem from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 6: [semver-loginmainfooterlinksitem-component-import-deprecated]\n    componentName: LoginMainFooterLinksItem\n    module: @patternfly/react-core\n    propName: href\n    propValue: https://example.com\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: LoginMainFooterLinksItem\n      From: Internally rendered <LinkComponent> (via prop 'linkComponent', default: 'a'). Children slot: li > LinkComponent → li\n      To: Component now renders {children} directly inside li. Previously rendered <LinkComponent> internally (prop 'linkComponent' defaulted to 'a'). Consumer must now provide their own <a> element as children with props: href, target, linkComponentProps\n      Removed members: href: string, target: string, linkComponent: ReactNode, linkComponentProps: any\n\nCode contexts:\n  (line 6):\n    5  export const TC040_LoginFooterLinks: React.FC = () => (\n    6    <LoginMainFooterLinksItem href=\"https://example.com\" target=\"_blank\" linkComponentProps={{ \"aria-label\": \"Help link\" }}>\n    7      <ExternalLinkAltIcon />\n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC040-login-footer-links.tsx\n2. Apply ONLY the change described by the migration rule at or near line 6\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+                "type": "text"
+              }
+            ],
+            "created": 1780345411,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nLet me start by reading the file to understand the current code.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_016dUNJLRWehayKwsbJztKo4",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC040-login-footer-links.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345413,
+            "id": "msg_vrtx_01B63mPAfR32a9ZC2CfSJZEX",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_016dUNJLRWehayKwsbJztKo4",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { LoginMainFooterLinksItem } from \"@patternfly/react-core\";\n     3\timport { ExternalLinkAltIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC040_LoginFooterLinks: React.FC = () => (\n     6\t  <LoginMainFooterLinksItem href=\"https://example.com\" target=\"_blank\" linkComponentProps={{ \"aria-label\": \"Help link\" }}>\n     7\t    <ExternalLinkAltIcon />\n     8\t  </LoginMainFooterLinksItem>\n     9\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { LoginMainFooterLinksItem } from \"@patternfly/react-core\";\n     3\timport { ExternalLinkAltIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC040_LoginFooterLinks: React.FC = () => (\n     6\t  <LoginMainFooterLinksItem href=\"https://example.com\" target=\"_blank\" linkComponentProps={{ \"aria-label\": \"Help link\" }}>\n     7\t    <ExternalLinkAltIcon />\n     8\t  </LoginMainFooterLinksItem>\n     9\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345414,
+            "id": "msg_84d8d08c-e873-4f4e-9e9e-4e6c509bdd91",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through the migration:\n\n**Current code (line 6-8):**\n```tsx\n<LoginMainFooterLinksItem href=\"https://example.com\" target=\"_blank\" linkComponentProps={{ \"aria-label\": \"Help link\" }}>\n  <ExternalLinkAltIcon />\n</LoginMainFooterLinksItem>\n```\n\n**Migration rule says:**\n- `LoginMainFooterLinksItem` previously rendered a `<LinkComponent>` internally (default `<a>`) using props `href`, `target`, `linkComponentProps`\n- Now it renders `{children}` directly inside `<li>`\n- Consumer must provide their own `<a>` element as children with the relevant props\n- Removed members: `href`, `target`, `linkComponent`, `linkComponentProps`\n\n**So the fix is:**\n- Remove `href`, `target`, and `linkComponentProps` from `LoginMainFooterLinksItem`\n- Wrap the children (`<ExternalLinkAltIcon />`) in an `<a>` tag with `href=\"https://example.com\"`, `target=\"_blank\"`, and the spread of `linkComponentProps` which was `{ \"aria-label\": \"Help link\" }`\n\nThe result should be:\n```tsx\n<LoginMainFooterLinksItem>\n  <a href=\"https://example.com\" target=\"_blank\" aria-label=\"Help link\">\n    <ExternalLinkAltIcon />\n  </a>\n</LoginMainFooterLinksItem>\n```\n\nNo imports need to change — `LoginMainFooterLinksItem` is still used, and no new imports are needed for a plain `<a>` tag.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_0167x4J6c7idjKNccB7njTNg",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "  <LoginMainFooterLinksItem>\n    <a href=\"https://example.com\" target=\"_blank\" aria-label=\"Help link\">\n      <ExternalLinkAltIcon />\n    </a>\n  </LoginMainFooterLinksItem>",
+                      "before": "  <LoginMainFooterLinksItem href=\"https://example.com\" target=\"_blank\" linkComponentProps={{ \"aria-label\": \"Help link\" }}>\n    <ExternalLinkAltIcon />\n  </LoginMainFooterLinksItem>",
+                      "path": "/workspace/src/test-cases/TC040-login-footer-links.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345415,
+            "id": "msg_vrtx_016o2xsi6HqGyZFQfr8n1nRb",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_0167x4J6c7idjKNccB7njTNg",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC040-login-footer-links.tsx (3 lines -> 5 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345422,
+            "id": "msg_dd592fd8-31fd-4c0a-9b51-3e5a7948acd2",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me verify the final file:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01VKx21hFerwLQ4ZEQek1mys",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC040-login-footer-links.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345424,
+            "id": "msg_vrtx_01Ho79hHFZ1pN45zGmdB8vHP",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01VKx21hFerwLQ4ZEQek1mys",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { LoginMainFooterLinksItem } from \"@patternfly/react-core\";\n     3\timport { ExternalLinkAltIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC040_LoginFooterLinks: React.FC = () => (\n     6\t  <LoginMainFooterLinksItem>\n     7\t    <a href=\"https://example.com\" target=\"_blank\" aria-label=\"Help link\">\n     8\t      <ExternalLinkAltIcon />\n     9\t    </a>\n    10\t  </LoginMainFooterLinksItem>\n    11\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { LoginMainFooterLinksItem } from \"@patternfly/react-core\";\n     3\timport { ExternalLinkAltIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC040_LoginFooterLinks: React.FC = () => (\n     6\t  <LoginMainFooterLinksItem>\n     7\t    <a href=\"https://example.com\" target=\"_blank\" aria-label=\"Help link\">\n     8\t      <ExternalLinkAltIcon />\n     9\t    </a>\n    10\t  </LoginMainFooterLinksItem>\n    11\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345424,
+            "id": "msg_cebda4c5-9f68-4072-bf1b-9b2d134da2dd",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "The file looks correct. Let me verify there are no companion test files:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_016h1cmdL7vYwMDei21o5o4g",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "find /workspace/src/test-cases -name \"*TC040*\" -o -name \"*login-footer*\" 2>/dev/null"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345425,
+            "id": "msg_vrtx_017HAwu7edWGbnhHT2NxRF9g",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_016h1cmdL7vYwMDei21o5o4g",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "/workspace/src/test-cases/TC040-login-footer-links.tsx",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "/workspace/src/test-cases/TC040-login-footer-links.tsx"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345428,
+            "id": "msg_24136c56-c4cc-46c8-b3ae-64b26c68700c",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "No companion test files found.\n\n## Changes Applied\n\n1. **Migrated `LoginMainFooterLinksItem` to v6 composition pattern** (line 6):\n   - Removed deprecated props `href`, `target`, and `linkComponentProps` from `<LoginMainFooterLinksItem>`\n   - Added an explicit `<a>` element as a child with `href=\"https://example.com\"`, `target=\"_blank\"`, and `aria-label=\"Help link\"` (previously passed via `linkComponentProps`)\n   - The `<ExternalLinkAltIcon />` is now nested inside the `<a>` tag, preserving the original rendered structure where the icon was wrapped in a link\n\nNo imports needed to be added or removed — `LoginMainFooterLinksItem` is still in use, and native HTML `<a>` requires no import.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345428,
+            "id": "msg_vrtx_016KcqAHmitzaRkv26N4UATh",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 42969,
+          "output_tokens": 1071,
+          "status": "completed",
+          "total_tokens": 44040
+        }
+      },
+      "prompt": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC040-login-footer-links.tsx\nLine: 6\n\nMigration rule [family:LoginPage]:\n## LoginPage Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <LoginPage backgroundImgSrc={...} brandImgAlt={...} brandImgSrc={...} footerListItems={...} footerListVariants={...} forgotCredentials={...} headerUtilities={...} loginSubtitle={...}>\n    <LoginMainFooterBandItem />\n    <LoginMainFooterLinksItem />\n  </LoginPage>\n```\n\nProps that stay on <LoginPage>: backgroundImgSrc, brandImgAlt, brandImgSrc, footerListItems, footerListVariants, forgotCredentials, headerUtilities, loginSubtitle, loginTitle, signUpForAccountMessage, socialMediaLoginAriaLabel, socialMediaLoginContent, textContent\n\nAdd imports: LoginMainFooterBandItem, LoginMainFooterLinksItem from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 6: [semver-loginmainfooterlinksitem-component-import-deprecated]\n    componentName: LoginMainFooterLinksItem\n    module: @patternfly/react-core\n    propName: href\n    propValue: https://example.com\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: LoginMainFooterLinksItem\n      From: Internally rendered <LinkComponent> (via prop 'linkComponent', default: 'a'). Children slot: li > LinkComponent → li\n      To: Component now renders {children} directly inside li. Previously rendered <LinkComponent> internally (prop 'linkComponent' defaulted to 'a'). Consumer must now provide their own <a> element as children with props: href, target, linkComponentProps\n      Removed members: href: string, target: string, linkComponent: ReactNode, linkComponentProps: any\n\nCode contexts:\n  (line 6):\n    5  export const TC040_LoginFooterLinks: React.FC = () => (\n    6    <LoginMainFooterLinksItem href=\"https://example.com\" target=\"_blank\" linkComponentProps={{ \"aria-label\": \"Help link\" }}>\n    7      <ExternalLinkAltIcon />\n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC040-login-footer-links.tsx\n2. Apply ONLY the change described by the migration rule at or near line 6\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+      "response": "No companion test files found.\n\n## Changes Applied\n\n1. **Migrated `LoginMainFooterLinksItem` to v6 composition pattern** (line 6):\n   - Removed deprecated props `href`, `target`, and `linkComponentProps` from `<LoginMainFooterLinksItem>`\n   - Added an explicit `<a>` element as a child with `href=\"https://example.com\"`, `target=\"_blank\"`, and `aria-label=\"Help link\"` (previously passed via `linkComponentProps`)\n   - The `<ExternalLinkAltIcon />` is now nested inside the `<a>` tag, preserving the original rendered structure where the icon was wrapped in a link\n\nNo imports needed to be added or removed — `LoginMainFooterLinksItem` is still in use, and native HTML `<a>` requires no import.",
+      "response_length": 696,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 21.618127227,
+  "file": "/workspace/src/test-cases/TC040-login-footer-links.tsx",
+  "rule_ids": [
+    "family:LoginPage"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

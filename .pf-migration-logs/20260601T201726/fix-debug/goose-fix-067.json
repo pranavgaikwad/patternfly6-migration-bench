@@ -1,0 +1,126 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 0.0,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC083-toolbar-chip-to-label.tsx\nLine: 11\n\nMigration rule [family:Toolbar]:\n## Toolbar Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Toolbar clearAllFilters={...} clearFiltersButtonText={...} collapseListedFiltersBreakpoint={...} colorVariant={...} customLabelGroupContent={...} hasNoPadding={...} id={...} inset={...}>\n    <ToolbarContent alignItems={...} clearAllFilters={...} clearFiltersButtonText={...} isExpanded={...} rowWrap={...} showClearFiltersButton={...} toolbarId={...} visibility={...}>\n      <ToolbarFilter align={...} alignItems={...} alignSelf={...} categoryName={...} columnGap={...} deleteLabel={...} deleteLabelGroup={...} expandableLabelContainerRef={...} />\n      <ToolbarToggleGroup align={...} alignItems={...} alignSelf={...} breakpoint={...} clearAllFilters={...} clearFiltersButtonText={...} columnGap={...} gap={...}>\n        <ToolbarGroup align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} innerRef={...} isOverflowContainer={...} rowGap={...}>\n          <ToolbarToggleGroup />\n          <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n          <ToolbarExpandableContent clearAllFilters={...} clearFiltersButtonText={...} expandableContentRef={...} isExpanded={...} labelContainerRef={...} showClearFiltersButton={...}>\n            <ToolbarToggleGroup />\n          </ToolbarExpandableContent>\n        </ToolbarGroup>\n        <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n      </ToolbarToggleGroup>\n    </ToolbarContent>\n    <ToolbarExpandableContent clearAllFilters={...} clearFiltersButtonText={...} expandableContentRef={...} isExpanded={...} labelContainerRef={...} showClearFiltersButton={...}>\n      <ToolbarToggleGroup align={...} alignItems={...} alignSelf={...} breakpoint={...} clearAllFilters={...} clearFiltersButtonText={...} columnGap={...} gap={...}>\n        <ToolbarGroup align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} innerRef={...} isOverflowContainer={...} rowGap={...}>\n          <ToolbarToggleGroup />\n          <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n          <ToolbarExpandableContent />\n        </ToolbarGroup>\n        <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n      </ToolbarToggleGroup>\n    </ToolbarExpandableContent>\n    <ToolbarExpandIconWrapper />\n  </Toolbar>\n```\n\nProps that stay on <Toolbar>: clearAllFilters, clearFiltersButtonText, collapseListedFiltersBreakpoint, colorVariant, customLabelGroupContent, hasNoPadding, id, inset, isExpanded, isFullHeight, isStatic, isSticky, numberOfFiltersText, ouiaId, ouiaSafe, toggleIsExpanded\n\nAdd imports: ToolbarExpandIconWrapper from '@patternfly/react-core'\n\nProp type changes:\n  ToolbarExpandableContent.expandableContentRef: RefObject<HTMLDivElement> -> RefObject<HTMLDivElement | null>\n  ToolbarFilter.categoryName: string | ToolbarChipGroup -> string | ToolbarLabelGroup\n  ToolbarGroup.align: {\n    default?: 'alignRight' | 'alignLeft';\n    md?: 'alignRight' | 'alignLeft';\n    lg?: 'alignRight' | 'alignLeft';\n    xl?: 'alignRight' | 'alignLeft';\n    '2xl'?: 'alignRight' | 'alignLeft';\n  } -> {\n    default?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    md?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    lg?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    xl?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    '2xl'?: 'alignEnd' | 'alignStart' | 'alignCenter';\n  }\n  ToolbarGroup.alignItems: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarGroup.alignSelf: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarGroup.variant: 'filter-group' | 'icon-button-group' | 'button-group' | 'filter-group' | 'icon-button-group' | 'button-group' ->  | 'filter-group' | 'action-group' | 'action-group-inline' | 'action-group-plain' | 'label-group' | 'filter-group' | 'action-group' | 'action-group-inline' | 'action-group-plain' | 'label-group'\n  ToolbarItem.align: {\n    default?: 'alignRight' | 'alignLeft';\n    md?: 'alignRight' | 'alignLeft';\n    lg?: 'alignRight' | 'alignLeft';\n    xl?: 'alignRight' | 'alignLeft';\n    '2xl'?: 'alignRight' | 'alignLeft';\n  } -> {\n    default?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    md?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    lg?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    xl?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    '2xl'?: 'alignEnd' | 'alignStart' | 'alignCenter';\n  }\n  ToolbarItem.alignItems: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarItem.alignSelf: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarItem.variant:  | 'separator' | 'bulk-select' | 'overflow-menu' | 'pagination' | 'search-filter' | 'label' | 'chip-group' | 'expand-all' | 'bulk-select' | 'overflow-menu' | 'pagination' | 'search-filter' | 'label' | 'chip-group' | 'separator' | 'expand-all' -> 'separator' | 'pagination' | 'label' | 'label-group' | 'expand-all' | 'pagination' | 'label' | 'label-group' | 'separator' | 'expand-all'\n\nIncidents found in this file:\n  Line 11: [semver-packages-react-core-src-components-toolbar-toolbarfilter-toolbarfilterprops-d-ts-toolbarfilter-categoryname-type-changed]\n    componentName: ToolbarFilter\n    module: @patternfly/react-core\n    propName: categoryName\n    propValue: Status\n    Fix strategy:\n      Strategy: PropTypeChange\n      Component: ToolbarFilter\n      Prop: categoryName\n      From: ToolbarChipGroup | string\n      To: ToolbarLabelGroup | string\n\nCode contexts:\n  (line 11):\n   10          deleteChipGroup={() => {}}\n   11          categoryName=\"Status\"\n   12        >\n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC083-toolbar-chip-to-label.tsx\n2. Apply ONLY the change described by the migration rule at or near line 11\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+                "type": "text"
+              }
+            ],
+            "created": 1780345636,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nLet me start by reading the file to understand the current code.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_017vmTxTt1scuUKQdsSt4xV5",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC083-toolbar-chip-to-label.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345638,
+            "id": "msg_vrtx_0189Whkm3tfpURfkWZgUbYEN",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_017vmTxTt1scuUKQdsSt4xV5",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Toolbar, ToolbarContent, ToolbarFilter, ToolbarItem } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC083_ToolbarChipToLabel: React.FC = () => (\n     5\t  <Toolbar>\n     6\t    <ToolbarContent>\n     7\t      <ToolbarFilter\n     8\t        labels={[\"Chip 1\", \"Chip 2\"]}\n     9\t        deleteLabel={() => {}}\n    10\t        deleteLabelGroup={() => {}}\n    11\t        categoryName=\"Status\"\n    12\t      >\n    13\t        <ToolbarItem>Filter content</ToolbarItem>\n    14\t      </ToolbarFilter>\n    15\t    </ToolbarContent>\n    16\t  </Toolbar>\n    17\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Toolbar, ToolbarContent, ToolbarFilter, ToolbarItem } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC083_ToolbarChipToLabel: React.FC = () => (\n     5\t  <Toolbar>\n     6\t    <ToolbarContent>\n     7\t      <ToolbarFilter\n     8\t        labels={[\"Chip 1\", \"Chip 2\"]}\n     9\t        deleteLabel={() => {}}\n    10\t        deleteLabelGroup={() => {}}\n    11\t        categoryName=\"Status\"\n    12\t      >\n    13\t        <ToolbarItem>Filter content</ToolbarItem>\n    14\t      </ToolbarFilter>\n    15\t    </ToolbarContent>\n    16\t  </Toolbar>\n    17\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345639,
+            "id": "msg_1c98bd37-c5e6-49fc-b2d3-a9e903883d96",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me analyze the incident:\n\n- **Line 11**: `categoryName=\"Status\"` on `ToolbarFilter`\n- **Migration**: `categoryName` type changed from `ToolbarChipGroup | string` to `ToolbarLabelGroup | string`\n- **Current value**: `\"Status\"` — this is a plain string literal\n\nSince the value `\"Status\"` is a simple string, it's already compatible with the new type (`ToolbarLabelGroup | string`). The type change only affects cases where a `ToolbarChipGroup` object was being passed (which would need to become a `ToolbarLabelGroup` object). A plain string value like `\"Status\"` is valid for both the old and new types.\n\nLooking at the rest of the file:\n- The component already uses `labels` (not `chips`), `deleteLabel` (not `deleteChip`), and `deleteLabelGroup` (not `deleteChipGroup`) — these are already the v6 prop names.\n- The `categoryName=\"Status\"` prop is a string literal, which is valid in both the old and new type definitions.\n\n**No code change is needed.** The `categoryName=\"Status\"` value is a plain string, which is compatible with both the old type (`ToolbarChipGroup | string`) and the new type (`ToolbarLabelGroup | string`). The migration only requires changes when the value is a `ToolbarChipGroup` object (which would need to be converted to a `ToolbarLabelGroup` object).\n\n## Changes Applied\n\n- **No changes required.** The `categoryName=\"Status\"` prop on line 11 is a plain string literal, which is already compatible with the new type signature (`ToolbarLabelGroup | string`). The type change from `ToolbarChipGroup` to `ToolbarLabelGroup` only affects cases where an object (not a string) is passed. The file already uses the v6 API (`labels`, `deleteLabel`, `deleteLabelGroup`), so no migration is needed.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345641,
+            "id": "msg_vrtx_01Ea57edopgdNKsz3wrZfsba",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 19311,
+          "output_tokens": 561,
+          "status": "completed",
+          "total_tokens": 19872
+        }
+      },
+      "prompt": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC083-toolbar-chip-to-label.tsx\nLine: 11\n\nMigration rule [family:Toolbar]:\n## Toolbar Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Toolbar clearAllFilters={...} clearFiltersButtonText={...} collapseListedFiltersBreakpoint={...} colorVariant={...} customLabelGroupContent={...} hasNoPadding={...} id={...} inset={...}>\n    <ToolbarContent alignItems={...} clearAllFilters={...} clearFiltersButtonText={...} isExpanded={...} rowWrap={...} showClearFiltersButton={...} toolbarId={...} visibility={...}>\n      <ToolbarFilter align={...} alignItems={...} alignSelf={...} categoryName={...} columnGap={...} deleteLabel={...} deleteLabelGroup={...} expandableLabelContainerRef={...} />\n      <ToolbarToggleGroup align={...} alignItems={...} alignSelf={...} breakpoint={...} clearAllFilters={...} clearFiltersButtonText={...} columnGap={...} gap={...}>\n        <ToolbarGroup align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} innerRef={...} isOverflowContainer={...} rowGap={...}>\n          <ToolbarToggleGroup />\n          <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n          <ToolbarExpandableContent clearAllFilters={...} clearFiltersButtonText={...} expandableContentRef={...} isExpanded={...} labelContainerRef={...} showClearFiltersButton={...}>\n            <ToolbarToggleGroup />\n          </ToolbarExpandableContent>\n        </ToolbarGroup>\n        <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n      </ToolbarToggleGroup>\n    </ToolbarContent>\n    <ToolbarExpandableContent clearAllFilters={...} clearFiltersButtonText={...} expandableContentRef={...} isExpanded={...} labelContainerRef={...} showClearFiltersButton={...}>\n      <ToolbarToggleGroup align={...} alignItems={...} alignSelf={...} breakpoint={...} clearAllFilters={...} clearFiltersButtonText={...} columnGap={...} gap={...}>\n        <ToolbarGroup align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} innerRef={...} isOverflowContainer={...} rowGap={...}>\n          <ToolbarToggleGroup />\n          <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n          <ToolbarExpandableContent />\n        </ToolbarGroup>\n        <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n      </ToolbarToggleGroup>\n    </ToolbarExpandableContent>\n    <ToolbarExpandIconWrapper />\n  </Toolbar>\n```\n\nProps that stay on <Toolbar>: clearAllFilters, clearFiltersButtonText, collapseListedFiltersBreakpoint, colorVariant, customLabelGroupContent, hasNoPadding, id, inset, isExpanded, isFullHeight, isStatic, isSticky, numberOfFiltersText, ouiaId, ouiaSafe, toggleIsExpanded\n\nAdd imports: ToolbarExpandIconWrapper from '@patternfly/react-core'\n\nProp type changes:\n  ToolbarExpandableContent.expandableContentRef: RefObject<HTMLDivElement> -> RefObject<HTMLDivElement | null>\n  ToolbarFilter.categoryName: string | ToolbarChipGroup -> string | ToolbarLabelGroup\n  ToolbarGroup.align: {\n    default?: 'alignRight' | 'alignLeft';\n    md?: 'alignRight' | 'alignLeft';\n    lg?: 'alignRight' | 'alignLeft';\n    xl?: 'alignRight' | 'alignLeft';\n    '2xl'?: 'alignRight' | 'alignLeft';\n  } -> {\n    default?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    md?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    lg?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    xl?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    '2xl'?: 'alignEnd' | 'alignStart' | 'alignCenter';\n  }\n  ToolbarGroup.alignItems: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarGroup.alignSelf: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarGroup.variant: 'filter-group' | 'icon-button-group' | 'button-group' | 'filter-group' | 'icon-button-group' | 'button-group' ->  | 'filter-group' | 'action-group' | 'action-group-inline' | 'action-group-plain' | 'label-group' | 'filter-group' | 'action-group' | 'action-group-inline' | 'action-group-plain' | 'label-group'\n  ToolbarItem.align: {\n    default?: 'alignRight' | 'alignLeft';\n    md?: 'alignRight' | 'alignLeft';\n    lg?: 'alignRight' | 'alignLeft';\n    xl?: 'alignRight' | 'alignLeft';\n    '2xl'?: 'alignRight' | 'alignLeft';\n  } -> {\n    default?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    md?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    lg?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    xl?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    '2xl'?: 'alignEnd' | 'alignStart' | 'alignCenter';\n  }\n  ToolbarItem.alignItems: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarItem.alignSelf: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarItem.variant:  | 'separator' | 'bulk-select' | 'overflow-menu' | 'pagination' | 'search-filter' | 'label' | 'chip-group' | 'expand-all' | 'bulk-select' | 'overflow-menu' | 'pagination' | 'search-filter' | 'label' | 'chip-group' | 'separator' | 'expand-all' -> 'separator' | 'pagination' | 'label' | 'label-group' | 'expand-all' | 'pagination' | 'label' | 'label-group' | 'separator' | 'expand-all'\n\nIncidents found in this file:\n  Line 11: [semver-packages-react-core-src-components-toolbar-toolbarfilter-toolbarfilterprops-d-ts-toolbarfilter-categoryname-type-changed]\n    componentName: ToolbarFilter\n    module: @patternfly/react-core\n    propName: categoryName\n    propValue: Status\n    Fix strategy:\n      Strategy: PropTypeChange\n      Component: ToolbarFilter\n      Prop: categoryName\n      From: ToolbarChipGroup | string\n      To: ToolbarLabelGroup | string\n\nCode contexts:\n  (line 11):\n   10          deleteChipGroup={() => {}}\n   11          categoryName=\"Status\"\n   12        >\n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC083-toolbar-chip-to-label.tsx\n2. Apply ONLY the change described by the migration rule at or near line 11\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+      "response": "Now let me analyze the incident:\n\n- **Line 11**: `categoryName=\"Status\"` on `ToolbarFilter`\n- **Migration**: `categoryName` type changed from `ToolbarChipGroup | string` to `ToolbarLabelGroup | string`\n- **Current value**: `\"Status\"` — this is a plain string literal\n\nSince the value `\"Status\"` is a simple string, it's already compatible with the new type (`ToolbarLabelGroup | string`). The type change only affects cases where a `ToolbarChipGroup` object was being passed (which would need to become a `ToolbarLabelGroup` object). A plain string value like `\"Status\"` is valid for both the old and new types.\n\nLooking at the rest of the file:\n- The component already uses `labels` (not `chips`), `deleteLabel` (not `deleteChip`), and `deleteLabelGroup` (not `deleteChipGroup`) — these are already the v6 prop names.\n- The `categoryName=\"Status\"` prop is a string literal, which is valid in both the old and new type definitions.\n\n**No code change is needed.** The `categoryName=\"Status\"` value is a plain string, which is compatible with both the old type (`ToolbarChipGroup | string`) and the new type (`ToolbarLabelGroup | string`). The migration only requires changes when the value is a `ToolbarChipGroup` object (which would need to be converted to a `ToolbarLabelGroup` object).\n\n## Changes Applied\n\n- **No changes required.** The `categoryName=\"Status\"` prop on line 11 is a plain string literal, which is already compatible with the new type signature (`ToolbarLabelGroup | string`). The type change from `ToolbarChipGroup` to `ToolbarLabelGroup` only affects cases where an object (not a string) is passed. The file already uses the v6 API (`labels`, `deleteLabel`, `deleteLabelGroup`), so no migration is needed.",
+      "response_length": 1729,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 14.587558981,
+  "file": "/workspace/src/test-cases/TC083-toolbar-chip-to-label.tsx",
+  "rule_ids": [
+    "family:Toolbar"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

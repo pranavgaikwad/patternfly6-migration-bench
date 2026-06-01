@@ -1,0 +1,189 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 17.592072608,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC042-masthead-brand-logo.tsx\n\nApply ALL of the following 2 fixes to this file:\n\n### Fix 1\nLine: 6\nRule [family:Masthead]:\n## Masthead Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Masthead display={...} inset={...}>\n    <MastheadContent />\n    <MastheadMain>\n      <MastheadBrand>\n        <MastheadLogo component={...} />\n      </MastheadBrand>\n      <MastheadToggle />\n    </MastheadMain>\n  </Masthead>\n```\n\nProps that stay on <Masthead>: display, inset\n\nRemoved props (move to child component as children or remove):\n  backgroundColor -> map to appropriate child component ('dark' | 'light' | 'light200')\n\nAdd imports: MastheadBrand, MastheadContent, MastheadLogo, MastheadMain, MastheadToggle from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 6: [sd-cf-masthead-brand-in-main]\n    componentName: MastheadBrand\n    module: @patternfly/react-core\n    parentFrom: @patternfly/react-core\n    parentName: Masthead\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: MastheadBrand\n      Replacement: MastheadMain\n  Line 6: [sd-cf-masthead-brand-not-in-masthead-use-main]\n    componentName: MastheadBrand\n    module: @patternfly/react-core\n    parentFrom: @patternfly/react-core\n    parentName: Masthead\n    Fix strategy:\n      Strategy: CompositionChange\n      Component: MastheadBrand\n      Replacement: MastheadMain\n\nCode contexts:\n  (line 6):\n    5    <Masthead>\n    6      <MastheadBrand>\n    7        <Brand src=\"/logo.svg\" alt=\"Logo\" />\n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 2\nLine: 6\nRule [semver-new-sibling-mastheadlogo-in-mastheadbrand]:\nMIGRATION: Use <MastheadLogo> inside <MastheadBrand>.\n\nThese props were removed from <MastheadBrand> and moved to <MastheadLogo>:\n  - component → <MastheadLogo component={...}>\n\nAdd MastheadLogo to your import statement from the same package.\n\nIncident context:\n  componentName: MastheadBrand\n  module: @patternfly/react-core\n  parentFrom: @patternfly/react-core\n  parentName: Masthead\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    5    <Masthead>\n    6      <MastheadBrand>\n    7        <Brand src=\"/logo.svg\" alt=\"Logo\" />\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC042-masthead-brand-logo.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345417,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nI'll start by reading the file to understand the current code.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01FeuWAidEVj9G1WBJM1ux3x",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC042-masthead-brand-logo.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345418,
+            "id": "msg_vrtx_01KkXpc3Xag6hsjGpXsBpECj",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01FeuWAidEVj9G1WBJM1ux3x",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Brand, Masthead, MastheadBrand, MastheadContent } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC042_MastheadBrandLogo: React.FC = () => (\n     5\t  <Masthead>\n     6\t    <MastheadBrand>\n     7\t      <Brand src=\"/logo.svg\" alt=\"Logo\" />\n     8\t    </MastheadBrand>\n     9\t    <MastheadContent>Header content</MastheadContent>\n    10\t  </Masthead>\n    11\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Brand, Masthead, MastheadBrand, MastheadContent } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC042_MastheadBrandLogo: React.FC = () => (\n     5\t  <Masthead>\n     6\t    <MastheadBrand>\n     7\t      <Brand src=\"/logo.svg\" alt=\"Logo\" />\n     8\t    </MastheadBrand>\n     9\t    <MastheadContent>Header content</MastheadContent>\n    10\t  </Masthead>\n    11\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345419,
+            "id": "msg_8c647592-d68b-4529-ba19-1c7051ffd48d",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through each fix:\n\n### Fix 1 Analysis\n**Rule**: `MastheadBrand` should be wrapped inside `MastheadMain` (not directly inside `Masthead`). The target structure shows:\n```jsx\n<Masthead>\n  <MastheadMain>\n    <MastheadBrand>\n      ...\n    </MastheadBrand>\n  </MastheadMain>\n</Masthead>\n```\n\nSo I need to wrap `<MastheadBrand>` inside `<MastheadMain>`, and add `MastheadMain` to imports.\n\n### Fix 2 Analysis\n**Rule**: `MastheadLogo` should be used inside `MastheadBrand`. The `<Brand>` component inside `<MastheadBrand>` should be wrapped with `<MastheadLogo>`. Target structure:\n```jsx\n<MastheadBrand>\n  <MastheadLogo>\n    <Brand src=\"/logo.svg\" alt=\"Logo\" />\n  </MastheadLogo>\n</MastheadBrand>\n```\n\nAdd `MastheadLogo` to imports.\n\n### Combined Result\nThe final structure should be:\n```jsx\n<Masthead>\n  <MastheadMain>\n    <MastheadBrand>\n      <MastheadLogo>\n        <Brand src=\"/logo.svg\" alt=\"Logo\" />\n      </MastheadLogo>\n    </MastheadBrand>\n  </MastheadMain>\n  <MastheadContent>Header content</MastheadContent>\n</Masthead>\n```\n\nImports need: `MastheadMain` and `MastheadLogo` added.\n\nLet me apply all changes:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_0195Yrx5RPA16VK1sVXTiXCr",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "content": "import React from \"react\";\nimport { Brand, Masthead, MastheadBrand, MastheadContent, MastheadLogo, MastheadMain } from \"@patternfly/react-core\";\n\nexport const TC042_MastheadBrandLogo: React.FC = () => (\n  <Masthead>\n    <MastheadMain>\n      <MastheadBrand>\n        <MastheadLogo>\n          <Brand src=\"/logo.svg\" alt=\"Logo\" />\n        </MastheadLogo>\n      </MastheadBrand>\n    </MastheadMain>\n    <MastheadContent>Header content</MastheadContent>\n  </Masthead>\n);\n",
+                      "path": "/workspace/src/test-cases/TC042-masthead-brand-logo.tsx"
+                    },
+                    "name": "write"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345420,
+            "id": "msg_vrtx_01Gyv4DhiX661nYJCpt5R7sw",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_0195Yrx5RPA16VK1sVXTiXCr",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Wrote /workspace/src/test-cases/TC042-masthead-brand-logo.tsx (15 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345429,
+            "id": "msg_b092f569-c9c8-434f-be71-536676baa7bf",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "## Changes Applied\n\n| Fix | Rule | Status | Details |\n|-----|------|--------|---------|\n| Fix 1 | `sd-cf-masthead-brand-in-main` / `sd-cf-masthead-brand-not-in-masthead-use-main` | ✅ Applied | Wrapped `<MastheadBrand>` inside a new `<MastheadMain>` parent (line 6). Added `MastheadMain` to imports. |\n| Fix 2 | `semver-new-sibling-mastheadlogo-in-mastheadbrand` | ✅ Applied | Wrapped `<Brand>` inside a new `<MastheadLogo>` within `<MastheadBrand>` (line 8). Added `MastheadLogo` to imports. |",
+                "type": "text"
+              }
+            ],
+            "created": 1780345431,
+            "id": "msg_vrtx_01PbTQkhsnt85SkYT3TqCjgR",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 25731,
+          "output_tokens": 994,
+          "status": "completed",
+          "total_tokens": 26725
+        }
+      },
+      "prompt": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC042-masthead-brand-logo.tsx\n\nApply ALL of the following 2 fixes to this file:\n\n### Fix 1\nLine: 6\nRule [family:Masthead]:\n## Masthead Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Masthead display={...} inset={...}>\n    <MastheadContent />\n    <MastheadMain>\n      <MastheadBrand>\n        <MastheadLogo component={...} />\n      </MastheadBrand>\n      <MastheadToggle />\n    </MastheadMain>\n  </Masthead>\n```\n\nProps that stay on <Masthead>: display, inset\n\nRemoved props (move to child component as children or remove):\n  backgroundColor -> map to appropriate child component ('dark' | 'light' | 'light200')\n\nAdd imports: MastheadBrand, MastheadContent, MastheadLogo, MastheadMain, MastheadToggle from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 6: [sd-cf-masthead-brand-in-main]\n    componentName: MastheadBrand\n    module: @patternfly/react-core\n    parentFrom: @patternfly/react-core\n    parentName: Masthead\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: MastheadBrand\n      Replacement: MastheadMain\n  Line 6: [sd-cf-masthead-brand-not-in-masthead-use-main]\n    componentName: MastheadBrand\n    module: @patternfly/react-core\n    parentFrom: @patternfly/react-core\n    parentName: Masthead\n    Fix strategy:\n      Strategy: CompositionChange\n      Component: MastheadBrand\n      Replacement: MastheadMain\n\nCode contexts:\n  (line 6):\n    5    <Masthead>\n    6      <MastheadBrand>\n    7        <Brand src=\"/logo.svg\" alt=\"Logo\" />\n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 2\nLine: 6\nRule [semver-new-sibling-mastheadlogo-in-mastheadbrand]:\nMIGRATION: Use <MastheadLogo> inside <MastheadBrand>.\n\nThese props were removed from <MastheadBrand> and moved to <MastheadLogo>:\n  - component → <MastheadLogo component={...}>\n\nAdd MastheadLogo to your import statement from the same package.\n\nIncident context:\n  componentName: MastheadBrand\n  module: @patternfly/react-core\n  parentFrom: @patternfly/react-core\n  parentName: Masthead\n\nFix strategy:\nStrategy: LlmAssisted\n\nCode context:\n```\n    5    <Masthead>\n    6      <MastheadBrand>\n    7        <Brand src=\"/logo.svg\" alt=\"Logo\" />\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC042-masthead-brand-logo.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+      "response": "## Changes Applied\n\n| Fix | Rule | Status | Details |\n|-----|------|--------|---------|\n| Fix 1 | `sd-cf-masthead-brand-in-main` / `sd-cf-masthead-brand-not-in-masthead-use-main` | ✅ Applied | Wrapped `<MastheadBrand>` inside a new `<MastheadMain>` parent (line 6). Added `MastheadMain` to imports. |\n| Fix 2 | `semver-new-sibling-mastheadlogo-in-mastheadbrand` | ✅ Applied | Wrapped `<Brand>` inside a new `<MastheadLogo>` within `<MastheadBrand>` (line 8). Added `MastheadLogo` to imports. |",
+      "response_length": 497,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 17.592147108,
+  "file": "/workspace/src/test-cases/TC042-masthead-brand-logo.tsx",
+  "rule_ids": [
+    "family:Masthead",
+    "semver-new-sibling-mastheadlogo-in-mastheadbrand"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

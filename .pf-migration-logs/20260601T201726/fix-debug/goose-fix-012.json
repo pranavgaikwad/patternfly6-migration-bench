@@ -1,0 +1,191 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 18.59378572,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC012-chip-deprecated.tsx\n\nApply ALL of the following 4 fixes to this file:\n\n### Fix 1\nLine: 2\nRule [semver-packages-react-core-src-components-chip-chip-d-ts-chipprops-signature-changed]:\nInterface 'ChipProps' had its signature changed (interface): Interface `ChipProps` was deprecated and replaced by `LabelProps`. Migrate from `ChipProps` to `LabelProps`.\n\nFile: packages/react-core/src/components/Chip/Chip.d.ts\nBefore: ChipProps\nAfter: LabelProps\n\nIncident context:\n  importedName: Chip\n  localName: Chip\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\nFrom: ChipProps\nTo: LabelProps\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Chip, ChipGroup } from \"@patternfly/react-core\";\n    3  \n\n```\n\n### Fix 2\nLine: 2\nRule [family:Label]:\n## Label Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Label closeBtn={...} closeBtnAriaLabel={...} closeBtnProps={...} color={...} editableProps={...} href={...} icon={...} isClickable={...} />\n```\n\nProps that stay on <Label>: closeBtn, closeBtnAriaLabel, closeBtnProps, color, editableProps, href, icon, isClickable, isCompact, isDisabled, isEditable, onClick, onClose, onEditCancel, onEditComplete, render, status, textMaxWidth, tooltipPosition, variant\n\nProp type changes:\n  color: 'blue' | 'cyan' | 'green' | 'orange' | 'purple' | 'red' | 'grey' | 'gold' -> 'blue' | 'teal' | 'green' | 'orange' | 'purple' | 'red' | 'orangered' | 'grey' | 'yellow'\n  color: 'blue' | 'cyan' | 'green' | 'orange' | 'purple' | 'red' | 'grey' | 'gold' -> 'blue' | 'teal' | 'green' | 'orange' | 'purple' | 'red' | 'orangered' | 'grey' | 'yellow'\n  variant: 'outline' | 'filled' -> 'outline' | 'filled' | 'overflow' | 'add'\n  variant: 'outline' | 'filled' -> 'outline' | 'filled' | 'overflow' | 'add'\n\nDeprecated -> v6 migration:\n  Old import: @patternfly/react-core\n  New import: @patternfly/react-core\nMatching props:\nNew props on replacement:\n  closeBtn: React.ReactNode\n  closeBtnProps: any\n  color: 'blue' | 'teal' | 'green' | 'orange' | 'purple' | 'red' | 'orangered' | 'grey' | 'yellow'\n  editableProps: any\n  href: string\n  icon: React.ReactNode\n  isClickable: boolean\n  isCompact: boolean\n  isDisabled: boolean\n  isEditable: boolean\n  onClose: (event: React.MouseEvent) => void\n  onEditCancel: (event: KeyboardEvent, previousText: string) => void\n  onEditComplete: (event: MouseEvent | KeyboardEvent, newText: string) => void\n  render: ({\n    className,\n    content,\n    componentRef\n  }: {\n    className: string;\n    content: React.ReactNode;\n    componentRef: any;\n  }) => React.ReactNode\n  status: 'success' | 'warning' | 'danger' | 'info' | 'custom'\n  variant: 'outline' | 'filled' | 'overflow' | 'add'\nRemoved props (no replacement equivalent): badge, component, isOverflowChip, isReadOnly, ouiaId\n\nIncidents found in this file:\n  Line 2: [semver-packages-react-core-src-components-chip-chip-d-ts-chip-signature-changed]\n    importedName: Chip\n    localName: Chip\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: LlmAssisted\n      From: Chip\n      To: Label\n  Line 6: (same rule semver-packages-react-core-src-components-chip-chip-d-ts-chip-signature-changed)\n    componentName: Chip\n    module: @patternfly/react-core\n    parentFrom: @patternfly/react-core\n    parentName: ChipGroup\n    Fix strategy:\n      Strategy: LlmAssisted\n      From: Chip\n      To: Label\n  Line 7: (same rule semver-packages-react-core-src-components-chip-chip-d-ts-chip-signature-changed)\n    componentName: Chip\n    module: @patternfly/react-core\n    parentFrom: @patternfly/react-core\n    parentName: ChipGroup\n    Fix strategy:\n      Strategy: LlmAssisted\n      From: Chip\n      To: Label\n  Line 8: (same rule semver-packages-react-core-src-components-chip-chip-d-ts-chip-signature-changed)\n    componentName: Chip\n    module: @patternfly/react-core\n    parentFrom: @patternfly/react-core\n    parentName: ChipGroup\n    Fix strategy:\n      Strategy: LlmAssisted\n      From: Chip\n      To: Label\n\nCode contexts:\n  (line 2):\n    1  import React from \"react\";\n    2  import { Chip, ChipGroup } from \"@patternfly/react-core\";\n    3  \n\n  (line 6):\n    5    <ChipGroup categoryName=\"Fruits\">\n    6      <Chip>Apple</Chip>\n    7      <Chip>Banana</Chip>\n\n  (line 7):\n    6      <Chip>Apple</Chip>\n    7      <Chip>Banana</Chip>\n    8      <Chip>Orange</Chip>\n\n  (line 8):\n    7      <Chip>Banana</Chip>\n    8      <Chip>Orange</Chip>\n    9    </ChipGroup>\n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 3\nLines: 2, 5\nRule [semver-packages-react-core-src-components-chip-chipgroup-d-ts-chipgroup-signature-changed]:\nConstant 'ChipGroup' had its signature changed (constant): Component `ChipGroup` was deprecated and replaced by `LabelGroup`. Migrate from `<ChipGroup>` to `<LabelGroup>`.\n\nFile: packages/react-core/src/components/Chip/ChipGroup.d.ts\nBefore: ChipGroup\nAfter: LabelGroup\n\nIncident context:\n  importedName: ChipGroup\n  localName: ChipGroup\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\nFrom: ChipGroup\nTo: LabelGroup\n\nThis rule affects multiple locations in the file. Apply ALL steps together as one logical change.\n\nCode contexts:\n```\n  (line 2):\n    1  import React from \"react\";\n    2  import { Chip, ChipGroup } from \"@patternfly/react-core\";\n    3  \n\n  (line 5):\n    4  export const TC012_ChipDeprecated: React.FC = () => (\n    5    <ChipGroup categoryName=\"Fruits\">\n    6      <Chip>Apple</Chip>\n\n```\n\n### Fix 4\nLine: 2\nRule [semver-packages-react-core-src-components-chip-chipgroup-d-ts-chipgroupprops-signature-changed]:\nInterface 'ChipGroupProps' had its signature changed (interface): Interface `ChipGroupProps` was deprecated and replaced by `LabelGroupProps`. Migrate from `ChipGroupProps` to `LabelGroupProps`.\n\nFile: packages/react-core/src/components/Chip/ChipGroup.d.ts\nBefore: ChipGroupProps\nAfter: LabelGroupProps\n\nIncident context:\n  importedName: ChipGroup\n  localName: ChipGroup\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\nFrom: ChipGroupProps\nTo: LabelGroupProps\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Chip, ChipGroup } from \"@patternfly/react-core\";\n    3  \n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC012-chip-deprecated.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345256,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nI'll analyze each fix and then apply them all at once.\n\n**Fix 1**: Rename `ChipProps` → `LabelProps` in imports (though `ChipProps` isn't directly imported, this relates to the type system)\n**Fix 2**: Rename `Chip` → `Label` component (import and all JSX usages)\n**Fix 3**: Rename `ChipGroup` → `LabelGroup` (import and all JSX usages)\n**Fix 4**: Rename `ChipGroupProps` → `LabelGroupProps` (relates to the type system, `ChipGroupProps` isn't directly imported)\n\nLet me read the file first:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_012uyXejfu7JFvAMbfE6masv",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC012-chip-deprecated.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345257,
+            "id": "msg_vrtx_012RodiDt12wBxXPPrtbsAwz",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_012uyXejfu7JFvAMbfE6masv",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Chip, ChipGroup } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC012_ChipDeprecated: React.FC = () => (\n     5\t  <ChipGroup categoryName=\"Fruits\">\n     6\t    <Chip>Apple</Chip>\n     7\t    <Chip>Banana</Chip>\n     8\t    <Chip>Orange</Chip>\n     9\t  </ChipGroup>\n    10\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Chip, ChipGroup } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC012_ChipDeprecated: React.FC = () => (\n     5\t  <ChipGroup categoryName=\"Fruits\">\n     6\t    <Chip>Apple</Chip>\n     7\t    <Chip>Banana</Chip>\n     8\t    <Chip>Orange</Chip>\n     9\t  </ChipGroup>\n    10\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345260,
+            "id": "msg_8493c3f4-a813-4822-854f-81afeea61854",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through each fix:\n\n- **Fix 1** (`ChipProps` → `LabelProps`): `ChipProps` is not directly used in this file. No text change needed, but the import of `Chip` is being renamed to `Label` (covered by Fix 2).\n- **Fix 2** (`Chip` → `Label`): Rename the `Chip` import to `Label`, and all JSX `<Chip>` / `</Chip>` to `<Label>` / `</Label>`.\n- **Fix 3** (`ChipGroup` → `LabelGroup`): Rename the `ChipGroup` import to `LabelGroup`, and all JSX `<ChipGroup>` / `</ChipGroup>` to `<LabelGroup>` / `</LabelGroup>`.\n- **Fix 4** (`ChipGroupProps` → `LabelGroupProps`): `ChipGroupProps` is not directly used in this file. No text change needed beyond what Fix 3 covers.\n\nAll changes combined:\n1. Import line: `{ Chip, ChipGroup }` → `{ Label, LabelGroup }`\n2. JSX: `<ChipGroup>` → `<LabelGroup>`, `</ChipGroup>` → `</LabelGroup>`\n3. JSX: `<Chip>` → `<Label>`, `</Chip>` → `</Label>` (3 occurrences)",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01KqwahB5sFhM5jrigtA9mTb",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "content": "import React from \"react\";\nimport { Label, LabelGroup } from \"@patternfly/react-core\";\n\nexport const TC012_ChipDeprecated: React.FC = () => (\n  <LabelGroup categoryName=\"Fruits\">\n    <Label>Apple</Label>\n    <Label>Banana</Label>\n    <Label>Orange</Label>\n  </LabelGroup>\n);\n",
+                      "path": "/workspace/src/test-cases/TC012-chip-deprecated.tsx"
+                    },
+                    "name": "write"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345261,
+            "id": "msg_vrtx_01S3xnFHeiqQSPqnCFZftg1U",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01KqwahB5sFhM5jrigtA9mTb",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Wrote /workspace/src/test-cases/TC012-chip-deprecated.tsx (10 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345267,
+            "id": "msg_f0943719-2f1c-42fe-bafe-481e212267d0",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "## Changes Applied\n\n| Fix | Rule | Change | Status |\n|-----|------|--------|--------|\n| **Fix 1** | `ChipProps` → `LabelProps` | `ChipProps` is not directly referenced in this file; the underlying type migration is satisfied by renaming the `Chip` import to `Label` (Fix 2). | ✅ Applied (no explicit text change needed) |\n| **Fix 2** | `Chip` → `Label` | Renamed `Chip` to `Label` in the import (line 2) and all 3 JSX usages (lines 6, 7, 8 — both opening and closing tags). | ✅ Applied |\n| **Fix 3** | `ChipGroup` → `LabelGroup` | Renamed `ChipGroup` to `LabelGroup` in the import (line 2) and JSX usage (lines 5 and 9 — opening and closing tags). | ✅ Applied |\n| **Fix 4** | `ChipGroupProps` → `LabelGroupProps` | `ChipGroupProps` is not directly referenced in this file; the underlying type migration is satisfied by renaming the `ChipGroup` import to `LabelGroup` (Fix 3). | ✅ Applied (no explicit text change needed) |",
+                "type": "text"
+              }
+            ],
+            "created": 1780345269,
+            "id": "msg_vrtx_013Hw8aFcBmz8YAzKB1fG1Tb",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 29970,
+          "output_tokens": 1057,
+          "status": "completed",
+          "total_tokens": 31027
+        }
+      },
+      "prompt": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC012-chip-deprecated.tsx\n\nApply ALL of the following 4 fixes to this file:\n\n### Fix 1\nLine: 2\nRule [semver-packages-react-core-src-components-chip-chip-d-ts-chipprops-signature-changed]:\nInterface 'ChipProps' had its signature changed (interface): Interface `ChipProps` was deprecated and replaced by `LabelProps`. Migrate from `ChipProps` to `LabelProps`.\n\nFile: packages/react-core/src/components/Chip/Chip.d.ts\nBefore: ChipProps\nAfter: LabelProps\n\nIncident context:\n  importedName: Chip\n  localName: Chip\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\nFrom: ChipProps\nTo: LabelProps\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Chip, ChipGroup } from \"@patternfly/react-core\";\n    3  \n\n```\n\n### Fix 2\nLine: 2\nRule [family:Label]:\n## Label Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Label closeBtn={...} closeBtnAriaLabel={...} closeBtnProps={...} color={...} editableProps={...} href={...} icon={...} isClickable={...} />\n```\n\nProps that stay on <Label>: closeBtn, closeBtnAriaLabel, closeBtnProps, color, editableProps, href, icon, isClickable, isCompact, isDisabled, isEditable, onClick, onClose, onEditCancel, onEditComplete, render, status, textMaxWidth, tooltipPosition, variant\n\nProp type changes:\n  color: 'blue' | 'cyan' | 'green' | 'orange' | 'purple' | 'red' | 'grey' | 'gold' -> 'blue' | 'teal' | 'green' | 'orange' | 'purple' | 'red' | 'orangered' | 'grey' | 'yellow'\n  color: 'blue' | 'cyan' | 'green' | 'orange' | 'purple' | 'red' | 'grey' | 'gold' -> 'blue' | 'teal' | 'green' | 'orange' | 'purple' | 'red' | 'orangered' | 'grey' | 'yellow'\n  variant: 'outline' | 'filled' -> 'outline' | 'filled' | 'overflow' | 'add'\n  variant: 'outline' | 'filled' -> 'outline' | 'filled' | 'overflow' | 'add'\n\nDeprecated -> v6 migration:\n  Old import: @patternfly/react-core\n  New import: @patternfly/react-core\nMatching props:\nNew props on replacement:\n  closeBtn: React.ReactNode\n  closeBtnProps: any\n  color: 'blue' | 'teal' | 'green' | 'orange' | 'purple' | 'red' | 'orangered' | 'grey' | 'yellow'\n  editableProps: any\n  href: string\n  icon: React.ReactNode\n  isClickable: boolean\n  isCompact: boolean\n  isDisabled: boolean\n  isEditable: boolean\n  onClose: (event: React.MouseEvent) => void\n  onEditCancel: (event: KeyboardEvent, previousText: string) => void\n  onEditComplete: (event: MouseEvent | KeyboardEvent, newText: string) => void\n  render: ({\n    className,\n    content,\n    componentRef\n  }: {\n    className: string;\n    content: React.ReactNode;\n    componentRef: any;\n  }) => React.ReactNode\n  status: 'success' | 'warning' | 'danger' | 'info' | 'custom'\n  variant: 'outline' | 'filled' | 'overflow' | 'add'\nRemoved props (no replacement equivalent): badge, component, isOverflowChip, isReadOnly, ouiaId\n\nIncidents found in this file:\n  Line 2: [semver-packages-react-core-src-components-chip-chip-d-ts-chip-signature-changed]\n    importedName: Chip\n    localName: Chip\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: LlmAssisted\n      From: Chip\n      To: Label\n  Line 6: (same rule semver-packages-react-core-src-components-chip-chip-d-ts-chip-signature-changed)\n    componentName: Chip\n    module: @patternfly/react-core\n    parentFrom: @patternfly/react-core\n    parentName: ChipGroup\n    Fix strategy:\n      Strategy: LlmAssisted\n      From: Chip\n      To: Label\n  Line 7: (same rule semver-packages-react-core-src-components-chip-chip-d-ts-chip-signature-changed)\n    componentName: Chip\n    module: @patternfly/react-core\n    parentFrom: @patternfly/react-core\n    parentName: ChipGroup\n    Fix strategy:\n      Strategy: LlmAssisted\n      From: Chip\n      To: Label\n  Line 8: (same rule semver-packages-react-core-src-components-chip-chip-d-ts-chip-signature-changed)\n    componentName: Chip\n    module: @patternfly/react-core\n    parentFrom: @patternfly/react-core\n    parentName: ChipGroup\n    Fix strategy:\n      Strategy: LlmAssisted\n      From: Chip\n      To: Label\n\nCode contexts:\n  (line 2):\n    1  import React from \"react\";\n    2  import { Chip, ChipGroup } from \"@patternfly/react-core\";\n    3  \n\n  (line 6):\n    5    <ChipGroup categoryName=\"Fruits\">\n    6      <Chip>Apple</Chip>\n    7      <Chip>Banana</Chip>\n\n  (line 7):\n    6      <Chip>Apple</Chip>\n    7      <Chip>Banana</Chip>\n    8      <Chip>Orange</Chip>\n\n  (line 8):\n    7      <Chip>Banana</Chip>\n    8      <Chip>Orange</Chip>\n    9    </ChipGroup>\n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 3\nLines: 2, 5\nRule [semver-packages-react-core-src-components-chip-chipgroup-d-ts-chipgroup-signature-changed]:\nConstant 'ChipGroup' had its signature changed (constant): Component `ChipGroup` was deprecated and replaced by `LabelGroup`. Migrate from `<ChipGroup>` to `<LabelGroup>`.\n\nFile: packages/react-core/src/components/Chip/ChipGroup.d.ts\nBefore: ChipGroup\nAfter: LabelGroup\n\nIncident context:\n  importedName: ChipGroup\n  localName: ChipGroup\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\nFrom: ChipGroup\nTo: LabelGroup\n\nThis rule affects multiple locations in the file. Apply ALL steps together as one logical change.\n\nCode contexts:\n```\n  (line 2):\n    1  import React from \"react\";\n    2  import { Chip, ChipGroup } from \"@patternfly/react-core\";\n    3  \n\n  (line 5):\n    4  export const TC012_ChipDeprecated: React.FC = () => (\n    5    <ChipGroup categoryName=\"Fruits\">\n    6      <Chip>Apple</Chip>\n\n```\n\n### Fix 4\nLine: 2\nRule [semver-packages-react-core-src-components-chip-chipgroup-d-ts-chipgroupprops-signature-changed]:\nInterface 'ChipGroupProps' had its signature changed (interface): Interface `ChipGroupProps` was deprecated and replaced by `LabelGroupProps`. Migrate from `ChipGroupProps` to `LabelGroupProps`.\n\nFile: packages/react-core/src/components/Chip/ChipGroup.d.ts\nBefore: ChipGroupProps\nAfter: LabelGroupProps\n\nIncident context:\n  importedName: ChipGroup\n  localName: ChipGroup\n  module: @patternfly/react-core\n\nFix strategy:\nStrategy: LlmAssisted\nFrom: ChipGroupProps\nTo: LabelGroupProps\n\nCode context:\n```\n    1  import React from \"react\";\n    2  import { Chip, ChipGroup } from \"@patternfly/react-core\";\n    3  \n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC012-chip-deprecated.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+      "response": "## Changes Applied\n\n| Fix | Rule | Change | Status |\n|-----|------|--------|--------|\n| **Fix 1** | `ChipProps` → `LabelProps` | `ChipProps` is not directly referenced in this file; the underlying type migration is satisfied by renaming the `Chip` import to `Label` (Fix 2). | ✅ Applied (no explicit text change needed) |\n| **Fix 2** | `Chip` → `Label` | Renamed `Chip` to `Label` in the import (line 2) and all 3 JSX usages (lines 6, 7, 8 — both opening and closing tags). | ✅ Applied |\n| **Fix 3** | `ChipGroup` → `LabelGroup` | Renamed `ChipGroup` to `LabelGroup` in the import (line 2) and JSX usage (lines 5 and 9 — opening and closing tags). | ✅ Applied |\n| **Fix 4** | `ChipGroupProps` → `LabelGroupProps` | `ChipGroupProps` is not directly referenced in this file; the underlying type migration is satisfied by renaming the `ChipGroup` import to `LabelGroup` (Fix 3). | ✅ Applied (no explicit text change needed) |",
+      "response_length": 942,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 18.593837053,
+  "file": "/workspace/src/test-cases/TC012-chip-deprecated.tsx",
+  "rule_ids": [
+    "semver-packages-react-core-src-components-chip-chip-d-ts-chipprops-signature-changed",
+    "family:Label",
+    "semver-packages-react-core-src-components-chip-chipgroup-d-ts-chipgroup-signature-changed",
+    "semver-packages-react-core-src-components-chip-chipgroup-d-ts-chipgroupprops-signature-changed"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

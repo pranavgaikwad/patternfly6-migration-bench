@@ -1,0 +1,255 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 0.0,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC046-menutoggle-icon.tsx\nLine: 6\n\nMigration rule [sd-icon-children-to-prop-menutoggle]:\nIn PatternFly v6, icon content in <MenuToggle> must be passed to the `icon` prop instead of as children.\n\nIf <MenuToggle> contains only an icon element (from @patternfly/react-icons), move it to the `icon` prop and make the element self-closing:\n  Before: <MenuToggle variant=\"plain\"><TimesIcon /></MenuToggle>\n  After:  <MenuToggle variant=\"plain\" icon={<TimesIcon />} />\n\nIf <MenuToggle> contains an icon AND text, move just the icon:\n  Before: <MenuToggle><PlusCircleIcon /> Add item</MenuToggle>\n  After:  <MenuToggle icon={<PlusCircleIcon />}>Add item</MenuToggle>\n\nIncident context:\n  componentName: MenuToggle\n  module: @patternfly/react-core\n  parentName: __ComponentReturn__\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: MenuToggle\nProp: icon\n\nCode context:\n```\n    5  export const TC046_MenuToggleIcon: React.FC = () => (\n    6    <MenuToggle>\n    7      <CogIcon /> Settings\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC046-menutoggle-icon.tsx\n2. Apply ONLY the change described by the migration rule at or near line 6\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+                "type": "text"
+              }
+            ],
+            "created": 1780345444,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nLet me start by reading the file to understand the current code.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01Q2seJMC6wYU7Uth2HHDz4D",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC046-menutoggle-icon.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345446,
+            "id": "msg_vrtx_01ABPf4JgHwjRt1L4SSvsLYg",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01Q2seJMC6wYU7Uth2HHDz4D",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { MenuToggle } from \"@patternfly/react-core\";\n     3\timport { CogIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC046_MenuToggleIcon: React.FC = () => (\n     6\t  <MenuToggle>\n     7\t    <CogIcon /> Settings\n     8\t  </MenuToggle>\n     9\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { MenuToggle } from \"@patternfly/react-core\";\n     3\timport { CogIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC046_MenuToggleIcon: React.FC = () => (\n     6\t  <MenuToggle>\n     7\t    <CogIcon /> Settings\n     8\t  </MenuToggle>\n     9\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345447,
+            "id": "msg_d2abfa47-9286-47cc-b4e6-d08554ed4feb",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through the fix:\n\n1. The `<MenuToggle>` contains an icon (`<CogIcon />`) AND text (\"Settings\").\n2. Per the migration rule for icon + text: move just the icon to the `icon` prop, keep the text as children.\n3. Before: `<MenuToggle><CogIcon /> Settings</MenuToggle>`\n4. After: `<MenuToggle icon={<CogIcon />}>Settings</MenuToggle>`\n\nThe `CogIcon` import is still needed since it's used in the `icon` prop. No other cleanup needed.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01GheHdu9PAbN64pdcjs49Rn",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "  <MenuToggle icon={<CogIcon />}>Settings</MenuToggle>",
+                      "before": "  <MenuToggle>\n    <CogIcon /> Settings\n  </MenuToggle>",
+                      "path": "/workspace/src/test-cases/TC046-menutoggle-icon.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345453,
+            "id": "msg_vrtx_018aeJb72rmNd9SsYiiNErYe",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01GheHdu9PAbN64pdcjs49Rn",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC046-menutoggle-icon.tsx (3 lines -> 1 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345455,
+            "id": "msg_3e07f9ea-bf6e-4b6b-a942-e77a8762d0e6",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me verify the result:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01BaRE5pUBaBCRfmoNRsoWo7",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC046-menutoggle-icon.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345456,
+            "id": "msg_vrtx_01KbMx2on3SY5YuSMiwwrGte",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01BaRE5pUBaBCRfmoNRsoWo7",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { MenuToggle } from \"@patternfly/react-core\";\n     3\timport { CogIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC046_MenuToggleIcon: React.FC = () => (\n     6\t  <MenuToggle icon={<CogIcon />}>Settings</MenuToggle>\n     7\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { MenuToggle } from \"@patternfly/react-core\";\n     3\timport { CogIcon } from \"@patternfly/react-icons\";\n     4\t\n     5\texport const TC046_MenuToggleIcon: React.FC = () => (\n     6\t  <MenuToggle icon={<CogIcon />}>Settings</MenuToggle>\n     7\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345457,
+            "id": "msg_21b5f1de-7b7e-448d-a7f5-719ee95a4164",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "The file looks correct.\n\n## Changes Applied\n\n- **Line 6-8**: Moved `<CogIcon />` from children to the `icon` prop on `<MenuToggle>`, keeping \"Settings\" text as children.\n  - Before: `<MenuToggle><CogIcon /> Settings</MenuToggle>`\n  - After: `<MenuToggle icon={<CogIcon />}>Settings</MenuToggle>`\n- All imports remain valid — `CogIcon` is still referenced in the `icon` prop.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345458,
+            "id": "msg_vrtx_01R4C5VuHcEiVCU8EKzW2jTQ",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 32000,
+          "output_tokens": 565,
+          "status": "completed",
+          "total_tokens": 32565
+        }
+      },
+      "prompt": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC046-menutoggle-icon.tsx\nLine: 6\n\nMigration rule [sd-icon-children-to-prop-menutoggle]:\nIn PatternFly v6, icon content in <MenuToggle> must be passed to the `icon` prop instead of as children.\n\nIf <MenuToggle> contains only an icon element (from @patternfly/react-icons), move it to the `icon` prop and make the element self-closing:\n  Before: <MenuToggle variant=\"plain\"><TimesIcon /></MenuToggle>\n  After:  <MenuToggle variant=\"plain\" icon={<TimesIcon />} />\n\nIf <MenuToggle> contains an icon AND text, move just the icon:\n  Before: <MenuToggle><PlusCircleIcon /> Add item</MenuToggle>\n  After:  <MenuToggle icon={<PlusCircleIcon />}>Add item</MenuToggle>\n\nIncident context:\n  componentName: MenuToggle\n  module: @patternfly/react-core\n  parentName: __ComponentReturn__\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: MenuToggle\nProp: icon\n\nCode context:\n```\n    5  export const TC046_MenuToggleIcon: React.FC = () => (\n    6    <MenuToggle>\n    7      <CogIcon /> Settings\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC046-menutoggle-icon.tsx\n2. Apply ONLY the change described by the migration rule at or near line 6\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+      "response": "The file looks correct.\n\n## Changes Applied\n\n- **Line 6-8**: Moved `<CogIcon />` from children to the `icon` prop on `<MenuToggle>`, keeping \"Settings\" text as children.\n  - Before: `<MenuToggle><CogIcon /> Settings</MenuToggle>`\n  - After: `<MenuToggle icon={<CogIcon />}>Settings</MenuToggle>`\n- All imports remain valid — `CogIcon` is still referenced in the `icon` prop.",
+      "response_length": 376,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 17.127397303,
+  "file": "/workspace/src/test-cases/TC046-menutoggle-icon.tsx",
+  "rule_ids": [
+    "sd-icon-children-to-prop-menutoggle"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

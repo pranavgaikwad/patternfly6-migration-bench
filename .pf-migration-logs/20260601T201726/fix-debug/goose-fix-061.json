@@ -1,0 +1,192 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 0.0,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC074-tabs-issecondary.tsx\nLine: 2\n\nMigration rule [family:Tabs]:\n## Tabs Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Tabs activeKey={...} addButtonAriaLabel={...} backScrollAriaLabel={...} component={...} defaultActiveKey={...} defaultIsExpanded={...} expandable={...} forwardScrollAriaLabel={...}>\n    <Tab actions={...} closeButtonAriaLabel={...} eventKey={...} href={...} innerRef={...} inoperableEvents={...} isAriaDisabled={...} isCloseDisabled={...}>\n      <TabAction innerRef={...} isDisabled={...} onClick={...} ouiaId={...} ouiaSafe={...} />\n    </Tab>\n    <TabTitleText />\n    <TabTitleIcon />\n  </Tabs>\n```\n\nProps that stay on <Tabs>: activeKey, addButtonAriaLabel, backScrollAriaLabel, component, defaultActiveKey, defaultIsExpanded, expandable, forwardScrollAriaLabel, hasNoBorderBottom, id, inset, isAddButtonDisabled, isBox, isExpanded, isFilled, isOverflowHorizontal, isSubtab, isVertical, leftScrollAriaLabel, mountOnEnter, onAdd, onClose, onSelect, onToggle, ouiaId, ouiaSafe, rightScrollAriaLabel, toggleAriaLabel, toggleText, unmountOnExit, usePageInsets, variant\n\nAdd imports: TabContentBody from '@patternfly/react-core'\n\nProp type changes:\n  onClose: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  onClose: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  onSelect: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  onSelect: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  variant: 'default' | 'light300' -> 'default' | 'secondary'\n  variant: 'default' | 'light300' -> 'default' | 'secondary'\n\nIncidents found in this file:\n  Line 2: [semver-packages-react-core-src-components-tabs-tabs-d-ts-tabsprops-signature-changed]\n    importedName: Tabs\n    localName: Tabs\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: Omit<React.HTMLProps<HTMLElement | HTMLDivElement>, 'onSelect'>\n      To: Omit<React.HTMLProps<HTMLElement | HTMLDivElement>, 'onSelect' | 'onToggle'>\n\nCode contexts:\n  (line 2):\n    1  import React from \"react\";\n    2  import { Tab, TabTitleText, Tabs } from \"@patternfly/react-core\";\n    3  \n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC074-tabs-issecondary.tsx\n2. Apply ONLY the change described by the migration rule at or near line 2\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+                "type": "text"
+              }
+            ],
+            "created": 1780345594,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nLet me start by reading the file to understand what needs to be changed.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01RtBLDGV8B9AD34HDzidzyy",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC074-tabs-issecondary.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345596,
+            "id": "msg_vrtx_01EM7rPkkbUgfb5UboUSeTn8",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01RtBLDGV8B9AD34HDzidzyy",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Tab, TabTitleText, Tabs } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC074_TabsIsSecondary: React.FC = () => (\n     5\t  <Tabs isSubtab activeKey={0}>\n     6\t    <Tab eventKey={0} title={<TabTitleText>Tab 1</TabTitleText>}>Content 1</Tab>\n     7\t    <Tab eventKey={1} title={<TabTitleText>Tab 2</TabTitleText>}>Content 2</Tab>\n     8\t  </Tabs>\n     9\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Tab, TabTitleText, Tabs } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC074_TabsIsSecondary: React.FC = () => (\n     5\t  <Tabs isSubtab activeKey={0}>\n     6\t    <Tab eventKey={0} title={<TabTitleText>Tab 1</TabTitleText>}>Content 1</Tab>\n     7\t    <Tab eventKey={1} title={<TabTitleText>Tab 2</TabTitleText>}>Content 2</Tab>\n     8\t  </Tabs>\n     9\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345597,
+            "id": "msg_b7ee4cb8-a6ac-4d80-85f6-3683b978f9fb",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me analyze the migration rule:\n\n**Incident at Line 2:** `[semver-packages-react-core-src-components-tabs-tabs-d-ts-tabsprops-signature-changed]`\n- **Fix strategy:** PropTypeChange\n- **From:** `Omit<React.HTMLProps<HTMLElement | HTMLDivElement>, 'onSelect'>`\n- **To:** `Omit<React.HTMLProps<HTMLElement | HTMLDivElement>, 'onSelect' | 'onToggle'>`\n\nThis is about the `TabsProps` type signature changing - specifically that `'onToggle'` is now also omitted from the base HTML props. This is a **type-level change** in the library's type definitions, not something that requires a code change in the consumer's file.\n\nLooking at the file:\n- Line 2 imports `Tab, TabTitleText, Tabs` from `@patternfly/react-core`\n- The component uses `<Tabs isSubtab activeKey={0}>` - no `onToggle` prop is being passed\n\nThe migration rule also mentions:\n- `variant: 'default' | 'light300' -> 'default' | 'secondary'` - but no `variant` prop is used in this file\n- `isSubtab` is listed as a prop that stays on `<Tabs>` - so that's fine\n\nSince the incident is purely about a type signature change in the library's `.d.ts` file (the `TabsProps` type now additionally omits `'onToggle'` from the base HTML props), and this file doesn't use `onToggle` as an HTML prop on `Tabs`, **no code change is needed in this file**. The import is correct, the props used are correct.\n\nLet me verify there are no companion test files:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01RXN5CYNB4qhdNGVbiFpdHh",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "find /workspace/src/test-cases -name \"TC074*\" 2>/dev/null"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345598,
+            "id": "msg_vrtx_01HqtNoW36jELLHj3uTv5jMm",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01RXN5CYNB4qhdNGVbiFpdHh",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "/workspace/src/test-cases/TC074-tabs-issecondary.tsx",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "/workspace/src/test-cases/TC074-tabs-issecondary.tsx"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345607,
+            "id": "msg_ea4631cb-4d22-405e-94cc-ddb9fe7f9642",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "No companion test files. Let me re-read the file and the migration rule carefully.\n\nThe incident is about the `TabsProps` type signature change — specifically that `'onToggle'` is now also omitted from the base HTML props type. This is a type definition change in the library itself. \n\nLooking at the actual code in the file, there's no usage of `onToggle` as a native HTML prop, no `variant=\"light300\"` to rename, and no `onClose`/`onSelect` type annotations to update. The imports are already correct.\n\nThe file doesn't need any changes — the type signature change is internal to the `@patternfly/react-core` library and doesn't affect this consumer code.\n\n## Changes Applied\n\n**No changes required.** The incident at line 2 reports a `PropTypeChange` in the library's `TabsProps` type signature (adding `'onToggle'` to the `Omit<>` exclusion list). This is a type-level change within `@patternfly/react-core`'s `.d.ts` file and does not require any modifications to this consumer file. The existing code (`<Tabs isSubtab activeKey={0}>`) does not pass `onToggle` as a native HTML prop, so it remains fully compatible with the updated type signature.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345608,
+            "id": "msg_vrtx_01JzANA6GLFPYCP7v3p99Ufx",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 25590,
+          "output_tokens": 886,
+          "status": "completed",
+          "total_tokens": 26476
+        }
+      },
+      "prompt": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC074-tabs-issecondary.tsx\nLine: 2\n\nMigration rule [family:Tabs]:\n## Tabs Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Tabs activeKey={...} addButtonAriaLabel={...} backScrollAriaLabel={...} component={...} defaultActiveKey={...} defaultIsExpanded={...} expandable={...} forwardScrollAriaLabel={...}>\n    <Tab actions={...} closeButtonAriaLabel={...} eventKey={...} href={...} innerRef={...} inoperableEvents={...} isAriaDisabled={...} isCloseDisabled={...}>\n      <TabAction innerRef={...} isDisabled={...} onClick={...} ouiaId={...} ouiaSafe={...} />\n    </Tab>\n    <TabTitleText />\n    <TabTitleIcon />\n  </Tabs>\n```\n\nProps that stay on <Tabs>: activeKey, addButtonAriaLabel, backScrollAriaLabel, component, defaultActiveKey, defaultIsExpanded, expandable, forwardScrollAriaLabel, hasNoBorderBottom, id, inset, isAddButtonDisabled, isBox, isExpanded, isFilled, isOverflowHorizontal, isSubtab, isVertical, leftScrollAriaLabel, mountOnEnter, onAdd, onClose, onSelect, onToggle, ouiaId, ouiaSafe, rightScrollAriaLabel, toggleAriaLabel, toggleText, unmountOnExit, usePageInsets, variant\n\nAdd imports: TabContentBody from '@patternfly/react-core'\n\nProp type changes:\n  onClose: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  onClose: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  onSelect: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  onSelect: (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: number | string) => void -> (event: React.MouseEvent<HTMLElement, MouseEvent>, eventKey: TabProps['eventKey']) => void\n  variant: 'default' | 'light300' -> 'default' | 'secondary'\n  variant: 'default' | 'light300' -> 'default' | 'secondary'\n\nIncidents found in this file:\n  Line 2: [semver-packages-react-core-src-components-tabs-tabs-d-ts-tabsprops-signature-changed]\n    importedName: Tabs\n    localName: Tabs\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: Omit<React.HTMLProps<HTMLElement | HTMLDivElement>, 'onSelect'>\n      To: Omit<React.HTMLProps<HTMLElement | HTMLDivElement>, 'onSelect' | 'onToggle'>\n\nCode contexts:\n  (line 2):\n    1  import React from \"react\";\n    2  import { Tab, TabTitleText, Tabs } from \"@patternfly/react-core\";\n    3  \n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC074-tabs-issecondary.tsx\n2. Apply ONLY the change described by the migration rule at or near line 2\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+      "response": "No companion test files. Let me re-read the file and the migration rule carefully.\n\nThe incident is about the `TabsProps` type signature change — specifically that `'onToggle'` is now also omitted from the base HTML props type. This is a type definition change in the library itself. \n\nLooking at the actual code in the file, there's no usage of `onToggle` as a native HTML prop, no `variant=\"light300\"` to rename, and no `onClose`/`onSelect` type annotations to update. The imports are already correct.\n\nThe file doesn't need any changes — the type signature change is internal to the `@patternfly/react-core` library and doesn't affect this consumer code.\n\n## Changes Applied\n\n**No changes required.** The incident at line 2 reports a `PropTypeChange` in the library's `TabsProps` type signature (adding `'onToggle'` to the `Omit<>` exclusion list). This is a type-level change within `@patternfly/react-core`'s `.d.ts` file and does not require any modifications to this consumer file. The existing code (`<Tabs isSubtab activeKey={0}>`) does not pass `onToggle` as a native HTML prop, so it remains fully compatible with the updated type signature.",
+      "response_length": 1156,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 19.629556953,
+  "file": "/workspace/src/test-cases/TC074-tabs-issecondary.tsx",
+  "rule_ids": [
+    "family:Tabs"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

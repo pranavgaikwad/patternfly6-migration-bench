@@ -1,0 +1,126 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 0.0,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC057-page-header-to-masthead.tsx\nLine: 11\n\nMigration rule [sd-new-absorbing-prop-page-banner]:\nComponent <Page> has a new prop `banner` (type: `React.ReactNode`) added in v6 that accepts JSX content.\n\nThis prop may be intended to receive content that was previously passed as children. Review the JSX children of <Page> and determine if any should be moved to the `banner` prop.\n\nExample migration:\n  Before: <Page>{content} other children</Page>\n  After:  <Page banner=>other children</Page>\n\nIncident context:\n  componentName: Page\n  module: @patternfly/react-core\n  parentName: __ComponentReturn__\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Page\nProp: banner\nTo: React.ReactNode\n\nCode context:\n```\n   10  export const TC057_PageHeaderToMasthead: React.FC = () => (\n   11    <Page header={header}>\n   12      <PageSection>Page content</PageSection>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC057-page-header-to-masthead.tsx\n2. Apply ONLY the change described by the migration rule at or near line 11\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+                "type": "text"
+              }
+            ],
+            "created": 1780345516,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nLet me start by reading the file to understand the full context.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01Lvziux5mLvZWPv2qPAGqSc",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC057-page-header-to-masthead.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345517,
+            "id": "msg_vrtx_01MKAdJ4cDu7aPNTx27Q9cr1",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01Lvziux5mLvZWPv2qPAGqSc",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Masthead, MastheadContent, Page, PageSection } from \"@patternfly/react-core\";\n     3\t\n     4\tconst header = (\n     5\t  <Masthead>\n     6\t    <MastheadContent>Header</MastheadContent>\n     7\t  </Masthead>\n     8\t);\n     9\t\n    10\texport const TC057_PageHeaderToMasthead: React.FC = () => (\n    11\t  <Page masthead={header}>\n    12\t    <PageSection>Page content</PageSection>\n    13\t  </Page>\n    14\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Masthead, MastheadContent, Page, PageSection } from \"@patternfly/react-core\";\n     3\t\n     4\tconst header = (\n     5\t  <Masthead>\n     6\t    <MastheadContent>Header</MastheadContent>\n     7\t  </Masthead>\n     8\t);\n     9\t\n    10\texport const TC057_PageHeaderToMasthead: React.FC = () => (\n    11\t  <Page masthead={header}>\n    12\t    <PageSection>Page content</PageSection>\n    13\t  </Page>\n    14\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345518,
+            "id": "msg_33a3f06f-5843-4ba8-8082-9bb49af8d0b6",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me reason through this step by step:\n\n1. **Migration rule**: The `<Page>` component has a new `banner` prop (type `React.ReactNode`) that may be intended to receive content previously passed as children.\n\n2. **Current code**: Line 11 shows `<Page masthead={header}>` with a `<PageSection>` child. The code context in the prompt shows `<Page header={header}>` at line 11, but the actual file already has `masthead={header}` — suggesting the `header` → `masthead` rename may have already been applied.\n\n3. **The `banner` prop migration**: The rule says to review JSX children of `<Page>` and determine if any should be moved to the `banner` prop. The only child is `<PageSection>Page content</PageSection>`. A `<PageSection>` is standard page body content, NOT banner content. It would be incorrect to move a `<PageSection>` into the `banner` prop.\n\n4. **Conclusion**: The children of `<Page>` are regular page content (`<PageSection>`), not banner content. There is nothing appropriate to move to the `banner` prop. The code context in the prompt showed `header={header}` but the file already has `masthead={header}`, meaning the relevant migration has already been applied (or a different migration was applied). The `banner` prop migration does not apply here — there is no banner-like content among the children.\n\n## Changes Applied\n\n**No changes applied.** The `<Page>` component's only child is `<PageSection>Page content</PageSection>`, which is standard page body content and should not be moved to the `banner` prop. The `banner` prop migration rule asks us to review children and determine if any should be moved — in this case, none should be. Additionally, the `header` prop referenced in the code context has already been migrated to `masthead`.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345519,
+            "id": "msg_vrtx_0197WSajN3PD7ZJjr1v2bYA6",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 15398,
+          "output_tokens": 524,
+          "status": "completed",
+          "total_tokens": 15922
+        }
+      },
+      "prompt": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC057-page-header-to-masthead.tsx\nLine: 11\n\nMigration rule [sd-new-absorbing-prop-page-banner]:\nComponent <Page> has a new prop `banner` (type: `React.ReactNode`) added in v6 that accepts JSX content.\n\nThis prop may be intended to receive content that was previously passed as children. Review the JSX children of <Page> and determine if any should be moved to the `banner` prop.\n\nExample migration:\n  Before: <Page>{content} other children</Page>\n  After:  <Page banner=>other children</Page>\n\nIncident context:\n  componentName: Page\n  module: @patternfly/react-core\n  parentName: __ComponentReturn__\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Page\nProp: banner\nTo: React.ReactNode\n\nCode context:\n```\n   10  export const TC057_PageHeaderToMasthead: React.FC = () => (\n   11    <Page header={header}>\n   12      <PageSection>Page content</PageSection>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC057-page-header-to-masthead.tsx\n2. Apply ONLY the change described by the migration rule at or near line 11\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+      "response": "Let me reason through this step by step:\n\n1. **Migration rule**: The `<Page>` component has a new `banner` prop (type `React.ReactNode`) that may be intended to receive content previously passed as children.\n\n2. **Current code**: Line 11 shows `<Page masthead={header}>` with a `<PageSection>` child. The code context in the prompt shows `<Page header={header}>` at line 11, but the actual file already has `masthead={header}` — suggesting the `header` → `masthead` rename may have already been applied.\n\n3. **The `banner` prop migration**: The rule says to review JSX children of `<Page>` and determine if any should be moved to the `banner` prop. The only child is `<PageSection>Page content</PageSection>`. A `<PageSection>` is standard page body content, NOT banner content. It would be incorrect to move a `<PageSection>` into the `banner` prop.\n\n4. **Conclusion**: The children of `<Page>` are regular page content (`<PageSection>`), not banner content. There is nothing appropriate to move to the `banner` prop. The code context in the prompt showed `header={header}` but the file already has `masthead={header}`, meaning the relevant migration has already been applied (or a different migration was applied). The `banner` prop migration does not apply here — there is no banner-like content among the children.\n\n## Changes Applied\n\n**No changes applied.** The `<Page>` component's only child is `<PageSection>Page content</PageSection>`, which is standard page body content and should not be moved to the `banner` prop. The `banner` prop migration rule asks us to review children and determine if any should be moved — in this case, none should be. Additionally, the `header` prop referenced in the code context has already been migrated to `masthead`.",
+      "response_length": 1768,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 12.084285579,
+  "file": "/workspace/src/test-cases/TC057-page-header-to-masthead.tsx",
+  "rule_ids": [
+    "sd-new-absorbing-prop-page-banner"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

@@ -1,0 +1,317 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 30.228700196,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC085-toolbar-spacer-removed.tsx\n\nApply ALL of the following 4 fixes to this file:\n\n### Fix 1\nLine: 2\nRule [family:Toolbar]:\n## Toolbar Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Toolbar clearAllFilters={...} clearFiltersButtonText={...} collapseListedFiltersBreakpoint={...} colorVariant={...} customLabelGroupContent={...} hasNoPadding={...} id={...} inset={...}>\n    <ToolbarContent alignItems={...} clearAllFilters={...} clearFiltersButtonText={...} isExpanded={...} rowWrap={...} showClearFiltersButton={...} toolbarId={...} visibility={...}>\n      <ToolbarFilter align={...} alignItems={...} alignSelf={...} categoryName={...} columnGap={...} deleteLabel={...} deleteLabelGroup={...} expandableLabelContainerRef={...} />\n      <ToolbarToggleGroup align={...} alignItems={...} alignSelf={...} breakpoint={...} clearAllFilters={...} clearFiltersButtonText={...} columnGap={...} gap={...}>\n        <ToolbarGroup align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} innerRef={...} isOverflowContainer={...} rowGap={...}>\n          <ToolbarToggleGroup />\n          <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n          <ToolbarExpandableContent clearAllFilters={...} clearFiltersButtonText={...} expandableContentRef={...} isExpanded={...} labelContainerRef={...} showClearFiltersButton={...}>\n            <ToolbarToggleGroup />\n          </ToolbarExpandableContent>\n        </ToolbarGroup>\n        <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n      </ToolbarToggleGroup>\n    </ToolbarContent>\n    <ToolbarExpandableContent clearAllFilters={...} clearFiltersButtonText={...} expandableContentRef={...} isExpanded={...} labelContainerRef={...} showClearFiltersButton={...}>\n      <ToolbarToggleGroup align={...} alignItems={...} alignSelf={...} breakpoint={...} clearAllFilters={...} clearFiltersButtonText={...} columnGap={...} gap={...}>\n        <ToolbarGroup align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} innerRef={...} isOverflowContainer={...} rowGap={...}>\n          <ToolbarToggleGroup />\n          <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n          <ToolbarExpandableContent />\n        </ToolbarGroup>\n        <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n      </ToolbarToggleGroup>\n    </ToolbarExpandableContent>\n    <ToolbarExpandIconWrapper />\n  </Toolbar>\n```\n\nProps that stay on <Toolbar>: clearAllFilters, clearFiltersButtonText, collapseListedFiltersBreakpoint, colorVariant, customLabelGroupContent, hasNoPadding, id, inset, isExpanded, isFullHeight, isStatic, isSticky, numberOfFiltersText, ouiaId, ouiaSafe, toggleIsExpanded\n\nAdd imports: ToolbarExpandIconWrapper from '@patternfly/react-core'\n\nProp type changes:\n  ToolbarExpandableContent.expandableContentRef: RefObject<HTMLDivElement> -> RefObject<HTMLDivElement | null>\n  ToolbarFilter.categoryName: string | ToolbarChipGroup -> string | ToolbarLabelGroup\n  ToolbarGroup.align: {\n    default?: 'alignRight' | 'alignLeft';\n    md?: 'alignRight' | 'alignLeft';\n    lg?: 'alignRight' | 'alignLeft';\n    xl?: 'alignRight' | 'alignLeft';\n    '2xl'?: 'alignRight' | 'alignLeft';\n  } -> {\n    default?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    md?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    lg?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    xl?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    '2xl'?: 'alignEnd' | 'alignStart' | 'alignCenter';\n  }\n  ToolbarGroup.alignItems: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarGroup.alignSelf: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarGroup.variant: 'filter-group' | 'icon-button-group' | 'button-group' | 'filter-group' | 'icon-button-group' | 'button-group' ->  | 'filter-group' | 'action-group' | 'action-group-inline' | 'action-group-plain' | 'label-group' | 'filter-group' | 'action-group' | 'action-group-inline' | 'action-group-plain' | 'label-group'\n  ToolbarItem.align: {\n    default?: 'alignRight' | 'alignLeft';\n    md?: 'alignRight' | 'alignLeft';\n    lg?: 'alignRight' | 'alignLeft';\n    xl?: 'alignRight' | 'alignLeft';\n    '2xl'?: 'alignRight' | 'alignLeft';\n  } -> {\n    default?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    md?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    lg?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    xl?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    '2xl'?: 'alignEnd' | 'alignStart' | 'alignCenter';\n  }\n  ToolbarItem.alignItems: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarItem.alignSelf: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarItem.variant:  | 'separator' | 'bulk-select' | 'overflow-menu' | 'pagination' | 'search-filter' | 'label' | 'chip-group' | 'expand-all' | 'bulk-select' | 'overflow-menu' | 'pagination' | 'search-filter' | 'label' | 'chip-group' | 'separator' | 'expand-all' -> 'separator' | 'pagination' | 'label' | 'label-group' | 'expand-all' | 'pagination' | 'label' | 'label-group' | 'separator' | 'expand-all'\n\nIncidents found in this file:\n  Line 2: [semver-packages-react-core-src-components-toolbar-toolbargroup-d-ts-toolbargroupprops-signature-changed]\n    importedName: ToolbarGroup\n    localName: ToolbarGroup\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: Omit<React.HTMLProps<HTMLDivElement>, 'ref'>\n      To: Omit<React.HTMLProps<HTMLDivElement>, 'ref' | 'onToggle'>\n\nCode contexts:\n  (line 2):\n    1  import React from \"react\";\n    2  import { Button, Toolbar, ToolbarContent, ToolbarGroup, ToolbarItem } from \"@patternfly/react-core\";\n    3  \n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 2\nLines: 9, 12\nRule [sd-icon-children-to-prop-button]:\nIn PatternFly v6, icon content in <Button> must be passed to the `icon` prop instead of as children.\n\nIf <Button> contains only an icon element (from @patternfly/react-icons), move it to the `icon` prop and make the element self-closing:\n  Before: <Button variant=\"plain\"><TimesIcon /></Button>\n  After:  <Button variant=\"plain\" icon={<TimesIcon />} />\n\nIf <Button> contains an icon AND text, move just the icon:\n  Before: <Button><PlusCircleIcon /> Add item</Button>\n  After:  <Button icon={<PlusCircleIcon />}>Add item</Button>\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  parentFrom: @patternfly/react-core\n  parentName: ToolbarItem\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Button\nProp: icon\n\nThis rule affects multiple locations in the file. Apply ALL steps together as one logical change.\n\nCode contexts:\n```\n  (line 9):\n    8          <ToolbarItem spacer={{ default: \"spacerMd\" }}>\n    9            <Button>Action 1</Button>\n   10          </ToolbarItem>\n\n  (line 12):\n   11          <ToolbarItem>\n   12            <Button>Action 2</Button>\n   13          </ToolbarItem>\n\n```\n\n### Fix 3\nLine: 7\nRule [sd-prop-value-toolbargroup-gap-spacerlg]:\nThe value \"spacerLg\" is no longer valid for the `gap` prop on <ToolbarGroup>.\nUse \"gapLg\" instead.\n\nOld: <ToolbarGroup spacer=\"spacerLg\" />\nNew: <ToolbarGroup gap=\"gapLg\" />\n\nNote: `spacer` was renamed to `gap`.\n\nIncident context:\n  componentName: ToolbarGroup\n  module: @patternfly/react-core\n  propName: spacer\n  propObjectValues: [\"spacerLg\"]\n  propValue: { default: \"spacerLg\" }\n\nFix strategy:\nStrategy: PropValueChange\nComponent: ToolbarGroup\nProp: gap\nFrom: spacerLg\nReplacement: gapLg\n\nCode context:\n```\n    6      <ToolbarContent>\n    7        <ToolbarGroup spacer={{ default: \"spacerLg\" }}>\n    8          <ToolbarItem spacer={{ default: \"spacerMd\" }}>\n\n```\n\n### Fix 4\nLine: 8\nRule [sd-prop-value-toolbaritem-gap-spacermd]:\nThe value \"spacerMd\" is no longer valid for the `gap` prop on <ToolbarItem>.\nUse \"gapMd\" instead.\n\nOld: <ToolbarItem spacer=\"spacerMd\" />\nNew: <ToolbarItem gap=\"gapMd\" />\n\nNote: `spacer` was renamed to `gap`.\n\nIncident context:\n  componentName: ToolbarItem\n  module: @patternfly/react-core\n  propName: spacer\n  propObjectValues: [\"spacerMd\"]\n  propValue: { default: \"spacerMd\" }\n\nFix strategy:\nStrategy: PropValueChange\nComponent: ToolbarItem\nProp: gap\nFrom: spacerMd\nReplacement: gapMd\n\nCode context:\n```\n    7        <ToolbarGroup spacer={{ default: \"spacerLg\" }}>\n    8          <ToolbarItem spacer={{ default: \"spacerMd\" }}>\n    9            <Button>Action 1</Button>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC085-toolbar-spacer-removed.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345644,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nLet me read the file first.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01BkmTqCEuy2dqzraRofz5uy",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC085-toolbar-spacer-removed.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345646,
+            "id": "msg_vrtx_01MCYVDPdtXo6aesFjtrhFm9",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01BkmTqCEuy2dqzraRofz5uy",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Button, Toolbar, ToolbarContent, ToolbarGroup, ToolbarItem } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC085_ToolbarSpacerRemoved: React.FC = () => (\n     5\t  <Toolbar>\n     6\t    <ToolbarContent>\n     7\t      <ToolbarGroup gap={{ default: \"spacerLg\" }}>\n     8\t        <ToolbarItem gap={{ default: \"spacerMd\" }}>\n     9\t          <Button>Action 1</Button>\n    10\t        </ToolbarItem>\n    11\t        <ToolbarItem>\n    12\t          <Button>Action 2</Button>\n    13\t        </ToolbarItem>\n    14\t      </ToolbarGroup>\n    15\t    </ToolbarContent>\n    16\t  </Toolbar>\n    17\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Button, Toolbar, ToolbarContent, ToolbarGroup, ToolbarItem } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC085_ToolbarSpacerRemoved: React.FC = () => (\n     5\t  <Toolbar>\n     6\t    <ToolbarContent>\n     7\t      <ToolbarGroup gap={{ default: \"spacerLg\" }}>\n     8\t        <ToolbarItem gap={{ default: \"spacerMd\" }}>\n     9\t          <Button>Action 1</Button>\n    10\t        </ToolbarItem>\n    11\t        <ToolbarItem>\n    12\t          <Button>Action 2</Button>\n    13\t        </ToolbarItem>\n    14\t      </ToolbarGroup>\n    15\t    </ToolbarContent>\n    16\t  </Toolbar>\n    17\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345647,
+            "id": "msg_6524d45c-55c1-48b9-adc6-ac2b0e015717",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through each fix:\n\n**Fix 1** (Line 2 - Toolbar family migration): The import line has `ToolbarGroup` imported. The rule mentions a signature change for `ToolbarGroup` (prop type change from `Omit<React.HTMLProps<HTMLDivElement>, 'ref'>` to `Omit<React.HTMLProps<HTMLDivElement>, 'ref' | 'onToggle'>`). This is a type-level change that doesn't require code changes in the TSX file itself. The rule also says to add `ToolbarExpandIconWrapper` import, but it's not used anywhere in the file, so adding an unused import would be wrong. No code change needed for Fix 1.\n\nWait, let me re-read Fix 1 more carefully. It says \"Add imports: ToolbarExpandIconWrapper from '@patternfly/react-core'\". But the file doesn't use `ToolbarExpandIconWrapper` anywhere. Adding an unused import would be incorrect. The prop type changes listed (like `spacer` → `gap` renames, `alignRight` → `alignEnd`, variant changes) are type-level changes. The only concrete incident is the signature change for `ToolbarGroup`, which is a TypeScript type change not requiring runtime code changes.\n\n**Fix 2** (Lines 9, 12 - Button icon children to prop): The rule says if `<Button>` contains only an icon element from `@patternfly/react-icons`, move it to `icon` prop. Looking at the code:\n- Line 9: `<Button>Action 1</Button>` - contains text, NOT an icon. No icon to move.\n- Line 12: `<Button>Action 2</Button>` - contains text, NOT an icon. No icon to move.\n\nThese buttons don't contain any icon elements. The rule says \"If <Button> contains only an icon element (from @patternfly/react-icons)\" or \"If <Button> contains an icon AND text\". Neither case applies here - these buttons contain only text. No change needed for Fix 2.\n\n**Fix 3** (Line 7 - ToolbarGroup spacer→gap, spacerLg→gapLg): Looking at line 7: `<ToolbarGroup gap={{ default: \"spacerLg\" }}>`. It seems the `spacer` prop was already renamed to `gap` in a previous pass, but the value `\"spacerLg\"` still needs to change to `\"gapLg\"`. Change `\"spacerLg\"` to `\"gapLg\"`.\n\n**Fix 4** (Line 8 - ToolbarItem spacer→gap, spacerMd→gapMd): Looking at line 8: `<ToolbarItem gap={{ default: \"spacerMd\" }}>`. Similarly, prop already renamed to `gap`, but value `\"spacerMd\"` needs to change to `\"gapMd\"`.\n\nLet me apply fixes 3 and 4:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01J38Bq1SpPT2GK4J5xa6cGe",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "      <ToolbarGroup gap={{ default: \"gapLg\" }}>",
+                      "before": "      <ToolbarGroup gap={{ default: \"spacerLg\" }}>",
+                      "path": "/workspace/src/test-cases/TC085-toolbar-spacer-removed.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345648,
+            "id": "msg_vrtx_01AVuW3ZvSwmDwc4kwEKU27t",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01J38Bq1SpPT2GK4J5xa6cGe",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC085-toolbar-spacer-removed.tsx (1 lines -> 1 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345662,
+            "id": "msg_671a5810-d1b1-4b7f-b413-7746f67fb44d",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_014FbxMpVd4XxxkW8dWVA3p5",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "        <ToolbarItem gap={{ default: \"gapMd\" }}>",
+                      "before": "        <ToolbarItem gap={{ default: \"spacerMd\" }}>",
+                      "path": "/workspace/src/test-cases/TC085-toolbar-spacer-removed.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345664,
+            "id": "msg_vrtx_01SNYwEi9PMUcZcLfM9mCh5p",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_014FbxMpVd4XxxkW8dWVA3p5",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC085-toolbar-spacer-removed.tsx (1 lines -> 1 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345664,
+            "id": "msg_617da5b5-7230-409b-b23f-ae52d5d8a499",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me verify the final file:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01TSTAPQA5whoz24fkw7JwoV",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC085-toolbar-spacer-removed.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345665,
+            "id": "msg_vrtx_018UkaLvWGJZfYD7h5dJZRD6",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01TSTAPQA5whoz24fkw7JwoV",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Button, Toolbar, ToolbarContent, ToolbarGroup, ToolbarItem } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC085_ToolbarSpacerRemoved: React.FC = () => (\n     5\t  <Toolbar>\n     6\t    <ToolbarContent>\n     7\t      <ToolbarGroup gap={{ default: \"gapLg\" }}>\n     8\t        <ToolbarItem gap={{ default: \"gapMd\" }}>\n     9\t          <Button>Action 1</Button>\n    10\t        </ToolbarItem>\n    11\t        <ToolbarItem>\n    12\t          <Button>Action 2</Button>\n    13\t        </ToolbarItem>\n    14\t      </ToolbarGroup>\n    15\t    </ToolbarContent>\n    16\t  </Toolbar>\n    17\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Button, Toolbar, ToolbarContent, ToolbarGroup, ToolbarItem } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC085_ToolbarSpacerRemoved: React.FC = () => (\n     5\t  <Toolbar>\n     6\t    <ToolbarContent>\n     7\t      <ToolbarGroup gap={{ default: \"gapLg\" }}>\n     8\t        <ToolbarItem gap={{ default: \"gapMd\" }}>\n     9\t          <Button>Action 1</Button>\n    10\t        </ToolbarItem>\n    11\t        <ToolbarItem>\n    12\t          <Button>Action 2</Button>\n    13\t        </ToolbarItem>\n    14\t      </ToolbarGroup>\n    15\t    </ToolbarContent>\n    16\t  </Toolbar>\n    17\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345665,
+            "id": "msg_1daf11d1-edc3-4cf6-8f8b-d8607bfd6645",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "The file looks correct with all applicable changes applied.\n\n## Changes Applied\n\n| Fix | Description | Status |\n|-----|-------------|--------|\n| **Fix 1** (Line 2) | Toolbar family migration - `ToolbarGroup` signature change (`Omit<..., 'ref'>` → `Omit<..., 'ref' \\| 'onToggle'>`). This is a TypeScript type-level change only; no runtime code changes needed. `ToolbarExpandIconWrapper` import not added because it's not used in this file. | **No change needed** — type-level only |\n| **Fix 2** (Lines 9, 12) | Button icon children to `icon` prop. The buttons at lines 9 and 12 contain only text (`\"Action 1\"`, `\"Action 2\"`), not icon elements from `@patternfly/react-icons`. The rule only applies when buttons contain icon elements. | **No change needed** — no icons present in buttons |\n| **Fix 3** (Line 7) | `ToolbarGroup`: `spacer` was already renamed to `gap` in a previous pass. Updated value from `\"spacerLg\"` → `\"gapLg\"`. | **Applied** |\n| **Fix 4** (Line 8) | `ToolbarItem`: `spacer` was already renamed to `gap` in a previous pass. Updated value from `\"spacerMd\"` → `\"gapMd\"`. | **Applied** |",
+                "type": "text"
+              }
+            ],
+            "created": 1780345666,
+            "id": "msg_vrtx_014Q2u2rQvko3z5tisu6hKAd",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 57350,
+          "output_tokens": 1483,
+          "status": "completed",
+          "total_tokens": 58833
+        }
+      },
+      "prompt": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC085-toolbar-spacer-removed.tsx\n\nApply ALL of the following 4 fixes to this file:\n\n### Fix 1\nLine: 2\nRule [family:Toolbar]:\n## Toolbar Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Toolbar clearAllFilters={...} clearFiltersButtonText={...} collapseListedFiltersBreakpoint={...} colorVariant={...} customLabelGroupContent={...} hasNoPadding={...} id={...} inset={...}>\n    <ToolbarContent alignItems={...} clearAllFilters={...} clearFiltersButtonText={...} isExpanded={...} rowWrap={...} showClearFiltersButton={...} toolbarId={...} visibility={...}>\n      <ToolbarFilter align={...} alignItems={...} alignSelf={...} categoryName={...} columnGap={...} deleteLabel={...} deleteLabelGroup={...} expandableLabelContainerRef={...} />\n      <ToolbarToggleGroup align={...} alignItems={...} alignSelf={...} breakpoint={...} clearAllFilters={...} clearFiltersButtonText={...} columnGap={...} gap={...}>\n        <ToolbarGroup align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} innerRef={...} isOverflowContainer={...} rowGap={...}>\n          <ToolbarToggleGroup />\n          <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n          <ToolbarExpandableContent clearAllFilters={...} clearFiltersButtonText={...} expandableContentRef={...} isExpanded={...} labelContainerRef={...} showClearFiltersButton={...}>\n            <ToolbarToggleGroup />\n          </ToolbarExpandableContent>\n        </ToolbarGroup>\n        <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n      </ToolbarToggleGroup>\n    </ToolbarContent>\n    <ToolbarExpandableContent clearAllFilters={...} clearFiltersButtonText={...} expandableContentRef={...} isExpanded={...} labelContainerRef={...} showClearFiltersButton={...}>\n      <ToolbarToggleGroup align={...} alignItems={...} alignSelf={...} breakpoint={...} clearAllFilters={...} clearFiltersButtonText={...} columnGap={...} gap={...}>\n        <ToolbarGroup align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} innerRef={...} isOverflowContainer={...} rowGap={...}>\n          <ToolbarToggleGroup />\n          <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n          <ToolbarExpandableContent />\n        </ToolbarGroup>\n        <ToolbarItem align={...} alignItems={...} alignSelf={...} columnGap={...} gap={...} id={...} isAllExpanded={...} isOverflowContainer={...} />\n      </ToolbarToggleGroup>\n    </ToolbarExpandableContent>\n    <ToolbarExpandIconWrapper />\n  </Toolbar>\n```\n\nProps that stay on <Toolbar>: clearAllFilters, clearFiltersButtonText, collapseListedFiltersBreakpoint, colorVariant, customLabelGroupContent, hasNoPadding, id, inset, isExpanded, isFullHeight, isStatic, isSticky, numberOfFiltersText, ouiaId, ouiaSafe, toggleIsExpanded\n\nAdd imports: ToolbarExpandIconWrapper from '@patternfly/react-core'\n\nProp type changes:\n  ToolbarExpandableContent.expandableContentRef: RefObject<HTMLDivElement> -> RefObject<HTMLDivElement | null>\n  ToolbarFilter.categoryName: string | ToolbarChipGroup -> string | ToolbarLabelGroup\n  ToolbarGroup.align: {\n    default?: 'alignRight' | 'alignLeft';\n    md?: 'alignRight' | 'alignLeft';\n    lg?: 'alignRight' | 'alignLeft';\n    xl?: 'alignRight' | 'alignLeft';\n    '2xl'?: 'alignRight' | 'alignLeft';\n  } -> {\n    default?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    md?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    lg?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    xl?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    '2xl'?: 'alignEnd' | 'alignStart' | 'alignCenter';\n  }\n  ToolbarGroup.alignItems: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarGroup.alignSelf: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarGroup.variant: 'filter-group' | 'icon-button-group' | 'button-group' | 'filter-group' | 'icon-button-group' | 'button-group' ->  | 'filter-group' | 'action-group' | 'action-group-inline' | 'action-group-plain' | 'label-group' | 'filter-group' | 'action-group' | 'action-group-inline' | 'action-group-plain' | 'label-group'\n  ToolbarItem.align: {\n    default?: 'alignRight' | 'alignLeft';\n    md?: 'alignRight' | 'alignLeft';\n    lg?: 'alignRight' | 'alignLeft';\n    xl?: 'alignRight' | 'alignLeft';\n    '2xl'?: 'alignRight' | 'alignLeft';\n  } -> {\n    default?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    md?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    lg?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    xl?: 'alignEnd' | 'alignStart' | 'alignCenter';\n    '2xl'?: 'alignEnd' | 'alignStart' | 'alignCenter';\n  }\n  ToolbarItem.alignItems: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarItem.alignSelf: 'start' | 'center' | 'baseline' | 'default' -> 'start' | 'center' | 'baseline' | 'default' | 'end' | 'stretch'\n  ToolbarItem.variant:  | 'separator' | 'bulk-select' | 'overflow-menu' | 'pagination' | 'search-filter' | 'label' | 'chip-group' | 'expand-all' | 'bulk-select' | 'overflow-menu' | 'pagination' | 'search-filter' | 'label' | 'chip-group' | 'separator' | 'expand-all' -> 'separator' | 'pagination' | 'label' | 'label-group' | 'expand-all' | 'pagination' | 'label' | 'label-group' | 'separator' | 'expand-all'\n\nIncidents found in this file:\n  Line 2: [semver-packages-react-core-src-components-toolbar-toolbargroup-d-ts-toolbargroupprops-signature-changed]\n    importedName: ToolbarGroup\n    localName: ToolbarGroup\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: Omit<React.HTMLProps<HTMLDivElement>, 'ref'>\n      To: Omit<React.HTMLProps<HTMLDivElement>, 'ref' | 'onToggle'>\n\nCode contexts:\n  (line 2):\n    1  import React from \"react\";\n    2  import { Button, Toolbar, ToolbarContent, ToolbarGroup, ToolbarItem } from \"@patternfly/react-core\";\n    3  \n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 2\nLines: 9, 12\nRule [sd-icon-children-to-prop-button]:\nIn PatternFly v6, icon content in <Button> must be passed to the `icon` prop instead of as children.\n\nIf <Button> contains only an icon element (from @patternfly/react-icons), move it to the `icon` prop and make the element self-closing:\n  Before: <Button variant=\"plain\"><TimesIcon /></Button>\n  After:  <Button variant=\"plain\" icon={<TimesIcon />} />\n\nIf <Button> contains an icon AND text, move just the icon:\n  Before: <Button><PlusCircleIcon /> Add item</Button>\n  After:  <Button icon={<PlusCircleIcon />}>Add item</Button>\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  parentFrom: @patternfly/react-core\n  parentName: ToolbarItem\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Button\nProp: icon\n\nThis rule affects multiple locations in the file. Apply ALL steps together as one logical change.\n\nCode contexts:\n```\n  (line 9):\n    8          <ToolbarItem spacer={{ default: \"spacerMd\" }}>\n    9            <Button>Action 1</Button>\n   10          </ToolbarItem>\n\n  (line 12):\n   11          <ToolbarItem>\n   12            <Button>Action 2</Button>\n   13          </ToolbarItem>\n\n```\n\n### Fix 3\nLine: 7\nRule [sd-prop-value-toolbargroup-gap-spacerlg]:\nThe value \"spacerLg\" is no longer valid for the `gap` prop on <ToolbarGroup>.\nUse \"gapLg\" instead.\n\nOld: <ToolbarGroup spacer=\"spacerLg\" />\nNew: <ToolbarGroup gap=\"gapLg\" />\n\nNote: `spacer` was renamed to `gap`.\n\nIncident context:\n  componentName: ToolbarGroup\n  module: @patternfly/react-core\n  propName: spacer\n  propObjectValues: [\"spacerLg\"]\n  propValue: { default: \"spacerLg\" }\n\nFix strategy:\nStrategy: PropValueChange\nComponent: ToolbarGroup\nProp: gap\nFrom: spacerLg\nReplacement: gapLg\n\nCode context:\n```\n    6      <ToolbarContent>\n    7        <ToolbarGroup spacer={{ default: \"spacerLg\" }}>\n    8          <ToolbarItem spacer={{ default: \"spacerMd\" }}>\n\n```\n\n### Fix 4\nLine: 8\nRule [sd-prop-value-toolbaritem-gap-spacermd]:\nThe value \"spacerMd\" is no longer valid for the `gap` prop on <ToolbarItem>.\nUse \"gapMd\" instead.\n\nOld: <ToolbarItem spacer=\"spacerMd\" />\nNew: <ToolbarItem gap=\"gapMd\" />\n\nNote: `spacer` was renamed to `gap`.\n\nIncident context:\n  componentName: ToolbarItem\n  module: @patternfly/react-core\n  propName: spacer\n  propObjectValues: [\"spacerMd\"]\n  propValue: { default: \"spacerMd\" }\n\nFix strategy:\nStrategy: PropValueChange\nComponent: ToolbarItem\nProp: gap\nFrom: spacerMd\nReplacement: gapMd\n\nCode context:\n```\n    7        <ToolbarGroup spacer={{ default: \"spacerLg\" }}>\n    8          <ToolbarItem spacer={{ default: \"spacerMd\" }}>\n    9            <Button>Action 1</Button>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC085-toolbar-spacer-removed.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+      "response": "The file looks correct with all applicable changes applied.\n\n## Changes Applied\n\n| Fix | Description | Status |\n|-----|-------------|--------|\n| **Fix 1** (Line 2) | Toolbar family migration - `ToolbarGroup` signature change (`Omit<..., 'ref'>` → `Omit<..., 'ref' \\| 'onToggle'>`). This is a TypeScript type-level change only; no runtime code changes needed. `ToolbarExpandIconWrapper` import not added because it's not used in this file. | **No change needed** — type-level only |\n| **Fix 2** (Lines 9, 12) | Button icon children to `icon` prop. The buttons at lines 9 and 12 contain only text (`\"Action 1\"`, `\"Action 2\"`), not icon elements from `@patternfly/react-icons`. The rule only applies when buttons contain icon elements. | **No change needed** — no icons present in buttons |\n| **Fix 3** (Line 7) | `ToolbarGroup`: `spacer` was already renamed to `gap` in a previous pass. Updated value from `\"spacerLg\"` → `\"gapLg\"`. | **Applied** |\n| **Fix 4** (Line 8) | `ToolbarItem`: `spacer` was already renamed to `gap` in a previous pass. Updated value from `\"spacerMd\"` → `\"gapMd\"`. | **Applied** |",
+      "response_length": 1112,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 30.229032489,
+  "file": "/workspace/src/test-cases/TC085-toolbar-spacer-removed.tsx",
+  "rule_ids": [
+    "family:Toolbar",
+    "sd-icon-children-to-prop-button",
+    "sd-prop-value-toolbargroup-gap-spacerlg",
+    "sd-prop-value-toolbaritem-gap-spacermd"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

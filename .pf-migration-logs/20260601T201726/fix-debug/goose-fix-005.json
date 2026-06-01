@@ -1,0 +1,256 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 17.587156304,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC005-avatar-border.tsx\n\nApply ALL of the following 2 fixes to this file:\n\n## Avatar Migration (apply as ONE coherent change)\nThe following 2 rules are all part of the Avatar component family migration.\nApply them together — they describe different aspects of the same restructuring.\n\n### Fix 1\nLine: 5\nRule [sd-unmapped-removed-avatar-border]:\nProperty `border` ('dark' | 'light') was removed from `<Avatar>`.\nReview the new composable API for the correct migration.\n\nThe Avatar API has been restructured. Refer to the family migration context for the complete new API structure.\n\nIncident context:\n  componentName: Avatar\n  module: @patternfly/react-core\n  propName: border\n  propValue: dark\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Avatar\nProp: border\n\nCode context:\n```\n    4  export const TC005_AvatarBorder: React.FC = () => (\n    5    <Avatar src=\"https://example.com/avatar.png\" alt=\"User avatar\" border=\"dark\" />\n    6  );\n\n```\n\n### Fix 2\nLine: 5\nRule [semver-packages-react-core-src-components-avatar-avatar-avatarprops-d-ts-avatar-border-removed]:\nProperty 'Avatar.border' was removed (property): property `border` was removed from `AvatarProps`\n\nFile: packages/react-core/src/components/Avatar/Avatar.AvatarProps.d.ts\nBefore: property: border: 'dark' | 'light'\n\nReplacement: use 'isBordered' instead.\nNew type: property: isBordered: boolean\n\nIncident context:\n  componentName: Avatar\n  module: @patternfly/react-core\n  propName: border\n  propValue: dark\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Avatar\nProp: border\nFrom: property: border: 'dark' | 'light'\nReplacement: isBordered\n\nCode context:\n```\n    4  export const TC005_AvatarBorder: React.FC = () => (\n    5    <Avatar src=\"https://example.com/avatar.png\" alt=\"User avatar\" border=\"dark\" />\n    6  );\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC005-avatar-border.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345219,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nI'll analyze both fixes and then apply them together.\n\n**Fix 1** (`sd-unmapped-removed-avatar-border`): The `border` prop was removed from `<Avatar>`. Need to review the new API.\n\n**Fix 2** (`semver-packages-react-core-src-components-avatar-avatar-avatarprops-d-ts-avatar-border-removed`): The `border` prop (type `'dark' | 'light'`) was replaced by `isBordered` (type `boolean`).\n\nBoth fixes target the same line and the same prop. The combined change is: replace `border=\"dark\"` with `isBordered`.\n\nLet me read the file first:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_014TySnsW5tzofXyVkk9nnCi",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC005-avatar-border.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345220,
+            "id": "msg_vrtx_01Xy3y9NT8m3rCUG1cfDm6dT",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_014TySnsW5tzofXyVkk9nnCi",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Avatar } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC005_AvatarBorder: React.FC = () => (\n     5\t  <Avatar src=\"https://example.com/avatar.png\" alt=\"User avatar\" border=\"dark\" />\n     6\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Avatar } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC005_AvatarBorder: React.FC = () => (\n     5\t  <Avatar src=\"https://example.com/avatar.png\" alt=\"User avatar\" border=\"dark\" />\n     6\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345224,
+            "id": "msg_df5fe686-abba-491e-8d6f-1364306f6e43",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Both fixes target line 5, specifically the `border=\"dark\"` prop. The migration is clear:\n\n- **Fix 1**: `border` prop was removed from `<Avatar>`.\n- **Fix 2**: Replace `border: 'dark' | 'light'` with `isBordered: boolean`.\n\nThe combined change: replace `border=\"dark\"` with `isBordered`. Since `isBordered` is a boolean prop, simply passing it (without a value) is equivalent to `isBordered={true}`.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01BAw9yCFmm2CtyQU4RgGTCK",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "  <Avatar src=\"https://example.com/avatar.png\" alt=\"User avatar\" isBordered />",
+                      "before": "  <Avatar src=\"https://example.com/avatar.png\" alt=\"User avatar\" border=\"dark\" />",
+                      "path": "/workspace/src/test-cases/TC005-avatar-border.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345224,
+            "id": "msg_vrtx_01SnPZMCMzVjTy5XCWP81MUL",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01BAw9yCFmm2CtyQU4RgGTCK",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC005-avatar-border.tsx (1 lines -> 1 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345228,
+            "id": "msg_65a2812a-2abf-4120-9f5b-c174d9a43839",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me verify the final result:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01CaECtcx42nE8CXt1jhQwbE",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC005-avatar-border.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345231,
+            "id": "msg_vrtx_01CefAvfj2cjc4aYUxKhV57U",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01CaECtcx42nE8CXt1jhQwbE",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Avatar } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC005_AvatarBorder: React.FC = () => (\n     5\t  <Avatar src=\"https://example.com/avatar.png\" alt=\"User avatar\" isBordered />\n     6\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Avatar } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC005_AvatarBorder: React.FC = () => (\n     5\t  <Avatar src=\"https://example.com/avatar.png\" alt=\"User avatar\" isBordered />\n     6\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345231,
+            "id": "msg_aac9b506-821c-427e-88e4-7ec4d1e36a5a",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "The file looks correct. All changes have been applied.\n\n## Changes Applied\n\n| Fix | Rule | Status | Detail |\n|-----|------|--------|--------|\n| Fix 1 | `sd-unmapped-removed-avatar-border` | ✅ Applied | Removed the `border=\"dark\"` prop, replaced with `isBordered` (boolean) per the new composable API. |\n| Fix 2 | `semver-packages-react-core-src-components-avatar-avatar-avatarprops-d-ts-avatar-border-removed` | ✅ Applied | Same line — `border=\"dark\"` → `isBordered`. Both fixes were addressed together as a single coherent change. |\n\n**Summary**: The `border=\"dark\"` prop on `<Avatar>` (line 5) was replaced with `isBordered`. Since `isBordered` is a `boolean` prop, passing it without a value is equivalent to `isBordered={true}`, which enables the border. No imports or other code needed changes.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345232,
+            "id": "msg_vrtx_01LTuFSgFFXjyuwkejGDCL1c",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 33587,
+          "output_tokens": 827,
+          "status": "completed",
+          "total_tokens": 34414
+        }
+      },
+      "prompt": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC005-avatar-border.tsx\n\nApply ALL of the following 2 fixes to this file:\n\n## Avatar Migration (apply as ONE coherent change)\nThe following 2 rules are all part of the Avatar component family migration.\nApply them together — they describe different aspects of the same restructuring.\n\n### Fix 1\nLine: 5\nRule [sd-unmapped-removed-avatar-border]:\nProperty `border` ('dark' | 'light') was removed from `<Avatar>`.\nReview the new composable API for the correct migration.\n\nThe Avatar API has been restructured. Refer to the family migration context for the complete new API structure.\n\nIncident context:\n  componentName: Avatar\n  module: @patternfly/react-core\n  propName: border\n  propValue: dark\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Avatar\nProp: border\n\nCode context:\n```\n    4  export const TC005_AvatarBorder: React.FC = () => (\n    5    <Avatar src=\"https://example.com/avatar.png\" alt=\"User avatar\" border=\"dark\" />\n    6  );\n\n```\n\n### Fix 2\nLine: 5\nRule [semver-packages-react-core-src-components-avatar-avatar-avatarprops-d-ts-avatar-border-removed]:\nProperty 'Avatar.border' was removed (property): property `border` was removed from `AvatarProps`\n\nFile: packages/react-core/src/components/Avatar/Avatar.AvatarProps.d.ts\nBefore: property: border: 'dark' | 'light'\n\nReplacement: use 'isBordered' instead.\nNew type: property: isBordered: boolean\n\nIncident context:\n  componentName: Avatar\n  module: @patternfly/react-core\n  propName: border\n  propValue: dark\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Avatar\nProp: border\nFrom: property: border: 'dark' | 'light'\nReplacement: isBordered\n\nCode context:\n```\n    4  export const TC005_AvatarBorder: React.FC = () => (\n    5    <Avatar src=\"https://example.com/avatar.png\" alt=\"User avatar\" border=\"dark\" />\n    6  );\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC005-avatar-border.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+      "response": "The file looks correct. All changes have been applied.\n\n## Changes Applied\n\n| Fix | Rule | Status | Detail |\n|-----|------|--------|--------|\n| Fix 1 | `sd-unmapped-removed-avatar-border` | ✅ Applied | Removed the `border=\"dark\"` prop, replaced with `isBordered` (boolean) per the new composable API. |\n| Fix 2 | `semver-packages-react-core-src-components-avatar-avatar-avatarprops-d-ts-avatar-border-removed` | ✅ Applied | Same line — `border=\"dark\"` → `isBordered`. Both fixes were addressed together as a single coherent change. |\n\n**Summary**: The `border=\"dark\"` prop on `<Avatar>` (line 5) was replaced with `isBordered`. Since `isBordered` is a `boolean` prop, passing it without a value is equivalent to `isBordered={true}`, which enables the border. No imports or other code needed changes.",
+      "response_length": 807,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 17.587360722,
+  "file": "/workspace/src/test-cases/TC005-avatar-border.tsx",
+  "rule_ids": [
+    "sd-unmapped-removed-avatar-border",
+    "semver-packages-react-core-src-components-avatar-avatar-avatarprops-d-ts-avatar-border-removed"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

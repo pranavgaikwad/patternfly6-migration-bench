@@ -1,0 +1,382 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 36.680295327,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC016-datalist-action.tsx\n\nApply ALL of the following 3 fixes to this file:\n\n### Fix 1\nLine: 10\nRule [semver-packages-react-core-src-components-button-button-buttonprops-d-ts-button-variant-type-changed]:\nProperty 'Button.variant' had its type changed (property): Return type of `variant` changed from `'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'` to `'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'`\n\nFile: packages/react-core/src/components/Button/Button.ButtonProps.d.ts\nBefore: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'\nAfter: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  propName: variant\n  propValue: plain\n\nFix strategy:\nStrategy: PropTypeChange\nComponent: Button\nProp: variant\nFrom: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'\nTo: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'\n\nCode context:\n```\n    9          <DataListAction id=\"action1\" aria-label=\"actions\" aria-labelledby=\"action1\" isPlainButtonAction>\n   10            <Button variant=\"plain\">Action</Button>\n   11          </DataListAction>\n\n```\n\n### Fix 2\nLine: 2\nRule [family:DataList]:\n## DataList Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <DataList gridBreakpoint={...} innerRef={...} isCompact={...} onSelectDataListItem={...} onSelectableRowChange={...} selectedDataListItemId={...} wrapModifier={...}>\n    <DataListCell alignRight={...} isFilled={...} isIcon={...} width={...} wrapModifier={...} />\n    <DataListContent hasNoPadding={...} id={...} isHidden={...} rowid={...}>\n      <DataList />\n      <DataListItem id={...} isExpanded={...} selectableInputAriaLabel={...}>\n        <DataListItemCells dataListCells={...} rowid={...}>\n          <DataListCell alignRight={...} isFilled={...} isIcon={...} width={...} wrapModifier={...} />\n        </DataListItemCells>\n        <DataListItemRow rowid={...} wrapModifier={...}>\n          <DataListItemCells dataListCells={...} rowid={...}>\n            <DataListCell />\n          </DataListItemCells>\n          <DataListToggle buttonProps={...} id={...} isExpanded={...} rowid={...} />\n        </DataListItemRow>\n        <DataListToggle buttonProps={...} id={...} isExpanded={...} rowid={...} />\n      </DataListItem>\n      <DataListItemRow rowid={...} wrapModifier={...}>\n        <DataListItemCells dataListCells={...} rowid={...}>\n          <DataListCell />\n        </DataListItemCells>\n        <DataListToggle buttonProps={...} id={...} isExpanded={...} rowid={...} />\n      </DataListItemRow>\n    </DataListContent>\n    <DataListCheck body={...} checked={...} component={...} defaultChecked={...} description={...} id={...} inputClassName={...} isChecked={...} />\n    <DataListAction id={...} visibility={...} />\n    <DataListItem id={...} isExpanded={...} selectableInputAriaLabel={...}>\n      <DataListItemCells dataListCells={...} rowid={...}>\n        <DataListCell />\n      </DataListItemCells>\n      <DataListItemRow rowid={...} wrapModifier={...}>\n        <DataListItemCells dataListCells={...} rowid={...}>\n          <DataListCell />\n        </DataListItemCells>\n        <DataListToggle buttonProps={...} id={...} isExpanded={...} rowid={...} />\n      </DataListItemRow>\n      <DataListToggle buttonProps={...} id={...} isExpanded={...} rowid={...} />\n    </DataListItem>\n    <DataListControl />\n    <DataListDragButton isDisabled={...} type={...} />\n    <DataListText component={...} onMouseEnter={...} tooltip={...} wrapModifier={...} />\n  </DataList>\n```\n\nProps that stay on <DataList>: gridBreakpoint, innerRef, isCompact, onSelectDataListItem, onSelectableRowChange, selectedDataListItemId, wrapModifier\n\nAdd imports: DataListAction, DataListCell, DataListCheck, DataListControl, DataListDragButton, DataListText from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 8: [sd-cf-datalist-itemcells-req-cell]\n    componentName: DataListItemCells\n    module: @patternfly/react-core\n    parentFrom: @patternfly/react-core\n    parentName: DataListItemRow\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: DataListItemCells\n      Replacement: DataListCell\n  Line 2: [semver-packages-react-core-src-components-datalist-datalist-d-ts-datalist-signature-changed]\n    importedName: DataList\n    localName: DataList\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: mutable\n      To: readonly\n  Line 5: (same rule semver-packages-react-core-src-components-datalist-datalist-d-ts-datalist-signature-changed)\n    componentName: DataList\n    module: @patternfly/react-core\n    parentName: __ComponentReturn__\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: mutable\n      To: readonly\n\nCode contexts:\n  (line 8):\n    7        <DataListItemRow>\n    8          <DataListItemCells dataListCells={[<DataListCell key=\"cell\">Cell</DataListCell>]} />\n    9          <DataListAction id=\"action1\" aria-label=\"actions\" aria-labelledby=\"action1\" isPlainButtonAction>\n\n  (line 2):\n    1  import React from \"react\";\n    2  import { DataList, DataListAction, DataListCell, DataListItem, DataListItemCells, DataListItemRow, Button } from \"@patternfly/react-core\";\n    3  \n\n  (line 5):\n    4  export const TC016_DataListAction: React.FC = () => (\n    5    <DataList aria-label=\"data list\">\n    6      <DataListItem>\n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 3\nLine: 10\nRule [sd-icon-children-to-prop-button]:\nIn PatternFly v6, icon content in <Button> must be passed to the `icon` prop instead of as children.\n\nIf <Button> contains only an icon element (from @patternfly/react-icons), move it to the `icon` prop and make the element self-closing:\n  Before: <Button variant=\"plain\"><TimesIcon /></Button>\n  After:  <Button variant=\"plain\" icon={<TimesIcon />} />\n\nIf <Button> contains an icon AND text, move just the icon:\n  Before: <Button><PlusCircleIcon /> Add item</Button>\n  After:  <Button icon={<PlusCircleIcon />}>Add item</Button>\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  parentFrom: @patternfly/react-core\n  parentName: DataListAction\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Button\nProp: icon\n\nCode context:\n```\n    9          <DataListAction id=\"action1\" aria-label=\"actions\" aria-labelledby=\"action1\" isPlainButtonAction>\n   10            <Button variant=\"plain\">Action</Button>\n   11          </DataListAction>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC016-datalist-action.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345285,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nI'll analyze each fix and then apply them all at once. Let me start by reading the file.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01UaSMVGJDZDiWsUTV8oYLQT",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC016-datalist-action.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345286,
+            "id": "msg_vrtx_014JaiYDEJ14m7eQzjtuYbwi",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01UaSMVGJDZDiWsUTV8oYLQT",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { DataList, DataListAction, DataListCell, DataListItem, DataListItemCells, DataListItemRow, Button } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC016_DataListAction: React.FC = () => (\n     5\t  <DataList aria-label=\"data list\">\n     6\t    <DataListItem>\n     7\t      <DataListItemRow>\n     8\t        <DataListItemCells dataListCells={[<DataListCell key=\"cell\">Cell</DataListCell>]} />\n     9\t        <DataListAction id=\"action1\" aria-label=\"actions\" aria-labelledby=\"action1\">\n    10\t          <Button variant=\"plain\">Action</Button>\n    11\t        </DataListAction>\n    12\t      </DataListItemRow>\n    13\t    </DataListItem>\n    14\t  </DataList>\n    15\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { DataList, DataListAction, DataListCell, DataListItem, DataListItemCells, DataListItemRow, Button } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC016_DataListAction: React.FC = () => (\n     5\t  <DataList aria-label=\"data list\">\n     6\t    <DataListItem>\n     7\t      <DataListItemRow>\n     8\t        <DataListItemCells dataListCells={[<DataListCell key=\"cell\">Cell</DataListCell>]} />\n     9\t        <DataListAction id=\"action1\" aria-label=\"actions\" aria-labelledby=\"action1\">\n    10\t          <Button variant=\"plain\">Action</Button>\n    11\t        </DataListAction>\n    12\t      </DataListItemRow>\n    13\t    </DataListItem>\n    14\t  </DataList>\n    15\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345287,
+            "id": "msg_d4c0691a-7836-4308-acb4-d79102f2def4",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through each fix:\n\n### Fix 1: `Button.variant` type changed\nThe type for `variant` now includes `'stateful'` in the union. The current value `\"plain\"` is still valid in the new type. **No code change needed** — the value `\"plain\"` exists in both the old and new type unions.\n\n### Fix 2: DataList Family Migration\nTwo sub-incidents:\n\n1. **Line 8 (`sd-cf-datalist-itemcells-req-cell`)**: `DataListItemCells` should be replaced with `DataListCell`. The pattern `<DataListItemCells dataListCells={[<DataListCell key=\"cell\">Cell</DataListCell>]} />` should become just `<DataListCell key=\"cell\">Cell</DataListCell>` directly inside the `DataListItemRow`.\n\n2. **Line 2 & 5 (signature changed)**: The `DataList` component signature changed from mutable to readonly. This is a type-level change — no code changes needed for the JSX usage itself.\n\nAfter replacing `DataListItemCells`, the import for `DataListItemCells` becomes unused and should be removed.\n\n### Fix 3: Icon children to prop on Button\nThe rule says icon content in `<Button>` must be passed to the `icon` prop. However, looking at line 10: `<Button variant=\"plain\">Action</Button>` — \"Action\" is **text**, not an icon element from `@patternfly/react-icons`. The fix description says to move icon elements, but there's no icon here. The incident was flagged, but the content is plain text. **No code change needed** for this fix — \"Action\" is text, not an icon component.\n\nWait, let me re-read Fix 3 more carefully. The incident context says `componentName: Button` and the rule is about icon children. But the actual content is just text \"Action\". Since there's no icon element, this fix doesn't apply to the actual code.\n\nAlso, I notice line 9 in the original file doesn't have `isPlainButtonAction` — the fix context shows it, but the actual file doesn't. The fix contexts may reflect a different state. I'll work with what's actually in the file.\n\nLet me apply the changes:\n\n1. **Fix 2 (line 8)**: Replace `<DataListItemCells dataListCells={[<DataListCell key=\"cell\">Cell</DataListCell>]} />` with `<DataListCell key=\"cell\">Cell</DataListCell>`\n2. **Remove `DataListItemCells` from imports** (no longer used)\n3. Fixes 1 and 3 require no code changes.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01QS9tGqXVnP84g1Pryf6xV1",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "import { DataList, DataListAction, DataListCell, DataListItem, DataListItemRow, Button } from \"@patternfly/react-core\";",
+                      "before": "import { DataList, DataListAction, DataListCell, DataListItem, DataListItemCells, DataListItemRow, Button } from \"@patternfly/react-core\";",
+                      "path": "/workspace/src/test-cases/TC016-datalist-action.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345289,
+            "id": "msg_vrtx_0132Sh79aLGFRAn3vq74Aggj",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01QS9tGqXVnP84g1Pryf6xV1",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC016-datalist-action.tsx (1 lines -> 1 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345306,
+            "id": "msg_0c21ec93-3d9a-4343-98fd-8a789ab2e65c",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01J7WvBvid8YhZoj7vJ8wADD",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "after": "        <DataListCell key=\"cell\">Cell</DataListCell>",
+                      "before": "        <DataListItemCells dataListCells={[<DataListCell key=\"cell\">Cell</DataListCell>]} />",
+                      "path": "/workspace/src/test-cases/TC016-datalist-action.tsx"
+                    },
+                    "name": "edit"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345308,
+            "id": "msg_vrtx_013rpSnH4gNQCTAMTCYdp2vj",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01J7WvBvid8YhZoj7vJ8wADD",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "Edited /workspace/src/test-cases/TC016-datalist-action.tsx (1 lines -> 1 lines)",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345308,
+            "id": "msg_351be8d3-5bf7-404a-af84-85635426c64a",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me verify the final file:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_015Xqn6SxaYz7K92GbUf6Muq",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC016-datalist-action.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345308,
+            "id": "msg_vrtx_014GYxS6CBJUeUuQypfPoFPN",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_015Xqn6SxaYz7K92GbUf6Muq",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { DataList, DataListAction, DataListCell, DataListItem, DataListItemRow, Button } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC016_DataListAction: React.FC = () => (\n     5\t  <DataList aria-label=\"data list\">\n     6\t    <DataListItem>\n     7\t      <DataListItemRow>\n     8\t        <DataListCell key=\"cell\">Cell</DataListCell>\n     9\t        <DataListAction id=\"action1\" aria-label=\"actions\" aria-labelledby=\"action1\">\n    10\t          <Button variant=\"plain\">Action</Button>\n    11\t        </DataListAction>\n    12\t      </DataListItemRow>\n    13\t    </DataListItem>\n    14\t  </DataList>\n    15\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { DataList, DataListAction, DataListCell, DataListItem, DataListItemRow, Button } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC016_DataListAction: React.FC = () => (\n     5\t  <DataList aria-label=\"data list\">\n     6\t    <DataListItem>\n     7\t      <DataListItemRow>\n     8\t        <DataListCell key=\"cell\">Cell</DataListCell>\n     9\t        <DataListAction id=\"action1\" aria-label=\"actions\" aria-labelledby=\"action1\">\n    10\t          <Button variant=\"plain\">Action</Button>\n    11\t        </DataListAction>\n    12\t      </DataListItemRow>\n    13\t    </DataListItem>\n    14\t  </DataList>\n    15\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345309,
+            "id": "msg_e02fe338-3082-483a-bf82-6b6c4a8bfc03",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "The file looks correct. Let me verify there are no companion test files:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_013oDF251yKx3bMYCGEA9RhJ",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "find /workspace/src/test-cases -name \"TC016*\" -type f 2>/dev/null"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345310,
+            "id": "msg_vrtx_018rmyzLVJ74yCeenknjf1Ay",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_013oDF251yKx3bMYCGEA9RhJ",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "/workspace/src/test-cases/TC016-datalist-action.tsx",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "/workspace/src/test-cases/TC016-datalist-action.tsx"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345311,
+            "id": "msg_a56d2632-a135-41ae-9b93-c8e7d39979c0",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "No companion test files found. The file is complete.\n\n## Changes Applied\n\n| Fix | Rule | Status | Details |\n|-----|------|--------|---------|\n| **Fix 1** | `Button.variant` type changed | **No change needed** | The value `\"plain\"` is valid in both the old and new type unions. The type addition of `'stateful'` doesn't affect existing usage. |\n| **Fix 2** | `family:DataList` | **Applied** | **Line 8**: Replaced `<DataListItemCells dataListCells={[<DataListCell key=\"cell\">Cell</DataListCell>]} />` with `<DataListCell key=\"cell\">Cell</DataListCell>` directly inside `DataListItemRow`. **Line 2**: Removed `DataListItemCells` from the import statement (no longer referenced). The `DataList` signature change (mutable → readonly) is a type-level change requiring no code modification. |\n| **Fix 3** | `sd-icon-children-to-prop-button` | **No change needed** | The `<Button>` on line 10 contains only text (`\"Action\"`), not an icon element from `@patternfly/react-icons`. The rule only applies when an icon component is passed as children. No migration is required. |",
+                "type": "text"
+              }
+            ],
+            "created": 1780345313,
+            "id": "msg_vrtx_01Wx5UmCBnqErf9utLmUweWm",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 63862,
+          "output_tokens": 1510,
+          "status": "completed",
+          "total_tokens": 65372
+        }
+      },
+      "prompt": "You are applying code migration fixes to a single file.\n\nFile: /workspace/src/test-cases/TC016-datalist-action.tsx\n\nApply ALL of the following 3 fixes to this file:\n\n### Fix 1\nLine: 10\nRule [semver-packages-react-core-src-components-button-button-buttonprops-d-ts-button-variant-type-changed]:\nProperty 'Button.variant' had its type changed (property): Return type of `variant` changed from `'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'` to `'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'`\n\nFile: packages/react-core/src/components/Button/Button.ButtonProps.d.ts\nBefore: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'\nAfter: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  propName: variant\n  propValue: plain\n\nFix strategy:\nStrategy: PropTypeChange\nComponent: Button\nProp: variant\nFrom: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'tertiary' | 'warning'\nTo: 'control' | 'danger' | 'link' | 'plain' | 'primary' | 'secondary' | 'stateful' | 'tertiary' | 'warning'\n\nCode context:\n```\n    9          <DataListAction id=\"action1\" aria-label=\"actions\" aria-labelledby=\"action1\" isPlainButtonAction>\n   10            <Button variant=\"plain\">Action</Button>\n   11          </DataListAction>\n\n```\n\n### Fix 2\nLine: 2\nRule [family:DataList]:\n## DataList Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <DataList gridBreakpoint={...} innerRef={...} isCompact={...} onSelectDataListItem={...} onSelectableRowChange={...} selectedDataListItemId={...} wrapModifier={...}>\n    <DataListCell alignRight={...} isFilled={...} isIcon={...} width={...} wrapModifier={...} />\n    <DataListContent hasNoPadding={...} id={...} isHidden={...} rowid={...}>\n      <DataList />\n      <DataListItem id={...} isExpanded={...} selectableInputAriaLabel={...}>\n        <DataListItemCells dataListCells={...} rowid={...}>\n          <DataListCell alignRight={...} isFilled={...} isIcon={...} width={...} wrapModifier={...} />\n        </DataListItemCells>\n        <DataListItemRow rowid={...} wrapModifier={...}>\n          <DataListItemCells dataListCells={...} rowid={...}>\n            <DataListCell />\n          </DataListItemCells>\n          <DataListToggle buttonProps={...} id={...} isExpanded={...} rowid={...} />\n        </DataListItemRow>\n        <DataListToggle buttonProps={...} id={...} isExpanded={...} rowid={...} />\n      </DataListItem>\n      <DataListItemRow rowid={...} wrapModifier={...}>\n        <DataListItemCells dataListCells={...} rowid={...}>\n          <DataListCell />\n        </DataListItemCells>\n        <DataListToggle buttonProps={...} id={...} isExpanded={...} rowid={...} />\n      </DataListItemRow>\n    </DataListContent>\n    <DataListCheck body={...} checked={...} component={...} defaultChecked={...} description={...} id={...} inputClassName={...} isChecked={...} />\n    <DataListAction id={...} visibility={...} />\n    <DataListItem id={...} isExpanded={...} selectableInputAriaLabel={...}>\n      <DataListItemCells dataListCells={...} rowid={...}>\n        <DataListCell />\n      </DataListItemCells>\n      <DataListItemRow rowid={...} wrapModifier={...}>\n        <DataListItemCells dataListCells={...} rowid={...}>\n          <DataListCell />\n        </DataListItemCells>\n        <DataListToggle buttonProps={...} id={...} isExpanded={...} rowid={...} />\n      </DataListItemRow>\n      <DataListToggle buttonProps={...} id={...} isExpanded={...} rowid={...} />\n    </DataListItem>\n    <DataListControl />\n    <DataListDragButton isDisabled={...} type={...} />\n    <DataListText component={...} onMouseEnter={...} tooltip={...} wrapModifier={...} />\n  </DataList>\n```\n\nProps that stay on <DataList>: gridBreakpoint, innerRef, isCompact, onSelectDataListItem, onSelectableRowChange, selectedDataListItemId, wrapModifier\n\nAdd imports: DataListAction, DataListCell, DataListCheck, DataListControl, DataListDragButton, DataListText from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 8: [sd-cf-datalist-itemcells-req-cell]\n    componentName: DataListItemCells\n    module: @patternfly/react-core\n    parentFrom: @patternfly/react-core\n    parentName: DataListItemRow\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: DataListItemCells\n      Replacement: DataListCell\n  Line 2: [semver-packages-react-core-src-components-datalist-datalist-d-ts-datalist-signature-changed]\n    importedName: DataList\n    localName: DataList\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: mutable\n      To: readonly\n  Line 5: (same rule semver-packages-react-core-src-components-datalist-datalist-d-ts-datalist-signature-changed)\n    componentName: DataList\n    module: @patternfly/react-core\n    parentName: __ComponentReturn__\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: mutable\n      To: readonly\n\nCode contexts:\n  (line 8):\n    7        <DataListItemRow>\n    8          <DataListItemCells dataListCells={[<DataListCell key=\"cell\">Cell</DataListCell>]} />\n    9          <DataListAction id=\"action1\" aria-label=\"actions\" aria-labelledby=\"action1\" isPlainButtonAction>\n\n  (line 2):\n    1  import React from \"react\";\n    2  import { DataList, DataListAction, DataListCell, DataListItem, DataListItemCells, DataListItemRow, Button } from \"@patternfly/react-core\";\n    3  \n\n  (line 5):\n    4  export const TC016_DataListAction: React.FC = () => (\n    5    <DataList aria-label=\"data list\">\n    6      <DataListItem>\n\n\n\nCode context:\n```\n(no snippet)\n```\n\n### Fix 3\nLine: 10\nRule [sd-icon-children-to-prop-button]:\nIn PatternFly v6, icon content in <Button> must be passed to the `icon` prop instead of as children.\n\nIf <Button> contains only an icon element (from @patternfly/react-icons), move it to the `icon` prop and make the element self-closing:\n  Before: <Button variant=\"plain\"><TimesIcon /></Button>\n  After:  <Button variant=\"plain\" icon={<TimesIcon />} />\n\nIf <Button> contains an icon AND text, move just the icon:\n  Before: <Button><PlusCircleIcon /> Add item</Button>\n  After:  <Button icon={<PlusCircleIcon />}>Add item</Button>\n\nIncident context:\n  componentName: Button\n  module: @patternfly/react-core\n  parentFrom: @patternfly/react-core\n  parentName: DataListAction\n\nFix strategy:\nStrategy: LlmAssisted\nComponent: Button\nProp: icon\n\nCode context:\n```\n    9          <DataListAction id=\"action1\" aria-label=\"actions\" aria-labelledby=\"action1\" isPlainButtonAction>\n   10            <Button variant=\"plain\">Action</Button>\n   11          </DataListAction>\n\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC016-datalist-action.tsx\n2. Process each fix INDEPENDENTLY in sequence. For each fix:\n   a. Identify the exact code affected (line number and affected element)\n   b. Determine the specific change needed (add/remove/rename identifiers, update references)\n   c. Track all changes for the final write\n3. Make the minimum edits necessary — do not change unrelated code, but DO clean up any artifacts caused by your changes (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Do NOT revert any changes that were already applied in previous passes\n6. Write the fixed file once with ALL changes from every fix applied\n7. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through each fix step by step to ensure nothing is missed. Then read the file, make the edits, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists each change you made, each fix that was already applied (no change needed), and each fix you could not apply (with a brief reason). This summary is used by subsequent processing steps.",
+      "response": "No companion test files found. The file is complete.\n\n## Changes Applied\n\n| Fix | Rule | Status | Details |\n|-----|------|--------|---------|\n| **Fix 1** | `Button.variant` type changed | **No change needed** | The value `\"plain\"` is valid in both the old and new type unions. The type addition of `'stateful'` doesn't affect existing usage. |\n| **Fix 2** | `family:DataList` | **Applied** | **Line 8**: Replaced `<DataListItemCells dataListCells={[<DataListCell key=\"cell\">Cell</DataListCell>]} />` with `<DataListCell key=\"cell\">Cell</DataListCell>` directly inside `DataListItemRow`. **Line 2**: Removed `DataListItemCells` from the import statement (no longer referenced). The `DataList` signature change (mutable → readonly) is a type-level change requiring no code modification. |\n| **Fix 3** | `sd-icon-children-to-prop-button` | **No change needed** | The `<Button>` on line 10 contains only text (`\"Action\"`), not an icon element from `@patternfly/react-icons`. The rule only applies when an icon component is passed as children. No migration is required. |",
+      "response_length": 1068,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 36.680494785,
+  "file": "/workspace/src/test-cases/TC016-datalist-action.tsx",
+  "rule_ids": [
+    "semver-packages-react-core-src-components-button-button-buttonprops-d-ts-button-variant-type-changed",
+    "family:DataList",
+    "sd-icon-children-to-prop-button"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

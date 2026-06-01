@@ -1,0 +1,126 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 0.0,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC043-masthead-bgcolor.tsx\nLine: 5\n\nMigration rule [family:Masthead]:\n## Masthead Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Masthead display={...} inset={...}>\n    <MastheadContent />\n    <MastheadMain>\n      <MastheadBrand>\n        <MastheadLogo component={...} />\n      </MastheadBrand>\n      <MastheadToggle />\n    </MastheadMain>\n  </Masthead>\n```\n\nProps that stay on <Masthead>: display, inset\n\nRemoved props (move to child component as children or remove):\n  backgroundColor -> map to appropriate child component ('dark' | 'light' | 'light200')\n\nAdd imports: MastheadBrand, MastheadContent, MastheadLogo, MastheadMain, MastheadToggle from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 5: [sd-unmapped-removed-masthead-backgroundcolor]\n    componentName: Masthead\n    module: @patternfly/react-core\n    propName: backgroundColor\n    propValue: dark\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: Masthead\n      Prop: backgroundColor\n\nCode contexts:\n  (line 5):\n    4  export const TC043_MastheadBgColor: React.FC = () => (\n    5    <Masthead backgroundColor=\"dark\">\n    6      <MastheadContent>Dark header</MastheadContent>\n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC043-masthead-bgcolor.tsx\n2. Apply ONLY the change described by the migration rule at or near line 5\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+                "type": "text"
+              }
+            ],
+            "created": 1780345433,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nI'll start by reading the file to understand the current code.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01GhrbSH5Ddr4psaBJgek1Jq",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC043-masthead-bgcolor.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345434,
+            "id": "msg_vrtx_01XruKH1hBD36a1144qCyJpm",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01GhrbSH5Ddr4psaBJgek1Jq",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Masthead, MastheadContent } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC043_MastheadBgColor: React.FC = () => (\n     5\t  <Masthead>\n     6\t    <MastheadContent>Dark header</MastheadContent>\n     7\t  </Masthead>\n     8\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Masthead, MastheadContent } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC043_MastheadBgColor: React.FC = () => (\n     5\t  <Masthead>\n     6\t    <MastheadContent>Dark header</MastheadContent>\n     7\t  </Masthead>\n     8\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345435,
+            "id": "msg_6bd01913-6e6c-4b7d-bffd-c28df1de20c9",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Let me reason through this:\n\n1. The migration rule says `backgroundColor` was a removed prop on `<Masthead>`. The incident says line 5 had `backgroundColor=\"dark\"`.\n2. Looking at the actual file content, `backgroundColor=\"dark\"` has **already been removed** from line 5 — the current code just has `<Masthead>` with no `backgroundColor` prop.\n3. The file already reflects the correct state after the migration — the `backgroundColor` prop has been removed.\n\nSince the `backgroundColor` prop in PatternFly v6 is simply removed (it was a theming prop with values like `'dark' | 'light' | 'light200'` that no longer exists — theming is now handled via CSS), the correct fix is to just drop the prop entirely, which has already been done.\n\nThe file is already in the correct migrated state. No changes are needed.\n\n## Changes Applied\n\n- **No changes needed**: The `backgroundColor=\"dark\"` prop has already been removed from the `<Masthead>` component on line 5. The file is already in the correct post-migration state.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345438,
+            "id": "msg_vrtx_0158cFqdaFXtL5ZrrTyjhwvw",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 15637,
+          "output_tokens": 342,
+          "status": "completed",
+          "total_tokens": 15979
+        }
+      },
+      "prompt": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC043-masthead-bgcolor.tsx\nLine: 5\n\nMigration rule [family:Masthead]:\n## Masthead Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Masthead display={...} inset={...}>\n    <MastheadContent />\n    <MastheadMain>\n      <MastheadBrand>\n        <MastheadLogo component={...} />\n      </MastheadBrand>\n      <MastheadToggle />\n    </MastheadMain>\n  </Masthead>\n```\n\nProps that stay on <Masthead>: display, inset\n\nRemoved props (move to child component as children or remove):\n  backgroundColor -> map to appropriate child component ('dark' | 'light' | 'light200')\n\nAdd imports: MastheadBrand, MastheadContent, MastheadLogo, MastheadMain, MastheadToggle from '@patternfly/react-core'\n\nIncidents found in this file:\n  Line 5: [sd-unmapped-removed-masthead-backgroundcolor]\n    componentName: Masthead\n    module: @patternfly/react-core\n    propName: backgroundColor\n    propValue: dark\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: Masthead\n      Prop: backgroundColor\n\nCode contexts:\n  (line 5):\n    4  export const TC043_MastheadBgColor: React.FC = () => (\n    5    <Masthead backgroundColor=\"dark\">\n    6      <MastheadContent>Dark header</MastheadContent>\n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC043-masthead-bgcolor.tsx\n2. Apply ONLY the change described by the migration rule at or near line 5\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+      "response": "Let me reason through this:\n\n1. The migration rule says `backgroundColor` was a removed prop on `<Masthead>`. The incident says line 5 had `backgroundColor=\"dark\"`.\n2. Looking at the actual file content, `backgroundColor=\"dark\"` has **already been removed** from line 5 — the current code just has `<Masthead>` with no `backgroundColor` prop.\n3. The file already reflects the correct state after the migration — the `backgroundColor` prop has been removed.\n\nSince the `backgroundColor` prop in PatternFly v6 is simply removed (it was a theming prop with values like `'dark' | 'light' | 'light200'` that no longer exists — theming is now handled via CSS), the correct fix is to just drop the prop entirely, which has already been done.\n\nThe file is already in the correct migrated state. No changes are needed.\n\n## Changes Applied\n\n- **No changes needed**: The `backgroundColor=\"dark\"` prop has already been removed from the `<Masthead>` component on line 5. The file is already in the correct post-migration state.",
+      "response_length": 1020,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 11.072037192,
+  "file": "/workspace/src/test-cases/TC043-masthead-bgcolor.tsx",
+  "rule_ids": [
+    "family:Masthead"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

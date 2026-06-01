@@ -1,0 +1,126 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 0.0,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC050-multicontentcard-props.tsx\nLine: 3\n\nMigration rule [family:Card]:\n## Card Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Card component={...} id={...} innerRef={...} isClickable={...} isClicked={...} isCompact={...} isDisabled={...} isExpanded={...}>\n    <CardHeader actions={...} hasWrap={...} id={...} isToggleRightAligned={...} onExpand={...} selectableActions={...} toggleButtonProps={...}>\n      <CardTitle component={...} />\n      <CardBody component={...} isFilled={...} />\n      <CardFooter component={...} />\n    </CardHeader>\n    <CardTitle component={...} />\n    <CardBody component={...} isFilled={...} />\n    <CardFooter component={...} />\n    <CardExpandableContent />\n  </Card>\n```\n\nProps that stay on <Card>: component, id, innerRef, isClickable, isClicked, isCompact, isDisabled, isExpanded, isFullHeight, isLarge, isPlain, isSelectable, isSelected, ouiaId, ouiaSafe, variant\n\nRemoved props (move to child component as children or remove):\n  hasSelectableInput -> map to appropriate child component (boolean)\n  isDisabledRaised -> map to appropriate child component (boolean)\n  isFlat -> map to appropriate child component (boolean)\n  isRounded -> map to appropriate child component (boolean)\n  isSelectableRaised -> map to appropriate child component (boolean)\n  onSelectableInputChange -> map to appropriate child component (string) => void)\n  selectableInputAriaLabel -> map to appropriate child component (string)\n\nAdd imports: CardBody, CardFooter from '@patternfly/react-core'\n\nProp type changes:\n  CardTitle.component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n  component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n  component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n\nDeprecated -> v6 migration:\n  Old import: @patternfly/react-core\n  New import: @patternfly/react-core\nNew props on replacement:\n  component: keyof React.JSX.IntrinsicElements\n  id: string\n  innerRef: React.Ref<any>\n  isClickable: boolean\n  isClicked: boolean\n  isCompact: boolean\n  isDisabled: boolean\n  isExpanded: boolean\n  isFullHeight: boolean\n  isLarge: boolean\n  isPlain: boolean\n  isSelectable: boolean\n  isSelected: boolean\n  ouiaId: number | string\n  ouiaSafe: boolean\n  variant: 'default' | 'secondary'\n\nIncidents found in this file:\n  Line 3: [semver-packages-react-core-src-components-card-card-d-ts-card-type-changed]\n    importedName: Card\n    localName: Card\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: FunctionComponent<CardProps>\n      To: ForwardRefExoticComponent<Omit<CardProps, \"ref\"> & RefAttributes>\n\nCode contexts:\n  (line 3):\n    2  import { MultiContentCard } from \"@patternfly/react-component-groups\";\n    3  import { Card, CardBody } from \"@patternfly/react-core\";\n    4  \n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC050-multicontentcard-props.tsx\n2. Apply ONLY the change described by the migration rule at or near line 3\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+                "type": "text"
+              }
+            ],
+            "created": 1780345476,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nLet me start by reading the file to understand what needs to be changed.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01VKVtZdvU5SsxL1oL5XX4am",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC050-multicontentcard-props.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345481,
+            "id": "msg_vrtx_018onKvQw2S31fb64jiV9c4G",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01VKVtZdvU5SsxL1oL5XX4am",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { MultiContentCard } from \"@patternfly/react-component-groups\";\n     3\timport { Card, CardBody } from \"@patternfly/react-core\";\n     4\t\n     5\texport const TC050_MultiContentCardProps: React.FC = () => (\n     6\t  <MultiContentCard\n     7\t\n     8\t\n     9\t    cards={[\n    10\t      <Card><CardBody>Card 1</CardBody></Card>,\n    11\t    ]}\n    12\t  />\n    13\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { MultiContentCard } from \"@patternfly/react-component-groups\";\n     3\timport { Card, CardBody } from \"@patternfly/react-core\";\n     4\t\n     5\texport const TC050_MultiContentCardProps: React.FC = () => (\n     6\t  <MultiContentCard\n     7\t\n     8\t\n     9\t    cards={[\n    10\t      <Card><CardBody>Card 1</CardBody></Card>,\n    11\t    ]}\n    12\t  />\n    13\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345482,
+            "id": "msg_c83f418a-5e19-48b0-9b8b-8402aa53e644",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me analyze the migration rule and the incident:\n\n**Incident at Line 3:** `Card` type has changed from `FunctionComponent<CardProps>` to `ForwardRefExoticComponent<Omit<CardProps, \"ref\"> & RefAttributes>`. The strategy is `PropTypeChange`.\n\nThis is a **type-level change** — `Card` changed from a `FunctionComponent` to a `ForwardRefExoticComponent`. The import statement itself (`import { Card, CardBody } from \"@patternfly/react-core\"`) doesn't need to change syntactically. The component is still imported the same way from the same package.\n\nLet me reason through what this means:\n1. The import path stays the same (`@patternfly/react-core`).\n2. The component name stays the same (`Card`).\n3. The usage in JSX (`<Card>...</Card>`) doesn't change.\n4. The type change is internal to the library — `Card` now supports `ref` forwarding via `ForwardRefExoticComponent` instead of being a plain `FunctionComponent`.\n\nLooking at the actual usage in the file:\n- Line 10: `<Card><CardBody>Card 1</CardBody></Card>` — no `ref` prop is being passed, no removed props are being used.\n- The import already imports both `Card` and `CardBody` from `@patternfly/react-core`.\n\nThe migration rule also mentions adding imports for `CardBody` and `CardFooter`, but `CardBody` is already imported, and `CardFooter` is not used in this file so adding it would be unnecessary.\n\n**Conclusion:** This is a type-level change in the library itself. The code in this file doesn't need any modifications — the import and usage are already compatible with the v6 API. The `Card` component is still exported from `@patternfly/react-core` with the same name; it just has a different TypeScript type signature internally.\n\n## Changes Applied\n\n- **No changes needed.** The incident describes a type-level change where `Card` changed from `FunctionComponent<CardProps>` to `ForwardRefExoticComponent<Omit<CardProps, \"ref\"> & RefAttributes>`. This is an internal library type change that doesn't require any source code modifications. The existing import (`import { Card, CardBody } from \"@patternfly/react-core\"`) and usage (`<Card><CardBody>Card 1</CardBody></Card>`) are already fully compatible with the v6 API. No removed props are being used, and no additional imports are needed.",
+                "type": "text"
+              }
+            ],
+            "created": 1780345483,
+            "id": "msg_vrtx_011AxzCqgpHrPLNBQF2XJcc1",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 16656,
+          "output_tokens": 686,
+          "status": "completed",
+          "total_tokens": 17342
+        }
+      },
+      "prompt": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC050-multicontentcard-props.tsx\nLine: 3\n\nMigration rule [family:Card]:\n## Card Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Card component={...} id={...} innerRef={...} isClickable={...} isClicked={...} isCompact={...} isDisabled={...} isExpanded={...}>\n    <CardHeader actions={...} hasWrap={...} id={...} isToggleRightAligned={...} onExpand={...} selectableActions={...} toggleButtonProps={...}>\n      <CardTitle component={...} />\n      <CardBody component={...} isFilled={...} />\n      <CardFooter component={...} />\n    </CardHeader>\n    <CardTitle component={...} />\n    <CardBody component={...} isFilled={...} />\n    <CardFooter component={...} />\n    <CardExpandableContent />\n  </Card>\n```\n\nProps that stay on <Card>: component, id, innerRef, isClickable, isClicked, isCompact, isDisabled, isExpanded, isFullHeight, isLarge, isPlain, isSelectable, isSelected, ouiaId, ouiaSafe, variant\n\nRemoved props (move to child component as children or remove):\n  hasSelectableInput -> map to appropriate child component (boolean)\n  isDisabledRaised -> map to appropriate child component (boolean)\n  isFlat -> map to appropriate child component (boolean)\n  isRounded -> map to appropriate child component (boolean)\n  isSelectableRaised -> map to appropriate child component (boolean)\n  onSelectableInputChange -> map to appropriate child component (string) => void)\n  selectableInputAriaLabel -> map to appropriate child component (string)\n\nAdd imports: CardBody, CardFooter from '@patternfly/react-core'\n\nProp type changes:\n  CardTitle.component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n  component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n  component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n\nDeprecated -> v6 migration:\n  Old import: @patternfly/react-core\n  New import: @patternfly/react-core\nNew props on replacement:\n  component: keyof React.JSX.IntrinsicElements\n  id: string\n  innerRef: React.Ref<any>\n  isClickable: boolean\n  isClicked: boolean\n  isCompact: boolean\n  isDisabled: boolean\n  isExpanded: boolean\n  isFullHeight: boolean\n  isLarge: boolean\n  isPlain: boolean\n  isSelectable: boolean\n  isSelected: boolean\n  ouiaId: number | string\n  ouiaSafe: boolean\n  variant: 'default' | 'secondary'\n\nIncidents found in this file:\n  Line 3: [semver-packages-react-core-src-components-card-card-d-ts-card-type-changed]\n    importedName: Card\n    localName: Card\n    module: @patternfly/react-core\n    Fix strategy:\n      Strategy: PropTypeChange\n      From: FunctionComponent<CardProps>\n      To: ForwardRefExoticComponent<Omit<CardProps, \"ref\"> & RefAttributes>\n\nCode contexts:\n  (line 3):\n    2  import { MultiContentCard } from \"@patternfly/react-component-groups\";\n    3  import { Card, CardBody } from \"@patternfly/react-core\";\n    4  \n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC050-multicontentcard-props.tsx\n2. Apply ONLY the change described by the migration rule at or near line 3\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+      "response": "Now let me analyze the migration rule and the incident:\n\n**Incident at Line 3:** `Card` type has changed from `FunctionComponent<CardProps>` to `ForwardRefExoticComponent<Omit<CardProps, \"ref\"> & RefAttributes>`. The strategy is `PropTypeChange`.\n\nThis is a **type-level change** — `Card` changed from a `FunctionComponent` to a `ForwardRefExoticComponent`. The import statement itself (`import { Card, CardBody } from \"@patternfly/react-core\"`) doesn't need to change syntactically. The component is still imported the same way from the same package.\n\nLet me reason through what this means:\n1. The import path stays the same (`@patternfly/react-core`).\n2. The component name stays the same (`Card`).\n3. The usage in JSX (`<Card>...</Card>`) doesn't change.\n4. The type change is internal to the library — `Card` now supports `ref` forwarding via `ForwardRefExoticComponent` instead of being a plain `FunctionComponent`.\n\nLooking at the actual usage in the file:\n- Line 10: `<Card><CardBody>Card 1</CardBody></Card>` — no `ref` prop is being passed, no removed props are being used.\n- The import already imports both `Card` and `CardBody` from `@patternfly/react-core`.\n\nThe migration rule also mentions adding imports for `CardBody` and `CardFooter`, but `CardBody` is already imported, and `CardFooter` is not used in this file so adding it would be unnecessary.\n\n**Conclusion:** This is a type-level change in the library itself. The code in this file doesn't need any modifications — the import and usage are already compatible with the v6 API. The `Card` component is still exported from `@patternfly/react-core` with the same name; it just has a different TypeScript type signature internally.\n\n## Changes Applied\n\n- **No changes needed.** The incident describes a type-level change where `Card` changed from `FunctionComponent<CardProps>` to `ForwardRefExoticComponent<Omit<CardProps, \"ref\"> & RefAttributes>`. This is an internal library type change that doesn't require any source code modifications. The existing import (`import { Card, CardBody } from \"@patternfly/react-core\"`) and usage (`<Card><CardBody>Card 1</CardBody></Card>`) are already fully compatible with the v6 API. No removed props are being used, and no additional imports are needed.",
+      "response_length": 2269,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 18.615177645,
+  "file": "/workspace/src/test-cases/TC050-multicontentcard-props.tsx",
+  "rule_ids": [
+    "family:Card"
+  ],
+  "success": true,
+  "total_chunks": 1
+}

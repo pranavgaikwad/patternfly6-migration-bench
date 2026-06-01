@@ -1,0 +1,378 @@
+{
+  "chunks": [
+    {
+      "chunk": 1,
+      "elapsed_secs": 0.0,
+      "goose_session": {
+        "messages": [
+          {
+            "content": [
+              {
+                "text": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC009-card-raised-props.tsx\nLine: 5\n\nMigration rule [family:Card]:\n## Card Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Card component={...} id={...} innerRef={...} isClickable={...} isClicked={...} isCompact={...} isDisabled={...} isExpanded={...}>\n    <CardHeader actions={...} hasWrap={...} id={...} isToggleRightAligned={...} onExpand={...} selectableActions={...} toggleButtonProps={...}>\n      <CardTitle component={...} />\n      <CardBody component={...} isFilled={...} />\n      <CardFooter component={...} />\n    </CardHeader>\n    <CardTitle component={...} />\n    <CardBody component={...} isFilled={...} />\n    <CardFooter component={...} />\n    <CardExpandableContent />\n  </Card>\n```\n\nProps that stay on <Card>: component, id, innerRef, isClickable, isClicked, isCompact, isDisabled, isExpanded, isFullHeight, isLarge, isPlain, isSelectable, isSelected, ouiaId, ouiaSafe, variant\n\nRemoved props (move to child component as children or remove):\n  hasSelectableInput -> map to appropriate child component (boolean)\n  isDisabledRaised -> map to appropriate child component (boolean)\n  isFlat -> map to appropriate child component (boolean)\n  isRounded -> map to appropriate child component (boolean)\n  isSelectableRaised -> map to appropriate child component (boolean)\n  onSelectableInputChange -> map to appropriate child component (string) => void)\n  selectableInputAriaLabel -> map to appropriate child component (string)\n\nAdd imports: CardBody, CardFooter from '@patternfly/react-core'\n\nProp type changes:\n  CardTitle.component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n  component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n  component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n\nDeprecated -> v6 migration:\n  Old import: @patternfly/react-core\n  New import: @patternfly/react-core\nNew props on replacement:\n  component: keyof React.JSX.IntrinsicElements\n  id: string\n  innerRef: React.Ref<any>\n  isClickable: boolean\n  isClicked: boolean\n  isCompact: boolean\n  isDisabled: boolean\n  isExpanded: boolean\n  isFullHeight: boolean\n  isLarge: boolean\n  isPlain: boolean\n  isSelectable: boolean\n  isSelected: boolean\n  ouiaId: number | string\n  ouiaSafe: boolean\n  variant: 'default' | 'secondary'\n\nIncidents found in this file:\n  Line 5: [sd-unmapped-removed-card-hasselectableinput]\n    componentName: Card\n    module: @patternfly/react-core\n    propName: hasSelectableInput\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: Card\n      Prop: hasSelectableInput\n  Line 5: [sd-unmapped-removed-card-isselectableraised]\n    componentName: Card\n    module: @patternfly/react-core\n    propName: isSelectableRaised\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: Card\n      Prop: isSelectableRaised\n  Line 5: [sd-unmapped-removed-card-onselectableinputchange]\n    componentName: Card\n    module: @patternfly/react-core\n    propName: onSelectableInputChange\n    propValue: () => {}\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: Card\n      Prop: onSelectableInputChange\n  Line 5: [sd-unmapped-removed-card-selectableinputarialabel]\n    componentName: Card\n    module: @patternfly/react-core\n    propName: selectableInputAriaLabel\n    propValue: Select card\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: Card\n      Prop: selectableInputAriaLabel\n  Line 5: [semver-card-component-import-deprecated]\n    componentName: Card\n    module: @patternfly/react-core\n    propName: isSelectableRaised\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: Card\n      Removed members: isSelectableRaised: boolean, isDisabledRaised: boolean, isFlat: boolean, isRounded: boolean, hasSelectableInput: boolean, selectableInputAriaLabel: string, onSelectableInputChange: string) => void\n\nCode contexts:\n  (line 5):\n    4  export const TC009_CardRaisedProps: React.FC = () => (\n    5    <Card isSelectableRaised hasSelectableInput selectableInputAriaLabel=\"Select card\" onSelectableInputChange={() => {}}>\n    6      <CardTitle>Selectable Card</CardTitle>\n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC009-card-raised-props.tsx\n2. Apply ONLY the change described by the migration rule at or near line 5\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+                "type": "text"
+              }
+            ],
+            "created": 1780345238,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "\n\nI'll start by reading the file to understand the current code structure.",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_012rn97yDvXFEfhAQjkXi2vW",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat -n /workspace/src/test-cases/TC009-card-raised-props.tsx"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345240,
+            "id": "msg_vrtx_015aLC1Ej1irzBQ877UZfk9T",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_012rn97yDvXFEfhAQjkXi2vW",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "     1\timport React from \"react\";\n     2\timport { Card, CardBody, CardTitle } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC009_CardRaisedProps: React.FC = () => (\n     5\t  <Card isSelectableRaised hasSelectableInput selectableInputAriaLabel=\"Select card\" onSelectableInputChange={() => {}}>\n     6\t    <CardTitle>Selectable Card</CardTitle>\n     7\t    <CardBody>Card content</CardBody>\n     8\t  </Card>\n     9\t);",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "     1\timport React from \"react\";\n     2\timport { Card, CardBody, CardTitle } from \"@patternfly/react-core\";\n     3\t\n     4\texport const TC009_CardRaisedProps: React.FC = () => (\n     5\t  <Card isSelectableRaised hasSelectableInput selectableInputAriaLabel=\"Select card\" onSelectableInputChange={() => {}}>\n     6\t    <CardTitle>Selectable Card</CardTitle>\n     7\t    <CardBody>Card content</CardBody>\n     8\t  </Card>\n     9\t);"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345241,
+            "id": "msg_1fa22a6f-42d7-4704-a7b3-bacb35cc4e1e",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "Now let me reason through the migration:\n\n**Current code (line 5):**\n```jsx\n<Card isSelectableRaised hasSelectableInput selectableInputAriaLabel=\"Select card\" onSelectableInputChange={() => {}}>\n```\n\n**Props to migrate:**\n1. `isSelectableRaised` - This is a removed prop. In v6, the Card uses `isSelectable` instead of `isSelectableRaised`.\n2. `hasSelectableInput` - Removed prop. In v6, selectable input behavior is handled via `CardHeader`'s `selectableActions` prop.\n3. `selectableInputAriaLabel=\"Select card\"` - Removed prop. Goes into `selectableActions` on `CardHeader`.\n4. `onSelectableInputChange={() => {}}` - Removed prop. Goes into `selectableActions` on `CardHeader`.\n\n**v6 migration pattern:**\n- `isSelectableRaised` → `isSelectable` on `<Card>`\n- `hasSelectableInput`, `selectableInputAriaLabel`, `onSelectableInputChange` → These move into a `<CardHeader selectableActions={...}>` component with the appropriate structure.\n\nThe v6 `selectableActions` prop on `CardHeader` takes an object like:\n```jsx\nselectableActions={{\n  selectableActionId: '...',\n  selectableActionAriaLabelledby: '...',\n  name: '...',\n  onChange: () => {},\n  // or variant, isChecked, etc.\n}}\n```\n\nLet me check the PatternFly v6 Card API for the exact selectableActions shape:",
+                "type": "text"
+              },
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01DD2XNYFNgjtSzGn2eaBcmn",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "find /workspace -type f -name \"*.tsx\" -o -name \"*.ts\" | head -30"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345242,
+            "id": "msg_vrtx_0151uA8ie4PF6Qk6epYUjTRE",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01DD2XNYFNgjtSzGn2eaBcmn",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "/workspace/node_modules/hyphenate-style-name/index.d.ts\n/workspace/node_modules/@types/babel__template/index.d.ts\n/workspace/node_modules/@types/react-dom/test-utils/index.d.ts\n/workspace/node_modules/@types/react-dom/server.d.ts\n/workspace/node_modules/@types/react-dom/canary.d.ts\n/workspace/node_modules/@types/react-dom/experimental.d.ts\n/workspace/node_modules/@types/react-dom/index.d.ts\n/workspace/node_modules/@types/react-dom/client.d.ts\n/workspace/node_modules/@types/babel__generator/index.d.ts\n/workspace/node_modules/@types/babel__traverse/index.d.ts\n/workspace/node_modules/@types/prop-types/index.d.ts\n/workspace/node_modules/@types/estree/flow.d.ts\n/workspace/node_modules/@types/estree/index.d.ts\n/workspace/node_modules/@types/babel__core/index.d.ts\n/workspace/node_modules/@types/react/jsx-dev-runtime.d.ts\n/workspace/node_modules/@types/react/jsx-runtime.d.ts\n/workspace/node_modules/@types/react/canary.d.ts\n/workspace/node_modules/@types/react/experimental.d.ts\n/workspace/node_modules/@types/react/global.d.ts\n/workspace/node_modules/@types/react/ts5.0/jsx-dev-runtime.d.ts\n/workspace/node_modules/@types/react/ts5.0/jsx-runtime.d.ts\n/workspace/node_modules/@types/react/ts5.0/canary.d.ts\n/workspace/node_modules/@types/react/ts5.0/experimental.d.ts\n/workspace/node_modules/@types/react/ts5.0/global.d.ts\n/workspace/node_modules/@types/react/ts5.0/index.d.ts\n/workspace/node_modules/@types/react/index.d.ts\n/workspace/node_modules/browserslist/error.d.ts\n/workspace/node_modules/browserslist/index.d.ts\n/workspace/node_modules/symbol-observable/index.d.ts\n/workspace/node_modules/csstype/index.d.ts",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "/workspace/node_modules/hyphenate-style-name/index.d.ts\n/workspace/node_modules/@types/babel__template/index.d.ts\n/workspace/node_modules/@types/react-dom/test-utils/index.d.ts\n/workspace/node_modules/@types/react-dom/server.d.ts\n/workspace/node_modules/@types/react-dom/canary.d.ts\n/workspace/node_modules/@types/react-dom/experimental.d.ts\n/workspace/node_modules/@types/react-dom/index.d.ts\n/workspace/node_modules/@types/react-dom/client.d.ts\n/workspace/node_modules/@types/babel__generator/index.d.ts\n/workspace/node_modules/@types/babel__traverse/index.d.ts\n/workspace/node_modules/@types/prop-types/index.d.ts\n/workspace/node_modules/@types/estree/flow.d.ts\n/workspace/node_modules/@types/estree/index.d.ts\n/workspace/node_modules/@types/babel__core/index.d.ts\n/workspace/node_modules/@types/react/jsx-dev-runtime.d.ts\n/workspace/node_modules/@types/react/jsx-runtime.d.ts\n/workspace/node_modules/@types/react/canary.d.ts\n/workspace/node_modules/@types/react/experimental.d.ts\n/workspace/node_modules/@types/react/global.d.ts\n/workspace/node_modules/@types/react/ts5.0/jsx-dev-runtime.d.ts\n/workspace/node_modules/@types/react/ts5.0/jsx-runtime.d.ts\n/workspace/node_modules/@types/react/ts5.0/canary.d.ts\n/workspace/node_modules/@types/react/ts5.0/experimental.d.ts\n/workspace/node_modules/@types/react/ts5.0/global.d.ts\n/workspace/node_modules/@types/react/ts5.0/index.d.ts\n/workspace/node_modules/@types/react/index.d.ts\n/workspace/node_modules/browserslist/error.d.ts\n/workspace/node_modules/browserslist/index.d.ts\n/workspace/node_modules/symbol-observable/index.d.ts\n/workspace/node_modules/csstype/index.d.ts"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345249,
+            "id": "msg_521110ae-f138-413a-a625-3b2ebf24761f",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01D732d5YH138Yosqh8Un5Fw",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "find /workspace/node_modules/@patternfly -path \"*/Card*\" -name \"*.d.ts\" 2>/dev/null | grep -v __tests__ | head -20"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345251,
+            "id": "msg_vrtx_01CZ7VoVrTM1gZzKZ42iAYoc",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01D732d5YH138Yosqh8Un5Fw",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardSelectableActions.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardFooter.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardActions.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardExpandableContent.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardHeader.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardTitle.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardHeaderMain.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/Card.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/index.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardBody.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardSelectableActions.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardFooter.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardActions.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardExpandableContent.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardHeader.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardTitle.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardHeaderMain.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/Card.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/index.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardBody.d.ts",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardSelectableActions.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardFooter.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardActions.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardExpandableContent.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardHeader.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardTitle.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardHeaderMain.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/Card.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/index.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardBody.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardSelectableActions.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardFooter.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardActions.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardExpandableContent.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardHeader.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardTitle.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardHeaderMain.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/Card.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/index.d.ts\n/workspace/node_modules/@patternfly/react-core/dist/js/components/Card/CardBody.d.ts"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345251,
+            "id": "msg_25041bbe-63d8-4282-a972-5c425079407b",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_019LA7v6dMHPf54C3GY5V8qW",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat /workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/Card.d.ts"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345254,
+            "id": "msg_vrtx_01P42xX7WDt6xa5A3cHEhej9",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_019LA7v6dMHPf54C3GY5V8qW",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "import * as React from 'react';\nimport { OUIAProps } from '../../helpers';\nexport interface CardProps extends React.HTMLProps<HTMLElement>, OUIAProps {\n    /** Content rendered inside the Card */\n    children?: React.ReactNode;\n    /** ID of the Card. Also passed back in the CardHeader onExpand callback. */\n    id?: string;\n    /** Additional classes added to the Card */\n    className?: string;\n    /** Sets the base component to render. defaults to div */\n    component?: keyof JSX.IntrinsicElements;\n    /** Modifies the card to include compact styling. Should not be used with isLarge. */\n    isCompact?: boolean;\n    /** Flag indicating that the card is selectable. */\n    isSelectable?: boolean;\n    /** @deprecated Specifies the card is selectable, and applies raised styling on hover and select */\n    isSelectableRaised?: boolean;\n    /** Flag indicating that the card is clickable and contains some action that triggers on click. */\n    isClickable?: boolean;\n    /** Flag indicating whether a card that is either selectable only or both clickable and selectable is\n     * currently selected and has selected styling.\n     */\n    isSelected?: boolean;\n    /** Flag indicating whether a card that is either only clickable or that is both clickable and selectable\n     * is currently clicked and has clicked styling.\n     */\n    isClicked?: boolean;\n    /** Flag indicating that a clickable or selectable card is disabled. */\n    isDisabled?: boolean;\n    /** @deprecated Modifies a raised selectable card to have disabled styling */\n    isDisabledRaised?: boolean;\n    /** Modifies the card to include flat styling */\n    isFlat?: boolean;\n    /** Modifies the card to include rounded styling */\n    isRounded?: boolean;\n    /** Modifies the card to be large. Should not be used with isCompact. */\n    isLarge?: boolean;\n    /** Cause component to consume the available height of its container */\n    isFullHeight?: boolean;\n    /** Modifies the card to include plain styling; this removes border and background */\n    isPlain?: boolean;\n    /** Flag indicating if a card is expanded. Modifies the card to be expandable. */\n    isExpanded?: boolean;\n    /** @deprecated Flag indicating that the card should render a hidden input to make it selectable */\n    hasSelectableInput?: boolean;\n    /** @deprecated Aria label to apply to the selectable input if one is rendered */\n    selectableInputAriaLabel?: string;\n    /** @deprecated Callback that executes when the selectable input is changed */\n    onSelectableInputChange?: (event: React.FormEvent<HTMLInputElement>, labelledBy: string) => void;\n    /** Value to overwrite the randomly generated data-ouia-component-id.*/\n    ouiaId?: number | string;\n    /** Set the value of data-ouia-safe. Only set to true when the component is in a static state, i.e. no animations are occurring. At all other times, this value must be false. */\n    ouiaSafe?: boolean;\n}\ninterface CardContextProps {\n    cardId: string;\n    registerTitleId: (id: string) => void;\n    isExpanded: boolean;\n    isClickable: boolean;\n    isSelectable: boolean;\n    isSelected: boolean;\n    isClicked: boolean;\n    isDisabled: boolean;\n    hasSelectableInput: boolean;\n}\nexport declare const CardContext: React.Context<Partial<CardContextProps>>;\nexport declare const Card: React.FunctionComponent<CardProps>;\nexport {};\n//# sourceMappingURL=Card.d.ts.map",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "import * as React from 'react';\nimport { OUIAProps } from '../../helpers';\nexport interface CardProps extends React.HTMLProps<HTMLElement>, OUIAProps {\n    /** Content rendered inside the Card */\n    children?: React.ReactNode;\n    /** ID of the Card. Also passed back in the CardHeader onExpand callback. */\n    id?: string;\n    /** Additional classes added to the Card */\n    className?: string;\n    /** Sets the base component to render. defaults to div */\n    component?: keyof JSX.IntrinsicElements;\n    /** Modifies the card to include compact styling. Should not be used with isLarge. */\n    isCompact?: boolean;\n    /** Flag indicating that the card is selectable. */\n    isSelectable?: boolean;\n    /** @deprecated Specifies the card is selectable, and applies raised styling on hover and select */\n    isSelectableRaised?: boolean;\n    /** Flag indicating that the card is clickable and contains some action that triggers on click. */\n    isClickable?: boolean;\n    /** Flag indicating whether a card that is either selectable only or both clickable and selectable is\n     * currently selected and has selected styling.\n     */\n    isSelected?: boolean;\n    /** Flag indicating whether a card that is either only clickable or that is both clickable and selectable\n     * is currently clicked and has clicked styling.\n     */\n    isClicked?: boolean;\n    /** Flag indicating that a clickable or selectable card is disabled. */\n    isDisabled?: boolean;\n    /** @deprecated Modifies a raised selectable card to have disabled styling */\n    isDisabledRaised?: boolean;\n    /** Modifies the card to include flat styling */\n    isFlat?: boolean;\n    /** Modifies the card to include rounded styling */\n    isRounded?: boolean;\n    /** Modifies the card to be large. Should not be used with isCompact. */\n    isLarge?: boolean;\n    /** Cause component to consume the available height of its container */\n    isFullHeight?: boolean;\n    /** Modifies the card to include plain styling; this removes border and background */\n    isPlain?: boolean;\n    /** Flag indicating if a card is expanded. Modifies the card to be expandable. */\n    isExpanded?: boolean;\n    /** @deprecated Flag indicating that the card should render a hidden input to make it selectable */\n    hasSelectableInput?: boolean;\n    /** @deprecated Aria label to apply to the selectable input if one is rendered */\n    selectableInputAriaLabel?: string;\n    /** @deprecated Callback that executes when the selectable input is changed */\n    onSelectableInputChange?: (event: React.FormEvent<HTMLInputElement>, labelledBy: string) => void;\n    /** Value to overwrite the randomly generated data-ouia-component-id.*/\n    ouiaId?: number | string;\n    /** Set the value of data-ouia-safe. Only set to true when the component is in a static state, i.e. no animations are occurring. At all other times, this value must be false. */\n    ouiaSafe?: boolean;\n}\ninterface CardContextProps {\n    cardId: string;\n    registerTitleId: (id: string) => void;\n    isExpanded: boolean;\n    isClickable: boolean;\n    isSelectable: boolean;\n    isSelected: boolean;\n    isClicked: boolean;\n    isDisabled: boolean;\n    hasSelectableInput: boolean;\n}\nexport declare const CardContext: React.Context<Partial<CardContextProps>>;\nexport declare const Card: React.FunctionComponent<CardProps>;\nexport {};\n//# sourceMappingURL=Card.d.ts.map"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345254,
+            "id": "msg_da75b6e2-45e5-4a2d-88e2-d661fae14a85",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "_meta": {
+                  "goose_extension": "developer"
+                },
+                "id": "toolu_vrtx_01WW2zewMpnyaSKwk4CeyiK3",
+                "toolCall": {
+                  "status": "success",
+                  "value": {
+                    "arguments": {
+                      "command": "cat /workspace/node_modules/@patternfly/react-core/dist/esm/components/Card/CardHeader.d.ts"
+                    },
+                    "name": "shell"
+                  }
+                },
+                "type": "toolRequest"
+              }
+            ],
+            "created": 1780345255,
+            "id": "msg_vrtx_011DgouPFdE8VMgtFK3TFnzN",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          },
+          {
+            "content": [
+              {
+                "id": "toolu_vrtx_01WW2zewMpnyaSKwk4CeyiK3",
+                "toolResult": {
+                  "status": "success",
+                  "value": {
+                    "content": [
+                      {
+                        "annotations": {
+                          "priority": 0.0
+                        },
+                        "text": "import * as React from 'react';\nexport interface CardHeaderActionsObject {\n    /** Actions of the card header */\n    actions: React.ReactNode;\n    /** Flag indicating that the actions have no offset */\n    hasNoOffset?: boolean;\n    /** Additional classes added to the actions wrapper */\n    className?: string;\n}\nexport interface CardHeaderSelectableActionsObject {\n    /** Determines the type of input to be used for a selectable card. */\n    variant?: 'single' | 'multiple';\n    /** Flag indicating that the actions have no offset */\n    hasNoOffset?: boolean;\n    /** Additional classes added to the selectable actions wrapper */\n    className?: string;\n    /** ID passed to the selectable or clickable input */\n    selectableActionId: string;\n    /** Adds an accessible label to the selectable or clickable input */\n    selectableActionAriaLabel?: string;\n    /** Adds an accessible label to the selectable or clickable input by passing in a\n     * space separated list of id's.\n     */\n    selectableActionAriaLabelledby?: string;\n    /** Callback for when a selectable card input changes */\n    onChange?: (event: React.FormEvent<HTMLInputElement>, checked: boolean) => void;\n    /** Action to call when clickable card is clicked */\n    onClickAction?: (event: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;\n    /** Link to navigate to when clickable card is clicked */\n    to?: string;\n    /** Flag to indicate whether a clickable card's link should open in a new tab/window. */\n    isExternalLink?: boolean;\n    /** Name for the input element of a clickable or selectable card. */\n    name?: string;\n    /** @deprecated Flag indicating whether the selectable card input is checked. We recommend using\n     * the isSelected prop on the card component instead.\n     */\n    isChecked?: boolean;\n}\nexport interface CardHeaderProps extends React.HTMLProps<HTMLDivElement> {\n    /** Content rendered inside the card header */\n    children?: React.ReactNode;\n    /** Additional classes added to the card header */\n    className?: string;\n    /** Actions of the card header */\n    actions?: CardHeaderActionsObject;\n    /** Selectable actions of the card header */\n    selectableActions?: CardHeaderSelectableActionsObject;\n    /** ID of the card header. */\n    id?: string;\n    /** Callback expandable card */\n    onExpand?: (event: React.MouseEvent, id: string) => void;\n    /** Additional props for expandable toggle button */\n    toggleButtonProps?: any;\n    /** Whether to right-align expandable toggle button */\n    isToggleRightAligned?: boolean;\n}\nexport declare const CardHeader: React.FunctionComponent<CardHeaderProps>;\n//# sourceMappingURL=CardHeader.d.ts.map",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false,
+                    "structuredContent": {
+                      "exit_code": 0,
+                      "stderr": "",
+                      "stdout": "import * as React from 'react';\nexport interface CardHeaderActionsObject {\n    /** Actions of the card header */\n    actions: React.ReactNode;\n    /** Flag indicating that the actions have no offset */\n    hasNoOffset?: boolean;\n    /** Additional classes added to the actions wrapper */\n    className?: string;\n}\nexport interface CardHeaderSelectableActionsObject {\n    /** Determines the type of input to be used for a selectable card. */\n    variant?: 'single' | 'multiple';\n    /** Flag indicating that the actions have no offset */\n    hasNoOffset?: boolean;\n    /** Additional classes added to the selectable actions wrapper */\n    className?: string;\n    /** ID passed to the selectable or clickable input */\n    selectableActionId: string;\n    /** Adds an accessible label to the selectable or clickable input */\n    selectableActionAriaLabel?: string;\n    /** Adds an accessible label to the selectable or clickable input by passing in a\n     * space separated list of id's.\n     */\n    selectableActionAriaLabelledby?: string;\n    /** Callback for when a selectable card input changes */\n    onChange?: (event: React.FormEvent<HTMLInputElement>, checked: boolean) => void;\n    /** Action to call when clickable card is clicked */\n    onClickAction?: (event: React.FormEvent<HTMLInputElement> | React.MouseEvent) => void;\n    /** Link to navigate to when clickable card is clicked */\n    to?: string;\n    /** Flag to indicate whether a clickable card's link should open in a new tab/window. */\n    isExternalLink?: boolean;\n    /** Name for the input element of a clickable or selectable card. */\n    name?: string;\n    /** @deprecated Flag indicating whether the selectable card input is checked. We recommend using\n     * the isSelected prop on the card component instead.\n     */\n    isChecked?: boolean;\n}\nexport interface CardHeaderProps extends React.HTMLProps<HTMLDivElement> {\n    /** Content rendered inside the card header */\n    children?: React.ReactNode;\n    /** Additional classes added to the card header */\n    className?: string;\n    /** Actions of the card header */\n    actions?: CardHeaderActionsObject;\n    /** Selectable actions of the card header */\n    selectableActions?: CardHeaderSelectableActionsObject;\n    /** ID of the card header. */\n    id?: string;\n    /** Callback expandable card */\n    onExpand?: (event: React.MouseEvent, id: string) => void;\n    /** Additional props for expandable toggle button */\n    toggleButtonProps?: any;\n    /** Whether to right-align expandable toggle button */\n    isToggleRightAligned?: boolean;\n}\nexport declare const CardHeader: React.FunctionComponent<CardHeaderProps>;\n//# sourceMappingURL=CardHeader.d.ts.map"
+                    }
+                  }
+                },
+                "type": "toolResponse"
+              }
+            ],
+            "created": 1780345255,
+            "id": "msg_a79d8532-0de1-4cf9-9e2d-f3049e1d76da",
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "user"
+          },
+          {
+            "content": [
+              {
+                "text": "I've reached the maximum number of actions I can do without user input. Would you like me to continue?",
+                "type": "text"
+              }
+            ],
+            "created": 1780345255,
+            "id": null,
+            "metadata": {
+              "agentVisible": true,
+              "userVisible": true
+            },
+            "role": "assistant"
+          }
+        ],
+        "metadata": {
+          "input_tokens": 49507,
+          "output_tokens": 799,
+          "status": "completed",
+          "total_tokens": 50306
+        }
+      },
+      "prompt": "You are applying a code migration fix.\n\nFile: /workspace/src/test-cases/TC009-card-raised-props.tsx\nLine: 5\n\nMigration rule [family:Card]:\n## Card Family Migration\n\nTarget structure (correct v6 composition):\n```jsx\n  <Card component={...} id={...} innerRef={...} isClickable={...} isClicked={...} isCompact={...} isDisabled={...} isExpanded={...}>\n    <CardHeader actions={...} hasWrap={...} id={...} isToggleRightAligned={...} onExpand={...} selectableActions={...} toggleButtonProps={...}>\n      <CardTitle component={...} />\n      <CardBody component={...} isFilled={...} />\n      <CardFooter component={...} />\n    </CardHeader>\n    <CardTitle component={...} />\n    <CardBody component={...} isFilled={...} />\n    <CardFooter component={...} />\n    <CardExpandableContent />\n  </Card>\n```\n\nProps that stay on <Card>: component, id, innerRef, isClickable, isClicked, isCompact, isDisabled, isExpanded, isFullHeight, isLarge, isPlain, isSelectable, isSelected, ouiaId, ouiaSafe, variant\n\nRemoved props (move to child component as children or remove):\n  hasSelectableInput -> map to appropriate child component (boolean)\n  isDisabledRaised -> map to appropriate child component (boolean)\n  isFlat -> map to appropriate child component (boolean)\n  isRounded -> map to appropriate child component (boolean)\n  isSelectableRaised -> map to appropriate child component (boolean)\n  onSelectableInputChange -> map to appropriate child component (string) => void)\n  selectableInputAriaLabel -> map to appropriate child component (string)\n\nAdd imports: CardBody, CardFooter from '@patternfly/react-core'\n\nProp type changes:\n  CardTitle.component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n  component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n  component: keyof JSX.IntrinsicElements -> keyof React.JSX.IntrinsicElements\n\nDeprecated -> v6 migration:\n  Old import: @patternfly/react-core\n  New import: @patternfly/react-core\nNew props on replacement:\n  component: keyof React.JSX.IntrinsicElements\n  id: string\n  innerRef: React.Ref<any>\n  isClickable: boolean\n  isClicked: boolean\n  isCompact: boolean\n  isDisabled: boolean\n  isExpanded: boolean\n  isFullHeight: boolean\n  isLarge: boolean\n  isPlain: boolean\n  isSelectable: boolean\n  isSelected: boolean\n  ouiaId: number | string\n  ouiaSafe: boolean\n  variant: 'default' | 'secondary'\n\nIncidents found in this file:\n  Line 5: [sd-unmapped-removed-card-hasselectableinput]\n    componentName: Card\n    module: @patternfly/react-core\n    propName: hasSelectableInput\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: Card\n      Prop: hasSelectableInput\n  Line 5: [sd-unmapped-removed-card-isselectableraised]\n    componentName: Card\n    module: @patternfly/react-core\n    propName: isSelectableRaised\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: Card\n      Prop: isSelectableRaised\n  Line 5: [sd-unmapped-removed-card-onselectableinputchange]\n    componentName: Card\n    module: @patternfly/react-core\n    propName: onSelectableInputChange\n    propValue: () => {}\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: Card\n      Prop: onSelectableInputChange\n  Line 5: [sd-unmapped-removed-card-selectableinputarialabel]\n    componentName: Card\n    module: @patternfly/react-core\n    propName: selectableInputAriaLabel\n    propValue: Select card\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: Card\n      Prop: selectableInputAriaLabel\n  Line 5: [semver-card-component-import-deprecated]\n    componentName: Card\n    module: @patternfly/react-core\n    propName: isSelectableRaised\n    Fix strategy:\n      Strategy: LlmAssisted\n      Component: Card\n      Removed members: isSelectableRaised: boolean, isDisabledRaised: boolean, isFlat: boolean, isRounded: boolean, hasSelectableInput: boolean, selectableInputAriaLabel: string, onSelectableInputChange: string) => void\n\nCode contexts:\n  (line 5):\n    4  export const TC009_CardRaisedProps: React.FC = () => (\n    5    <Card isSelectableRaised hasSelectableInput selectableInputAriaLabel=\"Select card\" onSelectableInputChange={() => {}}>\n    6      <CardTitle>Selectable Card</CardTitle>\n\n\n\nCode context:\n```\n(no code snippet available)\n```\n\nInstructions:\n1. Read the file at /workspace/src/test-cases/TC009-card-raised-props.tsx\n2. Apply ONLY the change described by the migration rule at or near line 5\n3. Make the minimum edit necessary — do not change unrelated code, but DO clean up any artifacts caused by your change (e.g., remove imports that are no longer referenced, delete dead declarations)\n4. After determining your changes, reason through any functional side effects: verify that your edits preserve the existing behavior of the surrounding code. If a migration change makes existing variables, state, or logic redundant, clean up the affected code so the file remains correct and consistent.\n5. Write the fixed file\n6. REQUIRED: If companion test files are listed above, read EACH one now. Do NOT skip this step. For each test file, check whether your changes to the main file would cause test failures (e.g., portal rendering means getByText/getByRole won't find dropdown content, renamed attributes break selectors). If a test would break, apply the fix and write the updated test file.\n\n\nBefore writing, reason through the fix step by step to ensure nothing is missed. Then read the file, make the edit, and write it.\n\nAfter writing the file, produce a '## Changes Applied' section that lists the change you made, or note if the fix was already applied or could not be applied (with a brief reason).",
+      "response": "I've reached the maximum number of actions I can do without user input. Would you like me to continue?",
+      "response_length": 102,
+      "retried": false,
+      "status": "ok"
+    }
+  ],
+  "elapsed_secs": 17.106062211,
+  "file": "/workspace/src/test-cases/TC009-card-raised-props.tsx",
+  "rule_ids": [
+    "family:Card"
+  ],
+  "success": true,
+  "total_chunks": 1
+}
