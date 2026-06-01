@@ -1,11 +1,16 @@
 import React from "react";
-import { DragDrop, Draggable, Droppable } from "@patternfly/react-core";
+import { DragDropSort, DraggableObject } from "@patternfly/react-drag-drop";
 
-export const TC018_DragDropDeprecated: React.FC = () => (
-  <DragDrop onDrop={() => true}>
-    <Droppable>
-      <Draggable>Item 1</Draggable>
-      <Draggable>Item 2</Draggable>
-    </Droppable>
-  </DragDrop>
-);
+export const TC018_DragDropDeprecated: React.FC = () => {
+  const [items, setItems] = React.useState<DraggableObject[]>([
+    { id: "1", content: "Item 1" },
+    { id: "2", content: "Item 2" },
+  ]);
+
+  return (
+    <DragDropSort
+      items={items}
+      onDrop={(_event, newItems) => setItems(newItems)}
+    />
+  );
+};

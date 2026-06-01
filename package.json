@@ -13,10 +13,10 @@
     "@patternfly/react-table": "^6.4.1",
     "@patternfly/react-icons": "^6.4.0",
     "@patternfly/react-tokens": "^6.4.0",
-    "@patternfly/react-component-groups": "5.4.0",
+    "@patternfly/react-component-groups": "^6.4.0",
     "@patternfly/react-styles": "^6.4.0",
     "react": "^18.3.1",
-    "react-dom": "^19.3.0-canary-fef12a01-20260413",
+    "react-dom": "^18.3.1",
     "react-router-dom": "^7.16.0"
   },
   "devDependencies": {
@@ -25,7 +25,6 @@
     "@vitejs/plugin-react": "^4.2.1",
     "typescript": "^5.2.2",
     "vite": "^5.0.8",
-    "@patternfly/react-drag-drop": "^6.4.1",
-    "@patternfly/react-drag-drop": "^6.0.0"
+    "@patternfly/react-drag-drop": "^6.4.1"
   }
 }
